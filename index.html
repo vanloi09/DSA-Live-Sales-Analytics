@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B16 Live Sales Analytics</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>B16 Live Sales Analytics</h1>
+    <p class="sub">Dynamic range queries · Dec 1 skeleton (catalog demo, naive + prefix sums)</p>
+  </header>
+
+  <main>
+    <section class="panel" id="controls">
+      <h2>Controls</h2>
+      <label>Engine
+        <select id="engine"></select>
+      </label>
+      <label>Data
+        <select id="dataset">
+          <option value="catalog">Catalog example [5, 2, 7, 3, 4]</option>
+          <option value="1000">Synthetic 1,000 days</option>
+          <option value="100000">Synthetic 100,000 days</option>
+        </select>
+      </label>
+      <label>Seed <input id="seed" type="number" value="42" /></label>
+      <button id="load">Load</button>
+
+      <hr />
+      <label>From day <input id="from" type="number" value="2" min="1" /></label>
+      <label>To day <input id="to" type="number" value="4" min="1" /></label>
+      <button id="query">Query</button>
+
+      <hr />
+      <label>Day <input id="editDay" type="number" value="3" min="1" /></label>
+      <label>New value <input id="editValue" type="number" value="10" /></label>
+      <button id="edit">Set value</button>
+    </section>
+
+    <section class="panel" id="evidence">
+      <h2>Evidence</h2>
+      <div class="cards">
+        <div class="card"><span>Total revenue</span><b id="total">–</b></div>
+        <div class="card"><span>Days covered</span><b id="days">–</b></div>
+        <div class="card"><span>Reference (naive)</span><b id="ref">–</b></div>
+        <div class="card"><span>Query time</span><b id="time">–</b></div>
+        <div class="card"><span>Elements touched</span><b id="touched">–</b></div>
+        <div class="card"><span>Engine memory</span><b id="bytes">–</b></div>
+      </div>
+      <h3>Values in range (up to 50 days)</h3>
+      <table id="rangeTable"><thead><tr><th>Day</th><th>Date</th><th>Sales (thousand VND)</th></tr></thead><tbody></tbody></table>
+      <p id="message"></p>
+    </section>
+  </main>
+
+  <!-- ES modules: open with VS Code Live Server, not file:// -->
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "b16-live-sales",
+  "version": "0.1.0",
+  "description": "B16 Live Sales Analytics with Dynamic Range Queries (DSA project, IU VNU-HCM)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "x1": "node tests/x1-correctness.mjs",
+    "workloads": "node scripts/make-workloads.mjs"
+  }
+}
