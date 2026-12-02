@@ -2,16 +2,30 @@
  * Engine registry: the only place (with AutoEngine later) that knows every
  * engine. The GUI, the test harness and the selector look engines up here.
  *
- * Dec 1: naive, prefix.
- * Dec 2: fenwick (two-BIT), fenwickPlain (X2 baseline), segtree (lazy + multi-agg).
- * Dec 3: sparse table, sqrt decomposition (E3 baselines).
+ *   naive         reference scan                       (Dec 1)
+ *   prefix        prefix sums                          (Dec 1)
+ *   fenwickPlain  one Fenwick tree, point updates      (Dec 2, X2/X3 baseline)
+ *   fenwick       two Fenwick trees, O(log n) rangeAdd (Dec 2, E2)
+ *   segtree       lazy segment tree, sum/min/max/argmax (Dec 2, E2 + E3)
+ *   sparse        sparse table, O(1) min/max           (Dec 3, E3 baseline)
+ *   sqrt          square-root decomposition            (Dec 3, E3 baseline)
  */
 import { NaiveEngine } from './NaiveEngine.js';
 import { PrefixSumEngine } from './PrefixSumEngine.js';
+import { FenwickPlainEngine } from './FenwickPlainEngine.js';
+import { FenwickEngine } from './FenwickEngine.js';
+import { SegmentTreeEngine } from './SegmentTreeEngine.js';
+import { SparseTableEngine } from './SparseTableEngine.js';
+import { SqrtEngine } from './SqrtEngine.js';
 
 export const ENGINES = {
   [NaiveEngine.id]: NaiveEngine,
   [PrefixSumEngine.id]: PrefixSumEngine,
+  [FenwickPlainEngine.id]: FenwickPlainEngine,
+  [FenwickEngine.id]: FenwickEngine,
+  [SegmentTreeEngine.id]: SegmentTreeEngine,
+  [SparseTableEngine.id]: SparseTableEngine,
+  [SqrtEngine.id]: SqrtEngine,
 };
 
 export function createEngine(id) {

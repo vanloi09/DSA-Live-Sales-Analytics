@@ -56,7 +56,7 @@ for (const [id, Engine] of Object.entries(ENGINES)) {
       console.log(`  FAIL [${id}] ${c.name}: got ${error ? error.constructor.name + ': ' + error.message : JSON.stringify(last)}`);
     }
   }
-  console.log(`  ${id.padEnd(8)} ${passed} passed, ${skipped} skipped (not supported)`);
+  console.log(`  ${id.padEnd(12)} ${passed} passed, ${skipped} skipped (not supported)`);
 }
 
 // ---------- 2. random stream ----------
@@ -73,7 +73,7 @@ const { ops } = generateOps({
 const ref = new NaiveEngine().build(values, n);
 const engines = Object.entries(ENGINES)
   .filter(([id]) => id !== 'naive')
-  .map(([id, Engine]) => ({ id, e: new Engine().build(values, n), mismatches: 0, queries: 0, first: null }));
+  .map(([id, Engine]) => ({ id, e: new Engine().build(values, n), mismatches: 0, queries: 0, first: null, ms: 0 }));
 
 const t0 = performance.now();
 for (let k = 0; k < ops.length; k++) {
@@ -82,11 +82,13 @@ for (let k = 0; k < ops.length; k++) {
   for (const x of engines) {
     if (!supports(x.e, o)) {
       // Keep data identical: an unsupported update would desync the engine.
-      // (Dec 1 engines support every update; this matters from Dec 2 on.)
+      // (Every registered engine supports every update kind; this guards new ones.)
       if (o.op === 'rangeAdd') throw new Error(`${x.id} cannot replay rangeAdd`);
       continue;
     }
+    const s0 = performance.now();
     const got = applyOp(x.e, o);
+    x.ms += performance.now() - s0;
     if (want) {
       x.queries++;
       const why = compareAgg(got, want, o, x.e);
@@ -106,11 +108,11 @@ for (const x of engines) {
   const sameFinal = arr.length === refArr.length && arr.every((v, i) => v === refArr[i]);
   if (!sameFinal) failures++;
   console.log(
-    `  ${x.id.padEnd(8)} queries checked: ${x.queries}, mismatches: ${x.mismatches}, final array equal: ${sameFinal}` +
+    `  ${x.id.padEnd(12)} queries checked: ${x.queries}, mismatches: ${x.mismatches}, final array equal: ${sameFinal}, time: ${x.ms.toFixed(0)} ms` +
       (x.first ? `\n    first mismatch: ${x.first}` : ''),
   );
 }
-console.log(`  replay time: ${ms.toFixed(0)} ms`);
+console.log(`  total replay time (incl. naive reference): ${ms.toFixed(0)} ms`);
 
 console.log(failures === 0 ? '\nX1 PASSED: 0 mismatches' : `\nX1 FAILED: ${failures} problem(s)`);
 process.exit(failures === 0 ? 0 : 1);
