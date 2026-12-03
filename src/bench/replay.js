@@ -5,8 +5,11 @@
 export function applyOp(engine, o) {
   switch (o.op) {
     case 'query':
-    case 'minmax':
       return engine.query(o.l, o.r);
+    case 'minmax':
+      // The third argument tells AutoEngine that min/max is needed; every
+      // other engine ignores it and answers what its caps allow.
+      return engine.query(o.l, o.r, true);
     case 'pointSet':
       engine.pointSet(o.i, o.v);
       return null;

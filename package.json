@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node --test \"tests/unit/*.test.mjs\"",
     "x1": "node tests/x1-correctness.mjs",
-    "workloads": "node scripts/make-workloads.mjs"
+    "workloads": "node scripts/make-workloads.mjs",
+    "selector": "node scripts/selector-demo.mjs"
   }
 }

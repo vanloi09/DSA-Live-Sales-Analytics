@@ -5,54 +5,96 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>B16 Live Sales Analytics</title>
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:," />
 </head>
 <body>
   <header>
     <h1>B16 Live Sales Analytics</h1>
-    <p class="sub">Dynamic range queries · Dec 3 build (catalog demo, all seven engines selectable)</p>
+    <p class="sub">Dynamic range queries · every number on this page comes from the running engine</p>
   </header>
 
   <main>
-    <section class="panel" id="controls">
-      <h2>Controls</h2>
-      <label>Engine
-        <select id="engine"></select>
-      </label>
+    <aside class="panel" id="controls">
+      <h2>Data &amp; engine</h2>
+      <label>Engine <select id="engine"></select></label>
       <label>Data
         <select id="dataset">
           <option value="catalog">Catalog example [5, 2, 7, 3, 4]</option>
           <option value="1000">Synthetic 1,000 days</option>
-          <option value="100000">Synthetic 100,000 days</option>
+          <option value="10000">Synthetic 10,000 days</option>
+          <option value="100000" selected>Synthetic 100,000 days</option>
+          <option value="1000000">Synthetic 1,000,000 days</option>
         </select>
       </label>
-      <label>Seed <input id="seed" type="number" value="42" /></label>
-      <button id="load">Load</button>
+      <label>Seed <input id="seed" type="number" value="42" step="1" /></label>
+      <button id="load" class="primary">Load</button>
+      <p class="note" id="lenNote"></p>
 
-      <hr />
-      <label>From day <input id="from" type="number" value="2" min="1" /></label>
-      <label>To day <input id="to" type="number" value="4" min="1" /></label>
-      <button id="query">Query</button>
-
-      <hr />
-      <label>Day <input id="editDay" type="number" value="3" min="1" /></label>
-      <label>New value <input id="editValue" type="number" value="10" /></label>
-      <button id="edit">Set value</button>
-    </section>
-
-    <section class="panel" id="evidence">
-      <h2>Evidence</h2>
-      <div class="cards">
-        <div class="card"><span>Total revenue</span><b id="total">–</b></div>
-        <div class="card"><span>Days covered</span><b id="days">–</b></div>
-        <div class="card"><span>Reference (naive)</span><b id="ref">–</b></div>
-        <div class="card"><span>Query time</span><b id="time">–</b></div>
-        <div class="card"><span>Elements touched</span><b id="touched">–</b></div>
-        <div class="card"><span>Engine memory</span><b id="bytes">–</b></div>
+      <h2>Catalog demo</h2>
+      <div class="demo">
+        <button id="demo1">1 · Load [5, 2, 7, 3, 4], query days 2–4</button>
+        <button id="demo2">2 · Correct day 3 to 10, query again</button>
+        <button id="demo3">3 · Range add +2 on days 2–4 (Ext. 2)</button>
       </div>
-      <h3>Values in range (up to 50 days)</h3>
-      <table id="rangeTable"><thead><tr><th>Day</th><th>Date</th><th>Sales (thousand VND)</th></tr></thead><tbody></tbody></table>
-      <p id="message"></p>
-    </section>
+
+      <h2>Query</h2>
+      <label>From day <input id="from" type="number" value="2" min="1" step="1" /></label>
+      <label>To day <input id="to" type="number" value="4" min="1" step="1" /></label>
+      <label class="check"><input id="wantMinMax" type="checkbox" checked /> Also min / max / argmax (Ext. 3)</label>
+      <button id="query" class="primary">Query range</button>
+      <p class="note">Or drag across the chart to select a range.</p>
+
+      <h2>Edit</h2>
+      <label>Day <input id="editDay" type="number" value="3" min="1" step="1" /></label>
+      <label>New value <input id="editValue" type="number" value="10" step="1" /></label>
+      <button id="edit">Set value (point correction)</button>
+
+      <label>Append value <input id="appendValue" type="number" value="60000" step="1" /></label>
+      <button id="append">Append new day</button>
+
+      <label>Add from day <input id="addFrom" type="number" value="2" min="1" step="1" /></label>
+      <label>Add to day <input id="addTo" type="number" value="4" min="1" step="1" /></label>
+      <label>Delta <input id="addDelta" type="number" value="2" step="1" /></label>
+      <button id="rangeAdd">Range add (Ext. 2)</button>
+    </aside>
+
+    <div class="right">
+      <section class="panel">
+        <h2>Sales timeline <span class="muted" id="chartInfo"></span></h2>
+        <canvas id="chart"></canvas>
+        <p class="note" id="hover">&nbsp;</p>
+      </section>
+
+      <section class="panel" id="evidence">
+        <h2>Evidence <span class="muted">engine: <b id="engineName">–</b></span></h2>
+        <div class="cards">
+          <div class="card big"><span>Total revenue (thousand VND)</span><b id="total">–</b><small id="totalVnd"></small></div>
+          <div class="card"><span>Days covered</span><b id="days">–</b><small>r − l + 1</small></div>
+          <div class="card"><span>Average per day</span><b id="avg">–</b><small>sum / count</small></div>
+          <div class="card"><span>Reference (naive)</span><b id="ref">–</b><small id="refNote"></small></div>
+          <div class="card"><span>Minimum</span><b id="min">–</b><small>Ext. 3</small></div>
+          <div class="card"><span>Maximum</span><b id="max">–</b><small id="maxDay"></small></div>
+          <div class="card"><span>Query latency</span><b id="time">–</b><small id="timeNote"></small></div>
+          <div class="card"><span>Elements touched</span><b id="touched">–</b><small>by this query</small></div>
+          <div class="card"><span>Engine memory</span><b id="bytes">–</b><small>typed-array byteLength</small></div>
+        </div>
+        <p id="message" class="msg"></p>
+      </section>
+
+      <div class="two">
+        <section class="panel">
+          <h2>Values in range <span class="muted">(editable, up to 50 days)</span></h2>
+          <table id="rangeTable">
+            <thead><tr><th>Day</th><th>Date</th><th>Sales (thousand VND)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+        <section class="panel">
+          <h2>Update log <span class="muted">(latest first)</span></h2>
+          <ol id="updateLog" class="log"></ol>
+        </section>
+      </div>
+    </div>
   </main>
 
   <!-- ES modules: open with VS Code Live Server, not file:// -->
