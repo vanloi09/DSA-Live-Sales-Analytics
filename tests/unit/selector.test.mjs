@@ -44,7 +44,7 @@ test('monitor: window statistics match a rescan after wrap-around', () => {
 // ---------- SwitchPolicy ----------
 const model = CostModel.defaults();
 const snap = (share, meanK = {}, meanTail = {}) => {
-  const z = { query: 0, minmax: 0, pointSet: 0, append: 0, rangeAdd: 0 };
+  const z = { query: 0, minmax: 0, minmaxShort: 0, pointSet: 0, append: 0, rangeAdd: 0 };
   return { ops: 1000, share: { ...z, ...share }, meanK: { ...z, ...meanK }, meanTail: { ...z, ...meanTail } };
 };
 const ALL = ['naive', 'prefix', 'fenwick', 'segtree'];
@@ -129,9 +129,11 @@ test('auto: switches on the read -> update phase change and never thrashes (n = 
   assert.equal(mismatches, 0);
   const [read, update] = boundaries;
   const inRead = auto.log.filter((e) => e.op >= read.start && e.op <= read.end);
-  const inUpdate = auto.log.filter((e) => e.op > update.start && e.op <= update.end);
-  assert.ok(inRead.some((e) => e.to === 'prefix'), 'read-heavy phase should move to prefix sums');
-  assert.ok(inUpdate.some((e) => e.from === 'prefix'), 'update-heavy phase should leave prefix sums');
+  // read-heavy long sums: leave segtree (~430 ns/op) for a sum engine (prefix ~50, Fenwick ~60)
+  assert.ok(inRead.some((e) => e.from === 'segtree' && ['prefix', 'fenwick'].includes(e.to)), 'read-heavy phase should leave segtree');
+  // by the end of the update-heavy phase Auto must be on an O(log n) update engine, never prefix
+  const engineAt = (op) => auto.log.filter((e) => e.op <= op).reduce((cur, e) => e.to, 'segtree');
+  assert.ok(['fenwick', 'segtree'].includes(engineAt(update.end)), `update-heavy ends on ${engineAt(update.end)}`);
   // no thrashing: at most one switch per phase plus the forced capability one
   assert.ok(auto.log.length <= boundaries.length + 1, `too many switches: ${auto.log.length}`);
   for (let i = 1; i < auto.log.length; i++) {
@@ -171,4 +173,124 @@ test('auto: bad input is rejected before any switch', () => {
   assert.throws(() => e.query(2, 1, true), RangeError);
   assert.equal(e.log.length, 0);
   assert.equal(e.active.id, 'prefix');
+});
+
+// ---------- Dec 6: short-range routing + capability filter ----------
+test('routing: cutoff is calibrated from the cost model and grows with n', () => {
+  const m = CostModel.defaults();
+  // segtree min/max = 26 x log2(n) ns, prefix scan = 24 + 1.2 k ns
+  assert.equal(m.shortCutoff(100_000), Math.floor((26 * Math.log2(100_000) - 24) / 1.2));
+  assert.ok(m.shortCutoff(1000) < m.shortCutoff(100_000));
+  assert.ok(m.shortCutoff(100_000) < m.shortCutoff(1_000_000));
+  assert.equal(m.shortCutoff(100_000, ['fenwick', 'segtree']), 0, 'no live-array candidate -> no routing');
+  assert.equal(m.sumCutoff('prefix', 100_000), 0, 'prefix O(1) sum is never beaten by a scan');
+  assert.equal(m.sumCutoff('naive', 100_000), 0);
+});
+
+test('routing: a SHORT min/max on prefix is answered by a scan, with no switch', () => {
+  const values = generateSales(5000, 3);
+  const e = new AutoEngine({ initial: 'prefix' }).build(values);
+  const ref = new NaiveEngine().build(values);
+  for (const [l, r] of [[0, 0], [10, 40], [4990, 4999], [100, 100 + e.cutoff - 1]]) {
+    const got = e.query(l, r, true);
+    assert.equal(compareAgg(got, ref.query(l, r), { op: 'minmax' }, { caps: { minmax: true } }), null, `[${l}, ${r}]`);
+  }
+  assert.equal(e.active.id, 'prefix');
+  assert.equal(e.log.length, 0);
+  assert.equal(e.routed, 4);
+  assert.equal(e.monitor.snapshot().share.minmaxShort, 1);
+});
+
+test('routing: a LONG min/max on prefix still triggers the capability switch', () => {
+  const values = generateSales(5000, 3);
+  const e = new AutoEngine({ initial: 'prefix' }).build(values);
+  const k = e.cutoff + 1;
+  const r = e.query(0, k - 1, true);
+  assert.equal(r.max, Math.max(...values.slice(0, k)));
+  assert.equal(e.log.length, 1);
+  assert.match(e.log[0].reason, /long min\/max/);
+  assert.deepEqual(e.log[0].filtered.map((f) => f.id).sort(), ['fenwick', 'prefix']);
+});
+
+test('routing off: even a 1-day min/max on prefix forces a switch (X4 ablation)', () => {
+  const e = new AutoEngine({ initial: 'prefix', routing: false }).build([5, 2, 7, 3, 4]);
+  assert.equal(e.query(2, 2, true).max, 7);
+  assert.equal(e.log.length, 1);
+  assert.equal(e.routed, 0);
+});
+
+test('routing: segtree and fenwick are never routed (stale leaves / no values)', () => {
+  for (const initial of ['segtree', 'fenwick']) {
+    const e = new AutoEngine({ initial }).build([5, 2, 7, 3, 4]);
+    e.rangeAdd(0, 4, 1); // leaves pending lazy tags in the segment tree
+    const r = e.query(1, 3, true);
+    assert.deepEqual([r.sum, r.min, r.max, r.argmax], [15, 3, 8, 2]);
+    assert.equal(e.routed, 0, initial);
+  }
+});
+
+test('capability filter: lists removed candidates and the missing kinds', () => {
+  const m = CostModel.defaults();
+  assert.deepEqual(m.missing('fenwick', snap({ query: 0.9, minmaxShort: 0.1 })), ['minmaxShort']);
+  assert.deepEqual(m.missing('prefix', snap({ query: 0.9, minmaxShort: 0.1 })), []);
+  assert.deepEqual(m.missing('prefix', snap({ query: 0.5, minmax: 0.5 })), ['minmax']);
+  // range-add removes nobody: naive and prefix can do it, the cost model prices it (review fix #10)
+  for (const id of ALL) assert.deepEqual(m.missing(id, snap({ rangeAdd: 1 })), [], id);
+  assert.ok(m.predict('prefix', snap({ rangeAdd: 1 }, { rangeAdd: 300 }, { rangeAdd: 50_000 }), 100_000) > m.predict('fenwick', snap({ rangeAdd: 1 }, { rangeAdd: 300 }), 100_000));
+});
+
+test('routing: a read-heavy dashboard with short min/max widgets keeps prefix sums', () => {
+  const n = 20_000;
+  const values = generateSales(n, 8);
+  const { ops } = generatePhased({
+    n, seed: 9,
+    phases: [{ count: 30_000, mix: { query: 0.98, minmax: 0.02 }, rangeDist: 'long', rangeDistByKind: { minmax: 'short' } }],
+  });
+  const run = (routing) => {
+    const e = new AutoEngine({ routing }).build(values);
+    const ref = new NaiveEngine().build(values);
+    for (const o of ops) {
+      const got = applyOp(e, o);
+      const want = applyOp(ref, o);
+      if (want) assert.equal(compareAgg(got, want, o, e), null);
+    }
+    return e;
+  };
+  const on = run(true);
+  const off = run(false);
+  assert.equal(on.active.id, 'prefix');
+  assert.ok(on.routed > 0);
+  assert.notEqual(off.active.id, 'prefix', 'without routing the min/max widgets keep Auto off prefix');
+});
+
+// ---------- Dec 6: offline oracle ----------
+import { offlineOracle, greedyPlan, regret } from '../../src/selector/Oracle.js';
+
+test('oracle: DP keeps an engine through a short phase when a rebuild would not pay', () => {
+  // phase 1 (short) slightly favours B, but switching A->B->A costs 2 x 5 ms
+  const cost = { A: [10, 12, 10], B: [30, 9, 30] };
+  const rebuild = () => 5;
+  const dp = offlineOracle({ engines: ['A', 'B'], cost, rebuild, start: 'A' });
+  assert.deepEqual(dp.plan, ['A', 'A', 'A']);
+  assert.equal(dp.totalMs, 32);
+  const g = greedyPlan({ engines: ['A', 'B'], cost, rebuild, start: 'A' });
+  assert.deepEqual(g.plan, ['A', 'B', 'A']);
+  assert.equal(g.totalMs, 10 + 9 + 10 + 5 + 5);
+  assert.ok(dp.totalMs <= g.totalMs);
+});
+
+test('oracle: pays the start rebuild, skips engines that cannot run a phase', () => {
+  const cost = { seg: [50, 50], pre: [5, Infinity], fen: [20, 8] };
+  const rebuild = (a, b) => (a === b ? 0 : 3);
+  const dp = offlineOracle({ engines: ['seg', 'pre', 'fen'], cost, rebuild, start: 'seg' });
+  assert.deepEqual(dp.plan, ['pre', 'fen']);
+  assert.equal(dp.totalMs, 3 + 5 + 3 + 8);
+  assert.deepEqual(dp.phases.map((p) => p.rebuildMs), [3, 3]);
+  // brute force over all 9 plans agrees
+  let brute = Infinity;
+  for (const a of ['seg', 'pre', 'fen']) for (const b of ['seg', 'pre', 'fen']) {
+    brute = Math.min(brute, cost[a][0] + cost[b][1] + (a === 'seg' ? 0 : 3) + (a === b ? 0 : 3));
+  }
+  assert.equal(dp.totalMs, brute);
+  assert.deepEqual(regret(24, 19), { ms: 5, pct: 5 / 19 });
 });

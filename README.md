@@ -8,6 +8,13 @@ DSA course project (IU, VNU-HCM) — Bùi Văn Lợi (ITDSIU25021). Plain JavaSc
 - **Unit tests:** `npm test` (catalog and demo examples on every engine, small-n fuzz against the naive reference, cost and memory checks, data generator).
 - **X1 correctness:** `npm run x1` or `node tests/x1-correctness.mjs [n] [ops] [seed]`.
 - **Workload files:** `npm run workloads` → `results/workloads/*.json`.
+- **Selector demo (Node):** `npm run selector` — Auto on the 4-phase workload, switch log.
+- **X4 (Auto vs fixed engines vs offline oracle):** `npm run x4` or `node scripts/run-x4.mjs [n] [opsPerPhase] [seed] [--reps=5] [--workload=phases4|dashboard|all] [--defaults]` → prints regret, writes `results/x4.csv`, `x4-phases.csv`, `x4-switches.csv` (about 1–2 min at the defaults).
+
+### GUI demo script
+
+1–3. Catalog buttons: [5, 2, 7, 3, 4] → days 2–4 = 12; day 3 := 10 → 15; range add +2 → 21 (Ext. 2). The tree view (segment tree or Fenwick, ≤ 16 days) highlights the nodes each operation visits; the update log prints a text trace for any size.
+4. "Scale to 100,000 days": Auto vs fixed segtree on read-heavy → update-heavy (2 × 50,000 ops). The cost chart marks every switch; the selector log shows the reason, window statistics, filtered candidates, predicted vs measured gain, saving and rebuild.
 - **Adaptive selector demo (Extension 1):** `npm run selector` or `node scripts/selector-demo.mjs [n] [opsPerPhase] [seed] [--calibrate]` — 4-phase workload, prints every switch with its reason, predicted vs measured ns/op and rebuild time, and checks every answer against naive.
 
 Requires Node.js 18+ (no `npm install` needed: there are no dependencies).

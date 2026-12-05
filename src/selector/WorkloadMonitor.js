@@ -2,7 +2,10 @@
  * WorkloadMonitor — sliding window over the last W operations.
  *
  * Idea: a circular buffer stores, for each of the last W operations,
- *   kind  (query, minmax, pointSet, append, rangeAdd)
+ *   kind  (query, minmax, minmaxShort, pointSet, append, rangeAdd)
+ *         minmaxShort = a min/max query with k <= the routing cutoff
+ *         (Dec 6). It is a property of the WORKLOAD, not of the engine, so
+ *         every candidate is priced on the same window.
  *   k     range length (1 for point operations)
  *   tail  slots after the edit position (len - i or len - l): what a
  *         prefix-sum update has to shift
@@ -13,7 +16,7 @@
  * Complexity: record O(1), snapshot O(number of kinds) = O(1).
  * Memory: W x (1 + 8 + 8) bytes, about 34 KB for W = 2,000.
  */
-export const KINDS = ['query', 'minmax', 'pointSet', 'append', 'rangeAdd'];
+export const KINDS = ['query', 'minmax', 'minmaxShort', 'pointSet', 'append', 'rangeAdd'];
 const KIND_ID = Object.fromEntries(KINDS.map((k, i) => [k, i]));
 
 export class WorkloadMonitor {
@@ -96,7 +99,7 @@ export function describeSnapshot(s) {
   return KINDS.filter((name) => s.share[name] > 0)
     .map((name) => {
       const pct = `${name} ${fmt.format(s.share[name] * 100)}%`;
-      if (name === 'query' || name === 'minmax' || name === 'rangeAdd') return `${pct} (k≈${fmt.format(s.meanK[name])})`;
+      if (name === 'query' || name === 'minmax' || name === 'minmaxShort' || name === 'rangeAdd') return `${pct} (k≈${fmt.format(s.meanK[name])})`;
       return pct;
     })
     .join(' · ');

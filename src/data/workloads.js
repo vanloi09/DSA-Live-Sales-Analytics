@@ -85,6 +85,8 @@ function pickOp(rng, mix) {
  * @param {number} p.seed
  * @param {object} [p.mix]      probabilities, must sum to 1
  * @param {string} [p.rangeDist='mixed']
+ * @param {object} [p.rangeDistByKind]  per-kind override, e.g. { minmax: 'short' }
+ *        (a dashboard: long revenue sums + short "best day this week" widgets)
  * @param {string} [p.locality='uniform']
  * @param {number} [p.maxValue=200000] new values / corrections in [0, maxValue]
  * @param {number} [p.maxDelta=5000]   rangeAdd delta in [-maxDelta, maxDelta]
@@ -96,6 +98,7 @@ export function generateOps({
   seed,
   mix = DEFAULT_MIX,
   rangeDist = 'mixed',
+  rangeDistByKind = {},
   locality = 'uniform',
   maxValue = 200_000,
   maxDelta = 5_000,
@@ -116,7 +119,7 @@ export function generateOps({
     } else if (kind === 'pointSet') {
       ops.push({ op: 'pointSet', i: randInt(rng, 0, len - 1), v: randInt(rng, 0, maxValue) });
     } else {
-      const k = pickLength(rng, len, rangeDist);
+      const k = pickLength(rng, len, rangeDistByKind[kind] ?? rangeDist);
       const [l, r] = pickRange(rng, len, k, locality);
       if (kind === 'rangeAdd') {
         ops.push({ op: 'rangeAdd', l, r, delta: randInt(rng, -maxDelta, maxDelta) });
@@ -149,3 +152,34 @@ export function generatePhased({ n, seed, phases }) {
 export function toWorkloadJSON(meta, ops) {
   return JSON.stringify({ meta, ops });
 }
+
+/**
+ * X4 workloads (Extension 1): 4 phases each, every phase `count` ops.
+ *
+ * phases4    the proposal's X4: read-heavy -> update-heavy -> range-add
+ *            burst -> min/max browsing (also the Dec 5 selector demo)
+ * dashboard  Dec 6 routing workload: long revenue sums with a few SHORT
+ *            min/max widgets ("best day this week"), a correction burst,
+ *            the dashboard again, then deep min/max analysis on long ranges
+ */
+export const X4_WORKLOADS = {
+  phases4: (count) => [
+    { name: 'read-heavy', count, mix: { query: 0.999, pointSet: 0.001 }, rangeDist: 'long' },
+    { name: 'update-heavy', count, mix: { query: 0.1, pointSet: 0.9 }, rangeDist: 'mixed' },
+    { name: 'range-add burst', count, mix: { query: 0.4, rangeAdd: 0.6 }, rangeDist: 'medium' },
+    { name: 'min/max browsing', count, mix: { query: 0.3, minmax: 0.7 }, rangeDist: 'mixed' },
+  ],
+  dashboard: (count) => [
+    { name: 'dashboard', count, mix: { query: 0.98, minmax: 0.02 }, rangeDist: 'long', rangeDistByKind: { minmax: 'short' } },
+    { name: 'corrections', count, mix: { query: 0.2, pointSet: 0.8 }, rangeDist: 'mixed', rangeDistByKind: { query: 'long' } },
+    { name: 'dashboard again', count, mix: { query: 0.98, minmax: 0.02 }, rangeDist: 'long', rangeDistByKind: { minmax: 'short' } },
+    { name: 'min/max analysis', count, mix: { query: 0.3, minmax: 0.7 }, rangeDist: 'long' },
+  ],
+};
+
+/**
+ * GUI demo step 4 (catalog): one read-heavy then one update-heavy phase.
+ * The GUI uses 2 x 50,000 ops: with 20,000-op phases a switch barely repays
+ * its O(n) rebuild (see X4), so the cost difference would not be visible.
+ */
+export const DEMO_STEP4 = (count) => X4_WORKLOADS.phases4(count).slice(0, 2);

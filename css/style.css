@@ -53,3 +53,33 @@ tr.peak td { background: #fff4e0; }
 .log { margin: 0; padding-left: 22px; font-size: 12.5px; max-height: 360px; overflow: auto; }
 .log li { margin: 3px 0; }
 .log code { background: #f2f5f8; padding: 0 4px; border-radius: 3px; }
+
+/* ---- Dec 7: tree view, cost chart, selector log ---- */
+.treebox { overflow-x: auto; }
+svg.tree { display: block; font-family: system-ui, sans-serif; }
+svg.tree .edge { stroke: #c9d2dc; stroke-width: 1; }
+svg.tree .node rect { fill: #f4f7fa; stroke: #b8c2cf; }
+svg.tree .node.hit rect { fill: #ffe7c2; stroke: #d9822b; stroke-width: 2; }
+svg.tree .node.empty rect { fill: #fafbfc; stroke: #e3e7ec; stroke-dasharray: 3 2; }
+svg.tree .node.empty text { fill: #b0b8c2; }
+svg.tree text { text-anchor: middle; }
+svg.tree .range { font-size: 10px; fill: #5b6675; }
+svg.tree text.label { text-anchor: start; font-size: 11px; fill: #5b6675; font-weight: 600; }
+svg.tree .val { font-size: 12px; font-weight: 600; fill: #12324a; }
+svg.tree .lazy { font-size: 10px; fill: #c45f00; font-weight: 700; text-anchor: end; }
+.log .trace { display: block; font-family: ui-monospace, monospace; font-size: 11px; color: #5b6675; overflow-wrap: anywhere; }
+
+.wlctl { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
+.wlctl label { margin: 2px 0; }
+.wlctl input[type=number] { width: 80px; }
+.wlctl select { width: 270px; }
+canvas#costChart { width: 100%; height: 260px; display: block; margin-top: 8px; }
+#step4 h3 { font-size: 14px; margin: 14px 0 6px; }
+table.sel { font-size: 12px; }
+table.sel td, table.sel th { vertical-align: top; text-align: right; }
+table.sel .l { text-align: left; }
+table.sel .small { font-size: 11px; white-space: nowrap; }
+table.sel .win { color: #1a7f37; font-weight: 600; }
+table.sel .was { color: #7a8594; text-decoration: line-through; }
+.tag { display: inline-block; font-size: 10px; padding: 0 5px; border-radius: 8px; background: #fde2e1; color: #a12622; }
+#wlSummary b { color: #12324a; }

@@ -5,15 +5,26 @@
  * complexity (n = active length, k = range length, t = tail = slots after
  * the edit position):
  *
- *              query   minmax   pointSet   append   rangeAdd
- *   naive      k       k        1          1        k
- *   prefix     1       —        t          1        k + t
- *   fenwick    log n   —        log n      log n    log n
- *   segtree    log n   log n    log n      log n    log n
+ *              query   minmax   minmaxShort  pointSet   append   rangeAdd
+ *   naive      k       k        k            1          1        k
+ *   prefix     1       —        k (scan a[]) t          1        k + t
+ *   fenwick    log n   —        —            log n      log n    log n
+ *   segtree    log n   log n    log n        log n      log n    log n
  *
  * and a calibrated line   ns = fixed + perUnit x work.
  * "—" means the engine cannot answer that kind (capability filter):
- * its predicted cost is +Infinity whenever that kind is in the window.
+ * its predicted cost is +Infinity whenever that kind is in the window,
+ * so the engine is filtered out of the candidate set for that window.
+ *
+ * Short-range routing (Dec 6): a min/max query with k <= cutoff(n) is the
+ * kind "minmaxShort". Engines with a live value array (naive, prefix)
+ * answer it by an O(k) scan, so prefix is NOT filtered out by a few short
+ * min/max look-ups. The segment tree still uses its tree (pending lazy
+ * tags make its leaves stale) and Fenwick keeps no values at all (review
+ * fix #3). cutoff(n) is calibrated, not fixed: the largest k for which a
+ * scan is no slower than the cheapest indexed min/max query at size n:
+ *     cutoff(n) = max k such that scanFixed + scanPerUnit x k <= cost_segtree_minmax(n)
+ * (about 340 at n = 100,000 with the default constants).
  *
  * Because every formula is linear in k and t, the mean cost over the window
  * equals the cost at the window's mean k and mean t, so the monitor only
@@ -51,22 +62,23 @@ const K = (n, k) => k;
 
 /** work(n, k, t) per engine and kind; null = not supported. */
 export const WORK = {
-  naive: { query: K, minmax: K, pointSet: ONE, append: ONE, rangeAdd: K },
-  prefix: { query: ONE, minmax: null, pointSet: (n, k, t) => t, append: ONE, rangeAdd: (n, k, t) => k + t },
-  fenwick: { query: LOG, minmax: null, pointSet: LOG, append: LOG, rangeAdd: LOG },
-  segtree: { query: LOG, minmax: LOG, pointSet: LOG, append: LOG, rangeAdd: LOG },
+  naive: { query: K, minmax: K, minmaxShort: K, pointSet: ONE, append: ONE, rangeAdd: K },
+  prefix: { query: ONE, minmax: null, minmaxShort: K, pointSet: (n, k, t) => t, append: ONE, rangeAdd: (n, k, t) => k + t },
+  fenwick: { query: LOG, minmax: null, minmaxShort: null, pointSet: LOG, append: LOG, rangeAdd: LOG },
+  segtree: { query: LOG, minmax: LOG, minmaxShort: LOG, pointSet: LOG, append: LOG, rangeAdd: LOG },
 };
 
 /**
  * Default constants (ns), rounded from calibrate() on Node 22, n = 32,768
- * (three runs agreed within about 10%).
+ * (three runs agreed within about 10%). pointSet entries re-measured on
+ * Dec 6 after the repeated-batch fix (prefix was 0.07 ns/slot, Fenwick 1.05).
  * [fixed, perUnit] per kind; rebuild constants are ns per element.
  */
 export const DEFAULT_COEFFS = Object.freeze({
-  naive: { query: [21, 1.2], minmax: [21, 1.2], pointSet: [8, 0], append: [10, 0], rangeAdd: [8, 1.0], toArrayPerElem: 36, buildPerElem: 6 },
-  prefix: { query: [21, 0], minmax: null, pointSet: [14, 0.07], append: [9, 0], rangeAdd: [45, 1.2], toArrayPerElem: 32, buildPerElem: 9 },
-  fenwick: { query: [0, 3.5], minmax: null, pointSet: [0, 1.05], append: [0, 2.6], rangeAdd: [0, 3.2], toArrayPerElem: 8, buildPerElem: 10 },
-  segtree: { query: [0, 26], minmax: [0, 26], pointSet: [0, 12.4], append: [0, 15], rangeAdd: [0, 60], toArrayPerElem: 22, buildPerElem: 45 },
+  naive: { query: [21, 1.2], minmax: [21, 1.2], minmaxShort: [21, 1.2], pointSet: [8, 0], append: [10, 0], rangeAdd: [8, 1.0], toArrayPerElem: 36, buildPerElem: 6 },
+  prefix: { query: [21, 0], minmax: null, minmaxShort: [24, 1.2], pointSet: [9, 0.66], append: [9, 0], rangeAdd: [45, 1.2], toArrayPerElem: 32, buildPerElem: 9 },
+  fenwick: { query: [0, 3.5], minmax: null, minmaxShort: null, pointSet: [0, 3.9], append: [0, 2.6], rangeAdd: [0, 3.2], toArrayPerElem: 8, buildPerElem: 10 },
+  segtree: { query: [0, 26], minmax: [0, 26], minmaxShort: [0, 26], pointSet: [0, 11.2], append: [0, 15], rangeAdd: [0, 60], toArrayPerElem: 22, buildPerElem: 45 },
 });
 
 export class CostModel {
@@ -82,7 +94,50 @@ export class CostModel {
 
   /** Can `engine` answer every kind that appears in the window? */
   capable(engine, snapshot) {
-    return KINDS.every((kind) => snapshot.share[kind] === 0 || WORK[engine][kind] !== null);
+    return this.missing(engine, snapshot).length === 0;
+  }
+
+  /** Kinds in the window that `engine` cannot answer (capability filter). */
+  missing(engine, snapshot) {
+    return KINDS.filter((kind) => snapshot.share[kind] > 0 && WORK[engine][kind] === null);
+  }
+
+  /**
+   * Routing cutoff for min/max queries at size n (see header):
+   * the largest k for which a scan on a live-array engine that is not naive
+   * (prefix) costs no more than the cheapest indexed min/max query. Clamped
+   * to [1, maxCutoff]; 0 when no such candidate exists (nothing to route).
+   */
+  shortCutoff(n, candidates = Object.keys(CORE_ENGINES), maxCutoff = 4096) {
+    let indexed = Infinity;
+    let scanFixed = Infinity;
+    let scanPer = Infinity;
+    for (const id of candidates) {
+      if (id === 'naive') continue; // its min/max query already IS the scan; nothing to route
+      if (CORE_ENGINES[id].caps.liveArray) {
+        const c = this.coeffs[id].minmaxShort;
+        if (c && c[1] < scanPer) [scanFixed, scanPer] = c;
+      } else if (WORK[id].minmax !== null) {
+        indexed = Math.min(indexed, this.opCost(id, 'minmax', n, n, 0));
+      }
+    }
+    if (!Number.isFinite(scanPer)) return 0;
+    if (!Number.isFinite(indexed)) return maxCutoff; // nothing indexed can do min/max: scanning is the only way
+    if (scanPer <= 0) return maxCutoff;
+    return Math.max(1, Math.min(maxCutoff, Math.floor((indexed - scanFixed) / scanPer)));
+  }
+
+  /**
+   * Sum-query routing for a live-array engine: largest k for which a scan
+   * of a[l..r] is cheaper than the engine's own query. 0 = never route
+   * (prefix: O(1) query always wins; naive: its query already is the scan).
+   */
+  sumCutoff(engine, n) {
+    if (engine === 'naive' || !CORE_ENGINES[engine].caps.liveArray) return 0;
+    const [fixed, per] = this.coeffs[engine].minmaxShort;
+    const own = this.opCost(engine, 'query', n, 1, 0);
+    if (per <= 0) return 0;
+    return Math.max(0, Math.floor((own - fixed) / per));
   }
 
   /** Predicted ns for ONE operation of `kind`. */
@@ -101,7 +156,7 @@ export class CostModel {
     let total = 0;
     for (const kind of KINDS) {
       const p = snapshot.share[kind];
-      if (p === 0) continue;
+      if (!p) continue;
       total += p * this.opCost(engine, kind, n, snapshot.meanK[kind], snapshot.meanTail[kind]);
     }
     return total;
@@ -153,7 +208,18 @@ function calibratePass({ n, batch, rounds, minMs, now }) {
           const l = randInt(rng, 0, n - k);
           return { op: 'query', l, r: l + k - 1 };
         });
-        const sets = (lo, hi) => opsOf(rng, batch, () => ({ op: 'pointSet', i: randInt(rng, lo, hi), v: randInt(rng, 0, 200_000) }));
+        // Pairs (i, v) then (i, v + 1): repeating the batch must CHANGE values,
+        // otherwise every pointSet after the first pass has delta = 0 and
+        // prefix / Fenwick take their O(1) early exit (bug found by X4, Dec 6).
+        const sets = (lo, hi) => {
+          const ops = [];
+          while (ops.length < batch) {
+            const i = randInt(rng, lo, hi);
+            const v = randInt(rng, 0, 200_000);
+            ops.push({ op: 'pointSet', i, v }, { op: 'pointSet', i, v: v + 1 });
+          }
+          return ops;
+        };
         let sign = 1;
         const adds = (k, lo, hi) => opsOf(rng, batch, () => {
           const l = randInt(rng, lo, Math.min(hi, n - k));
@@ -174,6 +240,16 @@ function calibratePass({ n, batch, rounds, minMs, now }) {
           c.minmax = WORK[id].minmax ? c.query : null;
         }
         if (id === 'prefix') c.query = [c.query[1], 0];
+
+        // ---- minmaxShort: live-array engines scan a[l..r]; segtree uses its tree ----
+        if (id === 'naive') c.minmaxShort = c.query;
+        else if (id === 'prefix') {
+          const scans = (k) => opsOf(rng, batch, () => {
+            const l = randInt(rng, 0, n - k);
+            return { op: 'scan', l, r: l + k - 1 };
+          });
+          c.minmaxShort = fit(4, ns(scans(4)), 256, ns(scans(256)));
+        } else c.minmaxShort = c.minmax;
 
         // ---- pointSet ----
         if (id === 'prefix') {
@@ -237,6 +313,7 @@ function runOps(e, ops) {
     const o = ops[i];
     switch (o.op) {
       case 'query': e.query(o.l, o.r); break;
+      case 'scan': e.scan(o.l, o.r); break;
       case 'pointSet': e.pointSet(o.i, o.v); break;
       case 'rangeAdd': e.rangeAdd(o.l, o.r, o.delta); break;
       case 'append': e.append(o.v); break;
@@ -247,8 +324,10 @@ function runOps(e, ops) {
 
 /**
  * Best-of-rounds mean ns per op. Each round repeats the batch until it lasts
- * at least minMs. Repeating is safe: point sets and queries are idempotent
- * in cost, and range-add batches alternate +1 / -1 (even length).
+ * at least minMs. Repeating is safe only if a repeat does the same WORK:
+ * queries are read-only; point sets come in pairs (v, v + 1) so every
+ * repeat changes the value (a repeated identical set would be a no-op);
+ * range-add batches alternate +1 / -1 (even length).
  */
 function bestNs(e, ops, rounds, now, minMs) {
   runOps(e, ops); // warm-up batch

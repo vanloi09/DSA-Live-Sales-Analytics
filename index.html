@@ -35,6 +35,7 @@
         <button id="demo1">1 · Load [5, 2, 7, 3, 4], query days 2–4</button>
         <button id="demo2">2 · Correct day 3 to 10, query again</button>
         <button id="demo3">3 · Range add +2 on days 2–4 (Ext. 2)</button>
+        <button id="demo4">4 · Scale to 100,000 days: read-heavy → update-heavy (Ext. 1)</button>
       </div>
 
       <h2>Query</h2>
@@ -90,10 +91,46 @@
           </table>
         </section>
         <section class="panel">
-          <h2>Update log <span class="muted">(latest first)</span></h2>
+          <h2>Update log <span class="muted">(latest first, with update trace)</span></h2>
           <ol id="updateLog" class="log"></ol>
         </section>
       </div>
+
+      <section class="panel">
+        <h2>Tree view <span class="muted">(last operation; segment tree or Fenwick, up to 16 days)</span></h2>
+        <div id="treeView" class="treebox"></div>
+      </section>
+
+      <section class="panel" id="step4">
+        <h2>Adaptive selector — demo step 4 <span class="muted">(Extension 1: live cost chart and selector log)</span></h2>
+        <div class="wlctl">
+          <label>Workload
+            <select id="wl">
+              <option value="demo4">Step 4: read-heavy → update-heavy (2 × 50,000 ops)</option>
+              <option value="phases4">X4: 4 phases × 25,000 ops</option>
+              <option value="dashboard">X4: dashboard with short min/max (4 × 25,000)</option>
+            </select>
+          </label>
+          <label>Compare with
+            <select id="wlCompare">
+              <option value="segtree" selected>fixed segtree</option>
+              <option value="fenwick">fixed fenwick</option>
+              <option value="prefix">fixed prefix</option>
+              <option value="naive">fixed naive (slow)</option>
+              <option value="none">nothing</option>
+            </select>
+          </label>
+          <label>Batch <input id="wlBatch" type="number" value="500" min="50" step="50" /></label>
+          <label class="check"><input id="wlCalibrate" type="checkbox" checked /> calibrate cost model in this browser</label>
+          <label class="check"><input id="wlRouting" type="checkbox" checked /> short-range routing</label>
+          <button id="runWl" class="primary">Run on 100,000 days</button>
+          <button id="stopWl" disabled>Stop</button>
+        </div>
+        <canvas id="costChart"></canvas>
+        <p id="wlSummary" class="note">Runs the workload on Auto and on the chosen fixed engine in batches; each point is the mean time per operation of one batch (browser timers are too coarse for single operations). Dashed lines mark Auto's switches.</p>
+        <h3>Selector log</h3>
+        <div id="selectorLog"></div>
+      </section>
     </div>
   </main>
 

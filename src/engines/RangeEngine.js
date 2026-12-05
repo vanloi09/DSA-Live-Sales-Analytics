@@ -15,8 +15,14 @@
 import { checkIndex, checkRange, checkValue } from '../core/validate.js';
 
 export class RangeEngine {
-  /** What the engine can answer. Subclasses override. */
-  static caps = { sum: true, minmax: false, rangeAdd: false };
+  /**
+   * What the engine can answer. Subclasses override.
+   * liveArray: the engine keeps every current value in a plain array, so
+   * scan(l, r) is a valid O(k) answer (short-range routing, Extension 1).
+   * The segment tree is NOT live (pending lazy tags), nor are the Fenwick
+   * trees (they store block sums) — proposal review fix #3.
+   */
+  static caps = { sum: true, minmax: false, rangeAdd: false, liveArray: false };
 
   /** Short id used by the registry, GUI and CSV files. */
   static id = 'base';
@@ -67,6 +73,11 @@ export class RangeEngine {
   /** Aggregate of [l, r] as an Agg record (see core/agg.js). */
   query(l, r) {
     throw new Error(`${this.id}.query() not implemented`);
+  }
+
+  /** Direct O(k) scan of the live value array; only when caps.liveArray. */
+  scan(l, r) {
+    throw new Error(`${this.id} keeps no live value array to scan`);
   }
 
   /** Current values as a plain array, length = len. O(n). */

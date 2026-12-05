@@ -8,6 +8,7 @@
     "test": "node --test \"tests/unit/*.test.mjs\"",
     "x1": "node tests/x1-correctness.mjs",
     "workloads": "node scripts/make-workloads.mjs",
-    "selector": "node scripts/selector-demo.mjs"
+    "selector": "node scripts/selector-demo.mjs",
+    "x4": "node scripts/run-x4.mjs"
   }
 }

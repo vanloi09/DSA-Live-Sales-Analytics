@@ -16,17 +16,19 @@
  *   append     O(1) amortised (only P[len + 1] is new)
  *   rangeAdd   O(n - l)  (a[l..r] += delta, then every prefix after l shifts)
  *   query      O(1)      -> sum and count only (min/max not supported)
+ *   scan       O(k)      -> full Agg from a[] (short-range routing, E1)
  *   toArray    O(n)
  * Memory: (capacity + capacity + 1) x 8 bytes.
  */
 import { RangeEngine, grownCapacity } from './RangeEngine.js';
-import { makeAgg } from '../core/agg.js';
+import { makeAgg, scanAgg } from '../core/agg.js';
 import { COUNTER } from '../core/counter.js';
 
 export class PrefixSumEngine extends RangeEngine {
   static id = 'prefix';
   // rangeAdd is supported but costs O(n); the cost model prices it.
-  static caps = { sum: true, minmax: false, rangeAdd: true };
+  // liveArray: a[] is always current, so short ranges can be scanned (E1 routing).
+  static caps = { sum: true, minmax: false, rangeAdd: true, liveArray: true };
 
   build(values, capacity = Math.max(values.length, 1)) {
     this._checkValues(values);
@@ -88,6 +90,16 @@ export class PrefixSumEngine extends RangeEngine {
     this._checkRange(l, r);
     if (COUNTER.on) COUNTER.touched += 2;
     return makeAgg(this.P[r + 1] - this.P[l], r - l + 1);
+  }
+
+  /**
+   * Short-range routing (Extension 1): scan a[l..r] directly, O(k).
+   * Gives min/max/argmax as well, so AutoEngine can answer a SHORT min/max
+   * query on prefix without an O(n) switch to an engine that supports it.
+   */
+  scan(l, r) {
+    this._checkRange(l, r);
+    return scanAgg(this.a, l, r);
   }
 
   toArray() {

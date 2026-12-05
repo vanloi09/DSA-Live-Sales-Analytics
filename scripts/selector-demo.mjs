@@ -16,7 +16,7 @@ import { AutoEngine } from '../src/selector/AutoEngine.js';
 import { CostModel } from '../src/selector/CostModel.js';
 import { NaiveEngine } from '../src/engines/NaiveEngine.js';
 import { generateSales } from '../src/data/salesGenerator.js';
-import { generatePhased } from '../src/data/workloads.js';
+import { generatePhased, X4_WORKLOADS } from '../src/data/workloads.js';
 import { applyOp, compareAgg } from '../src/bench/replay.js';
 import { setCounting } from '../src/core/counter.js';
 
@@ -26,12 +26,7 @@ const per = Number(args[1] ?? 20_000);
 const seed = Number(args[2] ?? 42);
 const calibrate = process.argv.includes('--calibrate');
 
-export const FOUR_PHASES = (count) => [
-  { name: 'read-heavy', count, mix: { query: 0.999, pointSet: 0.001 }, rangeDist: 'long' },
-  { name: 'update-heavy', count, mix: { query: 0.1, pointSet: 0.9 }, rangeDist: 'mixed' },
-  { name: 'range-add burst', count, mix: { query: 0.4, rangeAdd: 0.6 }, rangeDist: 'medium' },
-  { name: 'min/max browsing', count, mix: { query: 0.3, minmax: 0.7 }, rangeDist: 'mixed' },
-];
+const FOUR_PHASES = X4_WORKLOADS.phases4;
 
 setCounting(false);
 const values = generateSales(n, seed);
@@ -93,5 +88,5 @@ for (const e of auto.log) {
 }
 const perPhase = boundaries.map((b) => auto.log.filter((e) => e.op > b.start && e.op <= b.end + 1).length);
 console.log(`\nSwitches per phase: ${boundaries.map((b, i) => `${b.name} ${perPhase[i]}`).join(', ')}`);
-console.log(`Auto total time ${autoMs.toFixed(0)} ms; final engine: ${auto.active.id}; queries checked against naive ${queries}, mismatches ${mismatches}`);
+console.log(`Auto total time ${autoMs.toFixed(0)} ms; final engine: ${auto.active.id}; short-range scans ${auto.routed} (cutoff ${auto.cutoff}); queries checked against naive ${queries}, mismatches ${mismatches}`);
 process.exit(mismatches === 0 ? 0 : 1);

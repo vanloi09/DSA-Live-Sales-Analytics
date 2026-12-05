@@ -71,6 +71,7 @@ export class FenwickEngine extends RangeEngine {
   pointSet(i, v) {
     this._checkIndex(i);
     this._checkValue(v);
+    if (COUNTER.on && COUNTER.trace) COUNTER.trace.push(`B1:${i + 1}`); // read the old value
     const delta = v - prefix(this.B1, i + 1);
     if (delta !== 0) this._addRange(i + 1, i + 1, delta);
   }
@@ -112,15 +113,24 @@ export class FenwickEngine extends RangeEngine {
   /** a[1] + ... + a[p]. O(log n). */
   _prefixSum(p) {
     if (p === 0) return 0;
-    return prefix(this.B1, p) * p - prefix(this.B2, p);
+    const tr = COUNTER.on ? COUNTER.trace : null;
+    if (tr) tr.push(`B1:${p}`);
+    const b1 = prefix(this.B1, p);
+    if (tr) tr.push(`B2:${p}`);
+    return b1 * p - prefix(this.B2, p);
   }
 
   /** 1-based inclusive [L, R]. Four O(log n) walks; R + 1 > capacity is skipped by add(). */
   _addRange(L, R, delta) {
     const n = this.capacity;
+    const tr = COUNTER.on ? COUNTER.trace : null; // GUI update trace only
+    if (tr) tr.push(`B1@${L}`);
     add(this.B1, n, L, delta);
+    if (tr) tr.push(`B1@${R + 1}`);
     add(this.B1, n, R + 1, -delta);
+    if (tr) tr.push(`B2@${L}`);
     add(this.B2, n, L, delta * (L - 1));
+    if (tr) tr.push(`B2@${R + 1}`);
     add(this.B2, n, R + 1, -delta * R);
   }
 

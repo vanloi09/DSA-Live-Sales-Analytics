@@ -9,7 +9,8 @@
  *   segtree       lazy segment tree, sum/min/max/argmax (Dec 2, E2 + E3)
  *   sparse        sparse table, O(1) min/max           (Dec 3, E3 baseline)
  *   sqrt          square-root decomposition            (Dec 3, E3 baseline)
- *   auto          adaptive selector over naive/prefix/fenwick/segtree (Dec 5, E1)
+ *   auto          adaptive selector over naive/prefix/fenwick/segtree (Dec 5, E1;
+ *                 short-range routing + capability filter log, Dec 6)
  *
  * AutoEngine imports the four core engines itself (not this file), so there
  * is no import cycle.

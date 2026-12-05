@@ -30,6 +30,9 @@
  *   rangeAdd   O(log n)   (at most 4 nodes per level)
  *   query      O(log n)   -> sum, count, min, max, argmax together
  *   toArray    O(n)
+ * Trace (GUI only): with COUNTER.trace set, every visited node id is pushed
+ * (pushes of a lazy tag add the two children), for the tree view.
+ *
  * Memory: 2 x nextPow2(capacity) nodes x (8 + 8 + 8 + 4 + 8) = 36 bytes per node
  *         (about 9.4 MB at capacity 100,000).
  */
@@ -176,7 +179,10 @@ export class SegmentTreeEngine extends RangeEngine {
       this._apply(2 * x, lo, mid, d);
       this._apply(2 * x + 1, mid + 1, hi, d);
       this.LZ[x] = 0;
-      if (COUNTER.on) COUNTER.touched += 2;
+      if (COUNTER.on) {
+        COUNTER.touched += 2;
+        if (COUNTER.trace) COUNTER.trace.push(2 * x, 2 * x + 1);
+      }
     }
   }
 
@@ -197,7 +203,10 @@ export class SegmentTreeEngine extends RangeEngine {
   }
 
   _set(x, lo, hi, i, v) {
-    if (COUNTER.on) COUNTER.touched += 1;
+    if (COUNTER.on) {
+      COUNTER.touched += 1;
+      if (COUNTER.trace) COUNTER.trace.push(x);
+    }
     if (lo === hi) {
       this._leaf(x, i, v);
       return;
@@ -211,7 +220,10 @@ export class SegmentTreeEngine extends RangeEngine {
 
   _add(x, lo, hi, l, r, d) {
     if (r < lo || hi < l) return;
-    if (COUNTER.on) COUNTER.touched += 1;
+    if (COUNTER.on) {
+      COUNTER.touched += 1;
+      if (COUNTER.trace) COUNTER.trace.push(x);
+    }
     if (l <= lo && hi <= r) {
       this._apply(x, lo, hi, d);
       return;
@@ -226,7 +238,10 @@ export class SegmentTreeEngine extends RangeEngine {
   /** Fold the covered nodes into the _q* accumulator, left to right. */
   _query(x, lo, hi, l, r) {
     if (r < lo || hi < l) return;
-    if (COUNTER.on) COUNTER.touched += 1;
+    if (COUNTER.on) {
+      COUNTER.touched += 1;
+      if (COUNTER.trace) COUNTER.trace.push(x);
+    }
     if (l <= lo && hi <= r) {
       this._qS += this.S[x];
       if (this.MN[x] < this._qMN) this._qMN = this.MN[x];

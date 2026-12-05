@@ -1,6 +1,8 @@
 /**
  * GUI wiring (W4, Dec 4): state, controls, chart, table, evidence cards and
  * the catalog demo buttons.
+ * Dec 7 (W5): tree view + text update trace (COUNTER.trace on the one real
+ * call), demo step 4 (workload runner, live cost chart, selector log).
  *
  *   engine     the engine under test (any registry id, including "auto")
  *   reference  a separate NaiveEngine holding the same data; it is only
@@ -13,7 +15,15 @@
 import { ENGINES, createEngine } from '../engines/registry.js';
 import { NaiveEngine } from '../engines/NaiveEngine.js';
 import { generateSales, slotLabel, CATALOG_EXAMPLE } from '../data/salesGenerator.js';
-import { COUNTER, resetCounter, setCounting } from '../core/counter.js';
+import { COUNTER, resetCounter, setCounting, startTrace, stopTrace } from '../core/counter.js';
+import { AutoEngine } from '../selector/AutoEngine.js';
+import { CostModel } from '../selector/CostModel.js';
+import { generatePhased, X4_WORKLOADS, DEMO_STEP4 } from '../data/workloads.js';
+import { percentile } from '../bench/stats.js';
+import { renderTreeView, traceText } from './treeView.js';
+import { CostChart } from './costChart.js';
+import { renderSelectorLog } from './selectorLog.js';
+import { runWorkload, CHECK_K } from './workloadRunner.js';
 import { $, readInt, readRange, writeRange, setDayLimits, showMessage } from './controls.js';
 import { TimelineChart } from './timelineChart.js';
 import { renderRangeTable } from './rangeTable.js';
@@ -36,7 +46,20 @@ const ENGINE_NAMES = {
 const CHECK_MAX_N = 100_000;
 const CHECK_MAX_K = 10_000;
 
-const state = { engine: null, reference: null, sel: [0, 0], log: [], firstLoad: true };
+const state = { engine: null, reference: null, sel: [0, 0], log: [], firstLoad: true, phases: [], running: false, stop: false };
+
+/** Run fn with Auto's clock running; idle time between clicks is not op time. */
+function live(fn) {
+  state.engine.resume?.();
+  try {
+    return fn();
+  } finally {
+    state.engine.pause?.();
+  }
+}
+
+/** The engine that actually did the work (Auto delegates to its active engine). */
+const worker = () => state.engine.active ?? state.engine;
 
 // ---------- setup ----------
 for (const id of Object.keys(ENGINES)) $('engine').append(new Option(ENGINE_NAMES[id] ?? id, id));
@@ -53,7 +76,8 @@ const chart = new TimelineChart($('chart'), {
 
 function engineLabel() {
   const s = state.engine.stats();
-  return s.active ? `auto → ${s.active}` : state.engine.id;
+  if (!s.active) return state.engine.id;
+  return `auto → ${s.active}${state.engine.lastRouted ? ' (short-range scan)' : ''}`;
 }
 
 // ---------- load ----------
@@ -67,9 +91,12 @@ function load(kind = $('dataset').value) {
     // Auto reports its switches into the update log (full selector log: Dec 7, W5)
     const options = id === 'auto' ? { onSwitch: (e) => logSwitch(e) } : undefined;
     state.engine = createEngine(id, options).build(values);
+    state.engine.pause?.();
     state.reference = new NaiveEngine().build(values);
     state.log = [];
+    state.phases = [];
     renderLog();
+    refreshSelectorLog();
     setDayLimits(state.engine.len);
     refreshChart();
 
@@ -102,29 +129,35 @@ function refreshChart() {
 }
 
 // ---------- query ----------
-function runQuery() {
+function runQuery({ sumOnly = false } = {}) {
   try {
     const { engine, reference } = state;
     const [l, r] = readRange(engine.len);
-    const wantMinMax = $('wantMinMax').checked;
+    const wantMinMax = !sumOnly && $('wantMinMax').checked;
+    if (sumOnly) $('wantMinMax').checked = false;
 
     // 1. the real call, with the work counter on
     setCounting(true);
     resetCounter();
-    const res = engine.query(l, r, wantMinMax);
+    startTrace();
+    const res = live(() => engine.query(l, r, wantMinMax));
+    const trace = stopTrace();
     const touched = COUNTER.touched;
 
     // 2. latency: repeat the same (read-only) query on the engine that
     //    answered, counter off, until the batch lasts >= 2 ms.
     //    For Auto we time its active engine so the batch does not flood
     //    the selector's workload window.
+    //    If Auto answered with a short-range scan, time the scan.
     const timed = engine.active ?? engine;
+    const routed = !!engine.lastRouted;
     setCounting(false);
     let reps = 1;
     let ms = 0;
     for (;;) {
       const t0 = performance.now();
-      for (let k = 0; k < reps; k++) timed.query(l, r, wantMinMax);
+      if (routed) for (let k = 0; k < reps; k++) timed.scan(l, r);
+      else for (let k = 0; k < reps; k++) timed.query(l, r, wantMinMax);
       ms = performance.now() - t0;
       if (ms >= 2 || reps >= 4096) break;
       reps *= 2;
@@ -154,6 +187,8 @@ function runQuery() {
       argmax: Number.isNaN(res.min) ? -1 : res.argmax,
       onEdit: (i, v) => pointSet(i, v),
     });
+    renderTreeView($('treeView'), worker(), trace, `query days ${l + 1}–${r + 1}`);
+    refreshSelectorLog();
     return res;
   } catch (err) {
     showMessage(err.message, 'error');
@@ -187,15 +222,21 @@ function update(text, fn) {
     const { engine, reference } = state;
     setCounting(true);
     resetCounter();
+    startTrace();
+    engine.resume?.();
     const t0 = performance.now();
     fn(engine);
     const ms = performance.now() - t0;
+    engine.pause?.();
+    const trace = stopTrace();
     const touched = COUNTER.touched;
     setCounting(false);
     fn(reference);
     setCounting(true);
 
-    state.log.unshift({ text, engine: engineLabel(), touched, ms });
+    const who = worker().id;
+    state.log.unshift({ text, engine: engineLabel(), touched, ms, trace: traceText(who, trace) });
+    renderTreeView($('treeView'), worker(), trace, text);
     if (state.log.length > 30) state.log.pop();
     renderLog();
     setDayLimits(engine.len);
@@ -220,10 +261,20 @@ function opTime(ms) {
   return ms <= 0.1 ? '<span class="muted">below browser timer resolution (0.1 ms)</span>' : `${formatLatency(ms)} <span class="muted">(single op)</span>`;
 }
 
+function refreshSelectorLog() {
+  const box = $('selectorLog');
+  if (!(state.engine instanceof AutoEngine)) {
+    box.innerHTML = '<p class="muted">The selector log belongs to the <b>auto</b> engine. Choose it above, or press <b>Run on 100,000 days</b> / demo step 4.</p>';
+    return;
+  }
+  renderSelectorLog(box, state.engine.log, { phases: state.phases, stats: state.engine.stats() });
+}
+
 function logSwitch(e) {
   state.log.unshift({ html: `⇄ <b>Auto switched ${e.from} → ${e.to}</b> after op ${fmt.format(e.op)} · rebuild ${formatLatency(e.measuredRebuildMs)} · <span class="muted">${e.reason}</span>` });
   if (state.log.length > 30) state.log.pop();
   renderLog();
+  if (!state.running) refreshSelectorLog();
 }
 
 function renderLog() {
@@ -240,7 +291,8 @@ function renderLog() {
       ol.append(li);
       continue;
     }
-    li.innerHTML = `${x.text} · <code>${x.engine}</code> · touched ${fmt.format(x.touched)} · ${opTime(x.ms)}`;
+    li.innerHTML = `${x.text} · <code>${x.engine}</code> · touched ${fmt.format(x.touched)} · ${opTime(x.ms)}` +
+      (x.trace ? `<span class="trace">trace: ${x.trace}</span>` : '');
     ol.append(li);
   }
 }
@@ -272,16 +324,125 @@ $('demo2').addEventListener('click', () => {
 $('demo3').addEventListener('click', () => {
   if (state.engine.len !== 5) $('demo1').click();
   writeRange(1, 3);
-  const before = state.engine.query(1, 3).sum;
+  const before = live(() => state.engine.query(1, 3)).sum;
   if (!update('Range add +2 on days 2–4', (e) => e.rangeAdd(1, 3, 2))) return;
   const res = runQuery();
   showMessage(`Step 3 (Extension 2) — +2 on 3 days adds 6: ${expectText(res, before + 6)}`);
 });
 
+// ---------- demo step 4: adaptive selector on 100,000 days ----------
+const costChart = new CostChart($('costChart'));
+const STEP4_N = 100_000;
+const fmtNs = (ns) => (ns >= 1e6 ? `${(ns / 1e6).toFixed(2)} ms` : ns >= 1e3 ? `${(ns / 1e3).toFixed(2)} µs` : `${ns.toFixed(0)} ns`);
+
+async function runStep4(kind = $('wl').value) {
+  if (state.running) return;
+  try {
+    const seed = readInt('seed', 'Seed');
+    const batch = readInt('wlBatch', 'Batch');
+    if (batch < 50) throw new RangeError('Batch must be at least 50 operations');
+    const fixedId = $('wlCompare').value === 'none' ? null : $('wlCompare').value;
+    const phases = kind === 'demo4' ? DEMO_STEP4(50_000) : X4_WORKLOADS[kind](25_000);
+    const { ops, boundaries } = generatePhased({ n: STEP4_N, seed: seed + 1, phases });
+    if (fixedId && !ENGINES[fixedId].caps.minmax && ops.some((o) => o.op === 'minmax')) {
+      throw new Error(`fixed ${fixedId} cannot answer the min/max queries in this workload; compare with segtree or naive`);
+    }
+
+    state.running = true;
+    state.stop = false;
+    for (const id of ['runWl', 'demo4', 'load', 'engine']) $(id).disabled = true;
+    $('stopWl').disabled = false;
+    $('dataset').value = String(STEP4_N);
+    $('engine').value = 'auto';
+    showMessage(`Step 4 — generating ${fmt.format(STEP4_N)} days and ${fmt.format(ops.length)} operations…`);
+    await new Promise((r) => setTimeout(r, 30)); // let the message paint
+
+    const values = generateSales(STEP4_N, seed);
+    let model = CostModel.defaults();
+    if ($('wlCalibrate').checked) {
+      if (!state.browserModel) {
+        showMessage('Calibrating the cost model in this browser (once, about 1–3 s)…');
+        await new Promise((r) => setTimeout(r, 30));
+        state.browserModel = CostModel.calibrate({ n: STEP4_N, batch: 1024 });
+      }
+      model = state.browserModel;
+    }
+    const auto = new AutoEngine({ model, routing: $('wlRouting').checked, onSwitch: (e) => logSwitch(e) }).build(values, STEP4_N);
+    auto.pause();
+    const fixed = fixedId ? createEngine(fixedId).build(values, STEP4_N) : null;
+    const reference = new NaiveEngine().build(values, STEP4_N);
+    state.engine = auto;
+    state.reference = reference;
+    state.phases = boundaries;
+    state.log = [];
+    renderLog();
+    setDayLimits(STEP4_N);
+    refreshChart();
+    costChart.clear(ops.length, boundaries, `auto (${$('wlRouting').checked ? 'routing on' : 'routing off'})`, fixedId ? `fixed ${fixedId}` : null);
+    showMessage(`Step 4 — replaying ${boundaries.map((b) => b.name).join(' → ')} on auto${fixedId ? ` and fixed ${fixedId}` : ''}…`);
+
+    const summary = (r, done) => {
+      const p95a = percentile(r.autoBatchNs, 95);
+      const p95f = fixed ? percentile(r.fixedBatchNs, 95) : NaN;
+      const ratio = fixed ? r.fixedMs / r.autoMs : NaN;
+      const st = auto.stats();
+      $('wlSummary').innerHTML =
+        `${done ? '<b>Done.</b>' : 'Running…'} ${fmt.format(r.ops)} / ${fmt.format(ops.length)} ops · ` +
+        `<b>auto</b>${model.calibrated ? ' (calibrated here)' : ' (default constants)'}: ${r.autoMs.toFixed(1)} ms total, p95 of batch means ${fmtNs(p95a)}/op, ${st.switches} switch${st.switches === 1 ? '' : 'es'}, ${fmt.format(st.routed)} short-range scans, now on <b>${st.active}</b>` +
+        (fixed ? ` · <b>fixed ${fixedId}</b>: ${r.fixedMs.toFixed(1)} ms, p95 ${fmtNs(p95f)}/op · auto is <b>${ratio >= 1 ? `${ratio.toFixed(2)}× faster` : `${(1 / ratio).toFixed(2)}× slower`}</b>` : '') +
+        ` · answers checked against naive: ${fmt.format(r.checked)} ${r.mismatches ? `<span class="bad">✗ ${r.mismatches} mismatches (${r.firstMismatch})</span>` : '<span class="ok">✓ 0 mismatches</span>'}` +
+        `, ${fmt.format(r.skipped)} long ranges (k > ${fmt.format(CHECK_K)}) not checked live (X1 covers them in Node)` +
+        `<br><span class="muted">Browser timing: batch means of ${batch} ops (performance.now() is rounded to ~0.1 ms). Totals include Auto's rebuilds. ` +
+        `For per-operation p95 use <code>node scripts/run-x4.mjs</code>.</span>`;
+    };
+
+    const res = await runWorkload({
+      auto, fixed, reference, ops, batch,
+      onBatch: ({ op, autoNs, fixedNs }) => {
+        costChart.push('auto', op, autoNs);
+        if (fixed) costChart.push('fixed', op, fixedNs);
+      },
+      onProgress: (r) => {
+        costChart.setSwitches(auto.log.map((e) => ({ op: e.op, from: e.from, to: e.to })));
+        costChart.draw();
+        summary(r, false);
+      },
+      cancelled: () => state.stop,
+    });
+    auto.flushLog();
+    costChart.setSwitches(auto.log.map((e) => ({ op: e.op, from: e.from, to: e.to })));
+    costChart.draw();
+    summary(res, true);
+    state.running = false;
+    refreshSelectorLog();
+    refreshChart();
+    writeRange(STEP4_N - 30, STEP4_N - 1);
+    const switches = auto.log.length;
+    runQuery({ sumOnly: true }); // a min/max request here would force a switch nobody asked for
+    showMessage(`Step 4 — ${state.stop ? 'stopped' : 'done'}: Auto made ${switches} switch${switches === 1 ? '' : 'es'} (see the selector log); the GUI now continues on this Auto engine. ` +
+      `Tick "Also min/max" and query to see the capability rule.`);
+  } catch (err) {
+    showMessage(err.message, 'error');
+  } finally {
+    state.running = false;
+    for (const id of ['runWl', 'demo4', 'load', 'engine']) $(id).disabled = false;
+    $('stopWl').disabled = true;
+  }
+}
+
+$('runWl').addEventListener('click', () => runStep4());
+$('stopWl').addEventListener('click', () => (state.stop = true));
+$('demo4').addEventListener('click', () => {
+  $('wl').value = 'demo4';
+  $('wlCompare').value = 'segtree';
+  runStep4('demo4');
+  $('step4').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
 // ---------- buttons ----------
 $('load').addEventListener('click', () => load());
 $('engine').addEventListener('change', () => load());
-$('query').addEventListener('click', runQuery);
+$('query').addEventListener('click', () => runQuery());
 $('edit').addEventListener('click', () => {
   try {
     pointSet(readInt('editDay', 'Day') - 1, readInt('editValue', 'New value'));

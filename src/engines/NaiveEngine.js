@@ -15,12 +15,12 @@
  * Memory: capacity x 8 bytes (Float64Array).
  */
 import { RangeEngine, grownCapacity } from './RangeEngine.js';
-import { makeAgg } from '../core/agg.js';
+import { scanAgg } from '../core/agg.js';
 import { COUNTER } from '../core/counter.js';
 
 export class NaiveEngine extends RangeEngine {
   static id = 'naive';
-  static caps = { sum: true, minmax: true, rangeAdd: true };
+  static caps = { sum: true, minmax: true, rangeAdd: true, liveArray: true };
 
   build(values, capacity = Math.max(values.length, 1)) {
     this._checkValues(values);
@@ -63,22 +63,12 @@ export class NaiveEngine extends RangeEngine {
 
   query(l, r) {
     this._checkRange(l, r);
-    const a = this.a;
-    let sum = 0;
-    let min = Infinity;
-    let max = -Infinity;
-    let argmax = -1;
-    for (let i = l; i <= r; i++) {
-      const v = a[i];
-      sum += v;
-      if (v < min) min = v;
-      if (v > max) { // strict ">" keeps the EARLIEST index on ties
-        max = v;
-        argmax = i;
-      }
-    }
-    if (COUNTER.on) COUNTER.touched += r - l + 1;
-    return makeAgg(sum, r - l + 1, min, max, argmax);
+    return scanAgg(this.a, l, r);
+  }
+
+  /** Short-range routing (Extension 1): the naive query already is a scan. */
+  scan(l, r) {
+    return this.query(l, r);
   }
 
   toArray() {

@@ -15,9 +15,11 @@
  *                  switch only if saving > R x (1 + margin)
  *
  * horizon = how many more operations we expect in the current regime.
- * Rule ("regime age"): if B has been the predicted cheapest at every check
- * for the last T operations, expect about T more, and never less than one
- * window:  horizon = max(W, T).  A one-window horizon alone is too
+ * Rule ("regime age"): if C has been clearly beaten (some candidate at
+ * least minGain cheaper) at every check for the last T operations, expect
+ * about T more, and never less than one window:  horizon = max(W, T).
+ * (AutoEngine tracks T; the age is of "C is beaten", not of one winner,
+ * so two near-equal alternatives taking turns do not reset it.)  A one-window horizon alone is too
  * pessimistic: at n = 100,000 a rebuild costs about 3 ms, which a gain of
  * 0.4 µs/op (segtree -> prefix on long sums) needs ~7,500 ops to repay.
  * With the age rule a regime that keeps going is eventually worth the
@@ -56,7 +58,7 @@ export function rank({ current, candidates, snapshot, n, model }) {
  * @param {import('./CostModel.js').CostModel} p.model
  * @param {number} p.opsSinceSwitch
  * @param {number} p.window            W
- * @param {number} [p.bestAge=0]      ops for which the cheapest engine has stayed cheapest
+ * @param {number} [p.bestAge=0]      ops for which the current engine has been clearly beaten
  * @param {object} [p.policy]
  * @returns {{ action: 'stay'|'switch', to: string, reason: string, costs: Record<string, number>,
  *             gainPerOp: number, saving: number, rebuild: number }}

@@ -110,8 +110,10 @@ export class FenwickPlainEngine extends RangeEngine {
 export function prefix(T, j) {
   let s = 0;
   let steps = 0;
+  const tr = COUNTER.on ? COUNTER.trace : null;
   while (j > 0) {
     s += T[j];
+    if (tr) tr.push(j);
     j -= j & -j;
     steps++;
   }
@@ -122,8 +124,10 @@ export function prefix(T, j) {
 /** Add d at tree position j (1-based) and every cell that covers it. O(log n). */
 export function add(T, size, j, d) {
   let steps = 0;
+  const tr = COUNTER.on ? COUNTER.trace : null;
   while (j <= size) {
     T[j] += d;
+    if (tr) tr.push(j);
     j += j & -j;
     steps++;
   }

@@ -14,6 +14,20 @@
  * can answer it, BEFORE the query runs, so Auto never returns a wrong or
  * missing min/max.
  *
+ * Short-range routing (Dec 6): a min/max query with k <= cutoff(n) is
+ * recorded as "minmaxShort". If the active engine keeps a live value array
+ * (prefix), Auto answers it with active.scan(l, r) in O(k) instead of
+ * switching. Long min/max queries still trigger the capability rule. The
+ * cutoff is recomputed at every check from the cost model (it grows with
+ * log n). Sum queries are routed the same way whenever a scan is predicted
+ * cheaper than the active engine's own query (never for prefix, whose
+ * query is O(1)). Routing can be turned off ({ routing: false }) for the
+ * X4 ablation.
+ *
+ * Capability filter: at every check, candidates that cannot answer some
+ * kind in the window are removed (priced +Infinity); the log lists them
+ * with the missing kinds.
+ *
  * Every switch is logged with: operation index, from -> to, reason, the
  * window statistics, predicted ns/op of every candidate, predicted saving,
  * rebuild time measured, and the measured mean ns/op before the switch and
@@ -27,7 +41,7 @@ import { RangeEngine } from '../engines/RangeEngine.js';
 import { checkIndex } from '../core/validate.js';
 import { WorkloadMonitor, describeSnapshot } from './WorkloadMonitor.js';
 import { CostModel, CORE_ENGINES, WORK } from './CostModel.js';
-import { decide, rank } from './SwitchPolicy.js';
+import { decide, rank, DEFAULT_POLICY } from './SwitchPolicy.js';
 
 const now = () => performance.now();
 
@@ -47,6 +61,7 @@ export class AutoEngine extends RangeEngine {
    *                                   (default 5W: one 2,000-op window lasts ~0.2 ms, so a
    *                                   single GC pause or JIT warm-up would dominate it)
    * @param {(entry) => void} [o.onSwitch]
+   * @param {boolean} [o.routing=true] short-range routing on / off
    */
   constructor({
     candidates = Object.keys(CORE_ENGINES),
@@ -57,6 +72,7 @@ export class AutoEngine extends RangeEngine {
     policy = {},
     onSwitch = null,
     measureOps = 5 * window,
+    routing = true,
   } = {}) {
     super();
     for (const id of [...candidates, initial]) {
@@ -70,6 +86,7 @@ export class AutoEngine extends RangeEngine {
     this.policy = policy;
     this.onSwitch = onSwitch;
     this.measureOps = measureOps;
+    this.routing = routing;
     this.monitor = new WorkloadMonitor(window);
     this.active = null;
     this.log = [];
@@ -99,8 +116,11 @@ export class AutoEngine extends RangeEngine {
     this.sinceCheck = 0;
     this.periods = []; // [{ ops, ms }] since the last switch, for measured ns/op
     this.periodStart = now();
-    this.bestId = null; // cheapest engine at the last check
-    this.bestSince = 0; // op index since which it has stayed cheapest
+    this.beatenSince = null; // op index since which the active engine has been clearly beaten
+    this.routed = 0; // queries answered by a short-range scan
+    this.lastRouted = false; // was the latest query routed? (GUI evidence)
+    this.pausedAt = null;
+    this._updateCutoffs();
     return this;
   }
 
@@ -134,11 +154,20 @@ export class AutoEngine extends RangeEngine {
    *        (workload op "minmax"); sum-only engines are switched away first.
    */
   query(l, r, needMinMax = false) {
-    const kind = needMinMax ? 'minmax' : 'query';
     this._checkRange(l, r); // reject bad input before any switch
-    if (needMinMax) this._ensure('minmax', l, r);
-    const res = this.active.query(l, r);
-    this._after(kind, r - l + 1, 0);
+    const k = r - l + 1;
+    let kind = 'query';
+    if (needMinMax) {
+      kind = this.routing && k <= this.cutoff ? 'minmaxShort' : 'minmax';
+      this._ensure(kind, l, r);
+    }
+    // route to a direct scan only on engines with a live value array
+    const scan = this.active.caps.liveArray && this.active.id !== 'naive' &&
+      (kind === 'minmaxShort' || (kind === 'query' && k <= this.sumCut));
+    const res = scan ? this.active.scan(l, r) : this.active.query(l, r);
+    if (scan) this.routed++;
+    this.lastRouted = scan;
+    this._after(kind, k, 0);
     return res;
   }
 
@@ -155,6 +184,8 @@ export class AutoEngine extends RangeEngine {
       ...super.stats(),
       active: this.active?.id,
       switches: this.log.length,
+      routed: this.routed,
+      cutoff: this.cutoff,
       monitorBytes: this.monitor.bytes(),
       calibrated: this.model.calibrated,
     };
@@ -168,6 +199,26 @@ export class AutoEngine extends RangeEngine {
     if (++this.sinceCheck >= this.checkEvery) this._check();
   }
 
+  /**
+   * Stop counting wall time as operation time (the GUI calls this while it
+   * waits for the user or redraws between chunks of a workload).
+   */
+  pause() {
+    if (this.pausedAt === null) this.pausedAt = now();
+  }
+
+  resume() {
+    if (this.pausedAt === null) return;
+    this.periodStart += now() - this.pausedAt;
+    this.pausedAt = null;
+  }
+
+  /** Routing cutoffs depend on n and on the active engine. O(engines). */
+  _updateCutoffs() {
+    this.cutoff = this.routing ? this.model.shortCutoff(this.len, this.candidates) : 0;
+    this.sumCut = this.routing ? this.model.sumCutoff(this.active.id, this.len) : 0;
+  }
+
   _check() {
     const t = now();
     this.periods.push({ ops: this.sinceCheck, ms: t - this.periodStart });
@@ -177,21 +228,27 @@ export class AutoEngine extends RangeEngine {
     const snapshot = this.monitor.snapshot();
     const ctx = { current: this.active.id, candidates: this.candidates, snapshot, n: this.len, model: this.model };
 
-    // regime age: for how many ops has the same engine been the cheapest?
-    const { best } = rank(ctx);
-    if (best !== this.bestId) {
-      this.bestId = best;
-      this.bestSince = this.opIndex;
-    }
+    // Regime age: for how many ops has the ACTIVE engine been clearly beaten
+    // (by at least minGain) by some candidate? Measuring the age of one
+    // particular winner instead is fragile: when two alternatives are close
+    // (prefix 54 vs Fenwick 58 ns/op on long sums) the winner flips from
+    // check to check and the age never grows (found by X4, Dec 6).
+    const { costs, best } = rank(ctx);
+    const minGain = this.policy.minGain ?? DEFAULT_POLICY.minGain;
+    const beaten = best !== this.active.id && costs[best] <= (1 - minGain) * costs[this.active.id];
+    if (!beaten) this.beatenSince = null;
+    else if (this.beatenSince === null) this.beatenSince = this.opIndex;
     const d = decide({
       ...ctx,
       opsSinceSwitch: this.opIndex - this.lastSwitchOp,
       window: this.window,
-      bestAge: this.opIndex - this.bestSince,
+      bestAge: beaten ? this.opIndex - this.beatenSince : 0,
       policy: this.policy,
     });
+    d.filtered = this._filtered(snapshot);
     this.lastDecision = d;
     if (d.action === 'switch') this._switchTo(d.to, d);
+    this._updateCutoffs();
     this.periodStart = now(); // the rebuild is timed separately, not as op time
   }
 
@@ -212,8 +269,10 @@ export class AutoEngine extends RangeEngine {
     }
     if (best === null) throw new Error(`AutoEngine: no candidate supports ${kind}`);
     const costs = Object.fromEntries(this.candidates.map((id) => [id, this.model.predict(id, snap, this.len)]));
+    const what = kind === 'minmax' && this.routing ? `a long min/max (k = ${r - l + 1} > cutoff ${this.cutoff})` : kind;
     this._switchTo(best, {
-      reason: `capability: ${this.active.id} cannot answer ${kind}; ${best} is the cheapest engine that can`,
+      filtered: this.candidates.filter((id) => WORK[id][kind] === null).map((id) => ({ id, missing: [kind] })),
+      reason: `capability: ${this.active.id} cannot answer ${what}; ${best} is the cheapest engine that can`,
       costs,
       gainPerOp: NaN,
       saving: NaN,
@@ -231,6 +290,7 @@ export class AutoEngine extends RangeEngine {
     const next = new CORE_ENGINES[to]().build(values, this.active.capacity);
     const rebuildMs = now() - t0;
     this.active = next;
+    this._updateCutoffs();
 
     const entry = {
       op: this.opIndex,
@@ -240,6 +300,9 @@ export class AutoEngine extends RangeEngine {
       window: describeSnapshot(snap),
       share: snap.share,
       predictedNs: d.costs, // ns/op of every candidate on the window
+      filtered: d.filtered ?? [], // capability filter: [{ id, missing: [kinds] }]
+      cutoff: this.cutoff,
+      routedSoFar: this.routed,
       predictedGainNsPerOp: d.gainPerOp,
       predictedSavingMs: d.saving / 1e6,
       horizonOps: d.horizon ?? null,
@@ -252,10 +315,21 @@ export class AutoEngine extends RangeEngine {
     this._fillMeasuredAfter(true); // close the previous entry, if still open
     this.log.push(entry);
     this.lastSwitchOp = this.opIndex;
+    this.beatenSince = null;
     this.sinceCheck = 0;
     this.periods = [];
     this.periodStart = now();
     if (this.onSwitch) this.onSwitch(entry);
+  }
+
+  /** Candidates removed by the capability filter for this window. */
+  _filtered(snapshot) {
+    const out = [];
+    for (const id of this.candidates) {
+      const missing = this.model.missing(id, snapshot);
+      if (missing.length) out.push({ id, missing });
+    }
+    return out;
   }
 
   /** Mean measured ns/op over the last measureOps ops since the last switch (null if none). */
