@@ -1,5 +1,5 @@
 /**
- * Workload runner for demo step 4 (W5, Dec 7): replay an operation stream
+ * Workload runner for demo step 4: replay an operation stream
  * on Auto and on one fixed engine side by side, in batches, without
  * freezing the page.
  *
@@ -14,7 +14,7 @@
  * After every chunk of batches the runner yields to the browser
  * (setTimeout 0) and calls onProgress so the cost chart grows live.
  *
- * Counting is switched off during the run (timing mode, review fix #15).
+ * Counting is switched off during the run (timing mode).
  */
 import { applyOp, compareAgg } from '../bench/replay.js';
 import { setCounting, COUNTER } from '../core/counter.js';

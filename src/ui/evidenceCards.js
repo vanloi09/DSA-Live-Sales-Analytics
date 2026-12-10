@@ -7,7 +7,7 @@
  *   Reference check naive answer computed OUTSIDE the timed region:
  *                   ✓ / ✗ / "skipped" (never a false ✓)
  *   Query latency   mean of a batch of repeated queries (browser timers are
- *                   coarse, see proposal review fix #4)
+ *                   coarse, about 0.1 ms)
  *   Elements touched, engine memory (typed-array byteLength), active engine
  */
 import { avg } from '../core/agg.js';
@@ -26,8 +26,8 @@ export function formatVND(thousands) {
 }
 
 export function formatBytes(b) {
-  if (b >= 1 << 20) return `${fmt2.format(b / (1 << 20))} MB`;
-  if (b >= 1 << 10) return `${fmt2.format(b / (1 << 10))} KB`;
+  if (b >= 1e6) return `${fmt2.format(b / 1e6)} MB`;
+  if (b >= 1e3) return `${fmt2.format(b / 1e3)} KB`;
   return `${fmt.format(b)} B`;
 }
 

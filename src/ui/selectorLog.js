@@ -1,5 +1,5 @@
 /**
- * Selector log (W5, Dec 7): every Auto switch with
+ * Selector log: every Auto switch with
  *   when (operation, phase), from → to, the reason in words,
  *   the window statistics that drove it,
  *   which candidates the capability filter removed,
@@ -27,11 +27,15 @@ const ms = (v) => (v === null || v === undefined || Number.isNaN(v) ? '–' : Nu
 export function renderSelectorLog(box, log, { phases = [], stats = null } = {}) {
   box.innerHTML = '';
   if (stats) {
-    const p = document.createElement('p');
-    p.className = 'note';
-    p.innerHTML = `Active engine: <b>${stats.active}</b> · switches: <b>${log.length}</b> · ` +
-      `short-range scans: <b>${fmt0.format(stats.routed)}</b> (min/max with k ≤ cutoff <b>${fmt0.format(stats.cutoff)}</b> answered from prefix's value array without a switch)`;
-    box.append(p);
+    const p = document.createElement('div');
+    p.className = 'selstats';
+    p.innerHTML = `<span>Active engine<b>${stats.active}</b></span><span>Switches<b>${log.length}</b></span>` +
+      `<span>Short-range scans<b>${fmt0.format(stats.routed)}</b></span>` +
+      `<span>Short-range cutoff<b>${fmt0.format(stats.cutoff)} days</b></span>`;
+    const q = document.createElement('p');
+    q.className = 'note';
+    q.textContent = 'A min/max query over at most the cutoff is answered by scanning prefix\'s value array, so it does not force a switch away from prefix.';
+    box.append(p, q);
   }
   if (!log.length) {
     const p = document.createElement('p');

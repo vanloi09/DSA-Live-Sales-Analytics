@@ -1,5 +1,5 @@
 /**
- * "Experiment results" panel (Dec 9): the X2–X6 report figures inside the
+ * "Experiment results" panel: the X2–X6 report figures inside the
  * main GUI, so the demo needs only one page.
  *
  * These figures are NOT live. They were measured beforehand in Node with
@@ -25,7 +25,7 @@ async function getJSON(path) {
 
 /**
  * Figures grouped by experiment, each with the question it answers
- * (proposal §5). A figure missing from the manifest is simply skipped;
+ * (as in the project proposal). A figure missing from the manifest is simply skipped;
  * a figure in the manifest but not listed here goes to "Other".
  */
 const GROUPS = [
@@ -99,7 +99,7 @@ export async function renderExperimentsPanel(root) {
     view.innerHTML = `
       <h3 class="xq">${group.id}${group.q ? ` · ${group.q}` : ''} <span class="muted">— ${label}</span></h3>
       <div class="xfig">${svg ?? `<p class="note">results/figures/${fig.name}.svg not found — run <code>npm run figures</code>.</p>`}</div>
-      <p class="xcap">${fig.caption.replace(/^X\d[^:]*:\s*/, '')}</p>
+      <p class="xcap">${fig.caption.replace(/^X\d[^:]*:\s*/, '').replace(/^./, (c) => c.toUpperCase())}</p>
       <p class="xsrc">Source: ${src} · <a href="${BASE}figures/${fig.name}.svg" target="_blank" rel="noopener">open figure</a></p>
       <details class="repro"><summary>How to reproduce</summary>
         <p>Run <code>npm run experiments</code> (about 17 min; or <code>npm run x2</code> … <code>npm run x6</code> one at a time), then

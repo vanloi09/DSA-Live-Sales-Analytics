@@ -1,5 +1,5 @@
 /**
- * Report figures from the experiment CSVs (Dec 9). No dependencies: reads
+ * Report figures from the experiment CSVs. No dependencies: reads
  * results/*.csv and writes plain SVG to results/figures/, plus an
  * index.html gallery and a manifest.json that the GUI's "Experiment results"
  * panel reads. Every number drawn comes from a CSV in results/.
@@ -11,6 +11,11 @@
  *   - a legend on every multi-series figure plus labels at line ends,
  *     so identity never depends on colour alone
  *   - hovering a marker in a browser shows its exact value (<title>)
+ *   - each figure leads with its finding as the headline (taken from the
+ *     caption) and the measured quantity as a small kicker above it
+ *   - series the finding is about keep full colour; the others are drawn
+ *     lighter (panel option `focus`), so the eye lands on the evidence first
+ *   - palette and type match the GUI (css/style.css)
  *
  * Usage: node scripts/make-figures.mjs   (after the run-x*.mjs scripts)
  */
@@ -53,24 +58,26 @@ function readCSV(path) {
 }
 
 // ---------------------------------------------------------------- style
-const INK = '#191919';
-const INK2 = '#666666';
-const GRID = '#e6e6e6';
-const AXIS = '#bdbdbd';
-const SURFACE = '#ffffff';
+const INK = '#1f2a2e';
+const INK2 = '#6b7476';
+const GRID = '#ebe5d8';
+const AXIS = '#cfc6b4';
+const SURFACE = '#fffdf9';
+const ACCENT = '#c4572e';
 const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+const SERIF = "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif";
 
-// Categorical slots from the validated reference palette, in fixed order.
+// One fixed colour and shape per engine, in the GUI's palette (earthy, not neon).
 const STYLE = {
-  segtree: { color: '#257de0', shape: 'circle', label: 'segment tree' },
-  fenwick: { color: '#f47230', shape: 'square', label: 'Fenwick (two-BIT)' },
-  prefix: { color: '#00b894', shape: 'triangle', label: 'prefix sums' },
-  sqrt: { color: '#f2a600', shape: 'diamond', label: 'sqrt decomposition' },
-  fenwickPlain: { color: '#ee7fac', shape: 'triangleDown', label: 'Fenwick (plain)' },
-  sparse: { color: '#008a17', shape: 'cross', label: 'sparse table' },
-  auto: { color: '#6a4ce2', shape: 'ring', label: 'Auto (Ext. 1)' },
-  naive: { color: '#8a8a8a', shape: 'squareOpen', label: 'naive (reference)', dash: '5 4' },
-  autoNoRouting: { color: '#6a4ce2', shape: 'circle', label: 'Auto, routing off', dash: '2 3' },
+  segtree: { color: '#0e6b66', shape: 'circle', label: 'segment tree' },
+  fenwick: { color: '#c4572e', shape: 'square', label: 'Fenwick (two-BIT)' },
+  prefix: { color: '#b8860b', shape: 'triangle', label: 'prefix sums' },
+  sqrt: { color: '#7b4b94', shape: 'diamond', label: 'sqrt decomposition' },
+  fenwickPlain: { color: '#d4849a', shape: 'triangleDown', label: 'Fenwick (plain)' },
+  sparse: { color: '#3d6c9e', shape: 'cross', label: 'sparse table' },
+  auto: { color: '#1f2a2e', shape: 'ring', label: 'Auto (Ext. 1)' },
+  naive: { color: '#9a9286', shape: 'squareOpen', label: 'naive (reference)', dash: '5 4' },
+  autoNoRouting: { color: '#1f2a2e', shape: 'circle', label: 'Auto, routing off', dash: '2 3' },
 };
 const ORDER = ['segtree', 'fenwick', 'prefix', 'sqrt', 'fenwickPlain', 'sparse', 'auto', 'autoNoRouting', 'naive'];
 
@@ -78,7 +85,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const r1 = (x) => Math.round(x * 10) / 10;
 
 function marker(shape, x, y, color, title) {
-  const s = 4.5; // 9px marks
+  const s = 3.8; // about 8 px marks
   const ring = `stroke="${SURFACE}" stroke-width="2" paint-order="stroke"`;
   const t = title ? `<title>${esc(title)}</title>` : '';
   switch (shape) {
@@ -177,17 +184,24 @@ function logDomain(vals, padLo = 1, padHi = 1) {
 
 // ---------------------------------------------------------------- figure frame
 class Figure {
-  constructor(width, height, { title, subtitle }) {
+  /**
+   * @param {object} t
+   * @param {string} t.kicker    what is measured (small, above)
+   * @param {string} t.title     the finding, in words taken from the caption
+   * @param {string} [t.subtitle] setup: n, ops, repetitions
+   */
+  constructor(width, height, { kicker, title, subtitle }) {
     this.w = width;
-    this.h = height;
+    this.h = height + 22;
     this.parts = [];
+    this.kicker = kicker;
     this.title = title;
     this.subtitle = subtitle;
   }
   add(s) {
     this.parts.push(s);
   }
-  legend(ids, y = 64, x0 = 24) {
+  legend(ids, y = 92, x0 = 24) {
     let x = x0;
     let row = y;
     for (const id of ids) {
@@ -197,9 +211,9 @@ class Figure {
         x = x0;
         row += 20;
       }
-      this.add(`<line x1="${x}" y1="${row}" x2="${x + 24}" y2="${row}" stroke="${st.color}" stroke-width="2" ${st.dash ? `stroke-dasharray="${st.dash}"` : ''}/>`);
-      this.add(marker(st.shape, x + 12, row, st.color));
-      this.add(`<text x="${x + 30}" y="${row + 4}" font-size="12" fill="${INK}">${esc(st.label)}</text>`);
+      this.add(`<line x1="${x}" y1="${row}" x2="${x + 22}" y2="${row}" stroke="${st.color}" stroke-width="2" stroke-linecap="round" ${st.dash ? `stroke-dasharray="${st.dash}"` : ''}/>`);
+      this.add(marker(st.shape, x + 11, row, st.color));
+      this.add(`<text x="${x + 28}" y="${row + 4}" font-size="11.5" fill="${INK2}">${esc(st.label)}</text>`);
       x += wText;
     }
     return row;
@@ -210,8 +224,10 @@ class Figure {
   toString() {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.w} ${this.h}" width="${this.w}" height="${this.h}" font-family="${FONT}">
 <rect width="100%" height="100%" fill="${SURFACE}"/>
-<text x="24" y="28" font-size="16" font-weight="600" fill="${INK}">${esc(this.title)}</text>
-${this.subtitle ? `<text x="24" y="46" font-size="12" fill="${INK2}">${esc(this.subtitle)}</text>` : ''}
+<rect x="24" y="18" width="3" height="12" fill="${ACCENT}"/>
+<text x="33" y="28" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="${INK2}">${esc(this.kicker.toUpperCase())}</text>
+<text x="24" y="54" font-size="20" font-weight="600" font-family="${SERIF}" fill="${INK}">${esc(this.title)}</text>
+${this.subtitle ? `<text x="24" y="74" font-size="12" fill="${INK2}">${esc(this.subtitle)}</text>` : ''}
 ${this.parts.join('\n')}
 </svg>\n`;
   }
@@ -228,11 +244,12 @@ function panel(fig, o) {
   const X = o.xs(x, x + w);
   const Y = o.ys(y + h, y);
   const g = [];
-  if (o.title) g.push(`<text x="${x}" y="${y - 12}" font-size="13" font-weight="600" fill="${INK}">${esc(o.title)}</text>`);
+  if (o.title) g.push(`<text x="${x}" y="${y - 14}" font-size="13.5" font-weight="600" font-family="${SERIF}" fill="${INK}">${esc(o.title)}</text>`);
+  const dim = (id) => o.focus && !o.focus.includes(id);
   // grid + y ticks
   for (const t of Y.ticks(o.yTickCount)) {
     const yy = r1(Y(t));
-    g.push(`<line x1="${x}" y1="${yy}" x2="${x + w}" y2="${yy}" stroke="${GRID}" stroke-width="1"/>`);
+    g.push(`<line x1="${x}" y1="${yy}" x2="${x + w}" y2="${yy}" stroke="${GRID}" stroke-width="1" stroke-dasharray="2 4"/>`);
     g.push(`<text x="${x - 6}" y="${yy + 4}" font-size="11" fill="${INK2}" text-anchor="end">${esc(o.yFmt(t))}</text>`);
   }
   // x ticks
@@ -261,16 +278,19 @@ function panel(fig, o) {
       d += `${pen ? 'L' : 'M'}${r1(X(p[0]))},${r1(Y(p[1]))}`;
       pen = true;
     }
-    g.push(`<path d="${d}" fill="none" stroke="${st.color}" stroke-width="2" stroke-linejoin="round" ${st.dash ? `stroke-dasharray="${st.dash}"` : ''}/>`);
+    g.push(`<path d="${d}" fill="none" stroke="${st.color}" stroke-width="${dim(s.id) ? 1.4 : 2.4}" stroke-linejoin="round" stroke-linecap="round" ${dim(s.id) ? 'opacity="0.3"' : ''} ${st.dash ? `stroke-dasharray="${st.dash}"` : ''}/>`);
     const last = pts[pts.length - 1];
     ends.push({ id: s.id, x: X(last[0]), y: Y(last[1]) });
   }
-  for (const s of sorted) {
+  // dimmed series first, so the focused ones sit on top
+  for (const s of [...sorted].sort((a, b) => Number(!dim(a.id)) - Number(!dim(b.id)))) {
     const st = STYLE[s.id];
+    const m = [];
     for (const p of s.pts) {
       if (!(Number.isFinite(p[1]) && (p[1] > 0 || !o.ys.isLog))) continue;
-      g.push(marker(st.shape, X(p[0]), Y(p[1]), st.color, `${st.label}: ${p[2] ?? `${o.xFmt(p[0])} → ${o.yFmt(p[1])}`}`));
+      m.push(marker(st.shape, X(p[0]), Y(p[1]), st.color, `${st.label}: ${p[2] ?? `${o.xFmt(p[0])} → ${o.yFmt(p[1])}`}`));
     }
+    g.push(dim(s.id) ? `<g opacity="0.35">${m.join('')}</g>` : m.join(''));
   }
   // end labels, nudged apart (min 13 px)
   if (o.endLabels) {
@@ -278,7 +298,9 @@ function panel(fig, o) {
     for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
     const over = ends.length ? ends[ends.length - 1].y - (y + h + 6) : 0;
     if (over > 0) for (const e of ends) e.y -= over;
-    for (const e of ends) g.push(`<text x="${r1(x + w + 8)}" y="${r1(e.y + 4)}" font-size="11" fill="${INK}">${esc(STYLE[e.id].label)}</text>`);
+    for (const e of ends) {
+      g.push(`<text x="${r1(x + w + 8)}" y="${r1(e.y + 4)}" font-size="11" font-weight="${dim(e.id) ? 400 : 600}" fill="${dim(e.id) ? INK2 : STYLE[e.id].color}" ${dim(e.id) ? 'opacity="0.7"' : ''}>${esc(STYLE[e.id].label)}</text>`);
+    }
   }
   fig.add(g.join('\n'));
 }
@@ -315,7 +337,8 @@ if (x2 && x2b) {
     const vals = x2.filter((r) => r.op === 'query' || r.op === 'pointSet').map((r) => r.median_ns);
     const [lo, hi] = logDomain(vals);
     const fig = new Figure(980, 520, {
-      title: 'X2 · Median latency per operation as the series grows',
+      kicker: 'X2 · Median latency per operation as the series grows',
+      title: 'Prefix sums and the sparse table pay O(n) for every correction',
       subtitle: 'Node, process.hrtime per op (includes ~timer overhead); 90% range sums with mixed lengths, 10% point corrections',
     });
     const ly = fig.legend(engines);
@@ -325,6 +348,7 @@ if (x2 && x2b) {
         x: 90 + i * 460, y: top, w: 300, h: 330, title: t,
         xs, ys: LOG(lo, hi), xFmt: fmt.count, yFmt: fmt.ns, xLabel: 'days stored (n, log scale)',
         yLabel: i === 0 ? 'median time per op (log scale)' : '', yLabelGap: 60,
+        focus: i === 0 ? ['naive', 'prefix'] : ['prefix', 'sparse'],
         series: engines.map((e) => ({ id: e, pts: get(e, op, 'median_ns') })), endLabels: true,
       });
     }
@@ -335,7 +359,8 @@ if (x2 && x2b) {
     const vals = x2.filter((r) => r.op === 'query' || r.op === 'pointSet').map((r) => r.touched_mean);
     const [lo, hi] = logDomain(vals);
     const fig = new Figure(980, 520, {
-      title: 'X2 · Elements touched per operation (hardware-independent work)',
+      kicker: 'X2 · Elements touched per operation (hardware-independent work)',
+      title: 'The slope of each line is its complexity class',
       subtitle: 'Counted inside the engines with timing off; same stream as the latency figure',
     });
     const ly = fig.legend(engines);
@@ -354,7 +379,8 @@ if (x2 && x2b) {
   // memory per slot
   {
     const fig = new Figure(760, 500, {
-      title: 'X2 · Structure size per stored day',
+      kicker: 'X2 · Structure size per stored day',
+      title: 'Only the sparse table and segment tree go past 16 B per day',
       subtitle: 'Exact typed-array byteLength divided by n (decimal bytes). Prefix and two-BIT Fenwick overlap at 16 B; naive and plain Fenwick at 8 B',
     });
     const ly = fig.legend(engines);
@@ -364,6 +390,7 @@ if (x2 && x2b) {
     panel(fig, {
       x: 80, y: top, w: 470, h: 320, xs, ys: LIN(0, hi), yTickCount: 6, xFmt: fmt.count, yFmt: fmt.bytes,
       xLabel: 'days stored (n, log scale)', yLabel: 'bytes per day', yLabelGap: 52,
+      focus: ['sparse', 'segtree'],
       series: engines.map((e) => ({
         id: e,
         pts: sizes.map((n) => {
@@ -386,7 +413,8 @@ if (x3) {
   const [lo, hi] = logDomain(x3.map((r) => r.total_ms));
   const meta = JSON.parse(readFileSync('results/x3.meta.json', 'utf8'));
   const fig = new Figure(1180, 540, {
-    title: 'X3 · Where engines cross over: total time for 100,000 operations',
+    kicker: 'X3 · Total time for 100,000 operations',
+    title: 'Prefix sums win only when updates are rare; Fenwick is close to the best everywhere',
     subtitle: `n = ${meta.params.n.toLocaleString('en-US')} days; queries = range sums, updates = point corrections; median of ${meta.params.reps} runs` +
       (() => {
         const ex = x3.filter((r) => r.extrapolated === 1);
@@ -419,25 +447,26 @@ const x4 = readCSV('results/x4.csv');
 if (x4) {
   const workloads = [...new Set(x4.map((r) => r.workload))];
   const wTitle = { phases4: 'phases4: read-heavy → update-heavy → range-add burst → min/max', dashboard: 'dashboard: sums + short min/max → corrections → sums → long min/max' };
-  const fig = new Figure(900, 90 + workloads.length * 250, {
-    title: 'X4 · Auto vs fixed engines vs the offline oracle (4 phases × 25,000 ops)',
+  const fig = new Figure(900, 110 + workloads.length * 250, {
+    kicker: 'X4 · Auto vs fixed engines vs the offline oracle (4 phases × 25,000 ops)',
+    title: 'A wrong fixed engine costs 60–120× the oracle, and two cannot run the stream at all',
     subtitle: 'Total time, median of 5 runs, rebuilds included; log scale. Prefix and Fenwick alone cannot answer min/max phases.',
   });
   workloads.forEach((w, wi) => {
     const rows = x4.filter((r) => r.workload === w && Number.isFinite(r.total_ms));
     const cannot = x4.filter((r) => r.workload === w && !Number.isFinite(r.total_ms)).map((r) => r.strategy.replace('fixed ', ''));
-    const y0 = 90 + wi * 250;
+    const y0 = 118 + wi * 250;
     const x0 = 200;
     const wPlot = 560;
     const [lo, hi] = logDomain(rows.map((r) => r.total_ms));
     const X = logScale(lo, hi, x0, x0 + wPlot);
     const parts = [];
-    parts.push(`<text x="24" y="${y0}" font-size="13" font-weight="600" fill="${INK}">${esc(wTitle[w] ?? w)}</text>`);
+    parts.push(`<text x="24" y="${y0}" font-size="13.5" font-weight="600" font-family="${SERIF}" fill="${INK}">${esc(wTitle[w] ?? w)}</text>`);
     const rowH = 26;
     const top = y0 + 18;
     const plotH = rows.length * rowH;
     for (const t of X.ticks()) {
-      parts.push(`<line x1="${r1(X(t))}" y1="${top}" x2="${r1(X(t))}" y2="${top + plotH}" stroke="${GRID}"/>`);
+      parts.push(`<line x1="${r1(X(t))}" y1="${top}" x2="${r1(X(t))}" y2="${top + plotH}" stroke="${GRID}" stroke-dasharray="2 4"/>`);
       parts.push(`<text x="${r1(X(t))}" y="${top + plotH + 15}" font-size="11" fill="${INK2}" text-anchor="middle">${fmt.ms(t)}</text>`);
     }
     const oracle = rows.find((r) => r.strategy === 'oracle');
@@ -446,7 +475,8 @@ if (x4) {
       const id = r.strategy === 'oracle' ? null : r.strategy.startsWith('auto') ? 'auto' : r.strategy.replace('fixed ', '');
       const label = r.strategy === 'oracle' ? 'offline oracle' : r.strategy === 'auto' ? 'Auto' : r.strategy === 'auto (no routing)' ? 'Auto, routing off' : STYLE[id]?.label ?? r.strategy;
       parts.push(`<text x="${x0 - 10}" y="${yy + 4}" font-size="12" fill="${INK}" text-anchor="end">${esc(label)}</text>`);
-      parts.push(`<line x1="${x0}" y1="${yy}" x2="${r1(X(r.total_ms))}" y2="${yy}" stroke="${GRID}" stroke-width="2"/>`);
+      const isAuto = r.strategy.startsWith('auto') || r.strategy === 'oracle';
+      parts.push(`<line x1="${x0}" y1="${yy}" x2="${r1(X(r.total_ms))}" y2="${yy}" stroke="${isAuto ? (id ? STYLE[id].color : INK) : GRID}" stroke-width="${isAuto ? 2 : 3}" stroke-linecap="round" ${isAuto ? 'opacity="0.55"' : ''}/>`);
       const tip = `${label}: ${fmt.ms(r.total_ms)}${r.strategy !== 'oracle' ? `, regret ${fmt.ms(r.regret_ms)} (+${trim(r.regret_pct)}%)` : ` — plan ${r.plan}`}`;
       if (id) parts.push(marker(r.strategy === 'auto (no routing)' ? 'ring' : STYLE[id].shape, X(r.total_ms), yy, STYLE[id].color, tip));
       else parts.push(`<path d="M${r1(X(r.total_ms))},${yy - 6}L${r1(X(r.total_ms) + 6)},${yy}L${r1(X(r.total_ms))},${yy + 6}L${r1(X(r.total_ms) - 6)},${yy}Z" fill="${INK}"><title>${esc(tip)}</title></path>`);
@@ -474,7 +504,8 @@ if (x4s) {
   for (const w of workloads) for (const st of Object.keys(map)) for (const per of pers) vals.push(ratio(w, st, per)[0]);
   const hi = Math.max(3, Math.ceil(Math.max(...vals.filter(Number.isFinite)) * 2) / 2);
   const fig = new Figure(1000, 540, {
-    title: 'X4 sweep · Does switching pay as phases get longer?',
+    kicker: 'X4 sweep · Does switching pay as phases get longer?',
+    title: 'As phases grow, rebuilds are amortised and Auto approaches the oracle',
     subtitle: 'Total time ÷ offline-oracle time (1 = as good as knowing every phase in advance); n = 100,000, 4 phases, rebuilds included',
   });
   const ly = fig.legend(['auto', 'autoNoRouting', 'segtree']);
@@ -489,6 +520,7 @@ if (x4s) {
       x: x0, y: top, w: 300, h: 340, title: w === 'phases4' ? 'phases4 workload' : 'dashboard workload',
       xs, ys: LIN(0, hi), yTickCount: 5, xFmt: fmt.count, yFmt: (v) => `${trim(v)}×`,
       xLabel: 'operations per phase (log scale)', yLabel: i === 0 ? 'time relative to the oracle' : '', yLabelGap: 46,
+      focus: ['auto', 'segtree'],
       series: Object.entries(map).map(([st, id]) => ({
         id,
         pts: pers.map((per) => {
@@ -509,7 +541,8 @@ if (x5) {
   const engines = present([...new Set(x5.map((r) => r.engine))], x5);
   const n = x5[0].n;
   const fig = new Figure(980, 540, {
-    title: 'X5 · Is lazy propagation worth it? Cost of one range add of width k',
+    kicker: 'X5 · Cost of one range add of width k',
+    title: 'Lazy segment tree and two-BIT Fenwick stay flat for every width',
     subtitle: `n = ${n.toLocaleString('en-US')} days; 2,000 random range adds per width; all engines' final values equal naive's at every width`,
   });
   const ly = fig.legend(engines);
@@ -523,6 +556,7 @@ if (x5) {
     panel(fig, {
       x: 90 + i * 460, y: top, w: 300, h: 340, title: t, xs, ys: LOG(Math.max(lo, 1), hi), xFmt: fmt.pow10, yFmt: yf,
       xLabel: 'range width k (days, log scale)', yLabel: yl, yLabelGap: i === 0 ? 60 : 50,
+      focus: ['segtree', 'fenwick', 'naive'],
       series: engines.map((e) => ({
         id: e,
         pts: ks.map((k) => {
@@ -543,7 +577,8 @@ if (x6) {
   const engines = present([...new Set(x6.map((r) => r.engine))], x6);
   const meta = JSON.parse(readFileSync('results/x6.meta.json', 'utf8'));
   const fig = new Figure(1000, 540, {
-    title: 'X6 · Which min/max structure fits which update rate?',
+    kicker: 'X6 · Which min/max structure fits which update rate?',
+    title: 'The sparse table wins only when nothing changes',
     subtitle: `n = ${meta.params.n.toLocaleString('en-US')} days, ${meta.params.ops.toLocaleString('en-US')} ops (min/max queries over mixed ranges + point corrections); median of ${meta.params.reps} runs`,
   });
   const ly = fig.legend(engines);
@@ -552,6 +587,7 @@ if (x6) {
   panel(fig, {
     x: 90, y: top, w: 420, h: 340, title: 'Total time', xs: CAT(shares), ys: LOG(lo, hi), xFmt: (v) => `${v}%`, yFmt: fmt.ms,
     xLabel: 'share of operations that are point corrections', yLabel: 'total time (log scale)', yLabelGap: 56,
+    focus: ['sparse', 'segtree', 'sqrt'],
     series: engines.map((e) => ({
       id: e,
       pts: shares.map((s) => {
@@ -567,7 +603,7 @@ if (x6) {
   const bw = 230;
   const maxMb = Math.ceil(Math.max(...mem.map((m) => m.mb)) / 5) * 5;
   const X = linScale(0, maxMb, bx, bx + bw);
-  const parts = [`<text x="${bx - 90}" y="${top - 12}" font-size="13" font-weight="600" fill="${INK}">Structure size</text>`];
+  const parts = [`<text x="${bx - 90}" y="${top - 14}" font-size="13.5" font-weight="600" font-family="${SERIF}" fill="${INK}">Structure size</text>`];
   for (const t of X.ticks(3)) {
     parts.push(`<line x1="${r1(X(t))}" y1="${top}" x2="${r1(X(t))}" y2="${top + mem.length * 40}" stroke="${GRID}"/>`);
     parts.push(`<text x="${r1(X(t))}" y="${top + mem.length * 40 + 15}" font-size="11" fill="${INK2}" text-anchor="middle">${fmt.mb(t)}</text>`);
@@ -585,9 +621,9 @@ if (x6) {
 
 // ================================================================ gallery
 const html = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>B16 report figures</title>
+<html lang="en"><head><meta charset="utf-8"><title>Live Sales Analytics · report figures</title>
 <style>body{font-family:${FONT};max-width:1200px;margin:24px auto;padding:0 16px;color:${INK}}figure{margin:0 0 40px}img{max-width:100%;border:1px solid #eee}figcaption{font-size:14px;color:${INK2};margin-top:6px;max-width:900px}</style></head>
-<body><h1>B16 Live Sales Analytics — report figures</h1>
+<body><h1>Live Sales Analytics: report figures</h1>
 <p>Generated by <code>node scripts/make-figures.mjs</code> from the CSV files in <code>results/</code>. Hover a marker for its exact value.</p>
 ${written.map((f) => `<figure><object type="image/svg+xml" data="${f.name}.svg" aria-label="${esc(f.name)}"></object><figcaption><b>${esc(f.name)}.svg</b> — ${esc(f.caption)}</figcaption></figure>`).join('\n')}
 </body></html>\n`;
