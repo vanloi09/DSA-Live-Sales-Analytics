@@ -239,4 +239,5 @@ details.repro summary { cursor: pointer; color: var(--teal); }
   .toolbar, .facts, .cards.four, .stepper, .answer { grid-template-columns: 1fr; }
   .toolbar { min-width: 0; }
   table { display: block; overflow-x: auto; }
+  nav.views { flex-wrap: wrap; }
 }
