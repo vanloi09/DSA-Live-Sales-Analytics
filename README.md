@@ -1,4 +1,4 @@
-# B16 Live Sales Analytics with Dynamic Range Queries
+# Live Sales Analytics with Dynamic Range Queries
 
 DSA course project (IU, VNU-HCM) — Bùi Văn Lợi (ITDSIU25021). Plain JavaScript ES modules, no external DSA libraries, no build step.
 

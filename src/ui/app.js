@@ -1,15 +1,14 @@
 /**
- * GUI wiring (W4, Dec 4): state, controls, chart, table, evidence cards and
- * the catalog demo buttons.
- * Dec 7 (W5): tree view + text update trace (COUNTER.trace on the one real
- * call), demo step 4 (workload runner, live cost chart, selector log).
+ * GUI wiring: state, controls, chart, table, evidence cards, the guided
+ * demo buttons (steps 1-3 on the worked example), the tree view and text
+ * update trace (COUNTER.trace on the one real call), and demo step 4
+ * (workload runner, live cost chart, selector log).
  *
  *   engine     the engine under test (any registry id, including "auto")
  *   reference  a separate NaiveEngine holding the same data; it is only
  *              used for the ✓ check, outside every timed region
  *
- * Rules (proposal review): chart, table and total card always read the
- * engine; nothing is hard-coded; the reference check shows ✓, ✗ or
+ * Rules: chart, table and total card always read the engine; nothing is hard-coded; the reference check shows ✓, ✗ or
  * "skipped", never a false ✓.
  */
 import { ENGINES, createEngine } from '../engines/registry.js';
@@ -34,14 +33,14 @@ import { initViews, showView } from './views.js';
 const fmt = new Intl.NumberFormat('en-US');
 
 const ENGINE_NAMES = {
-  naive: 'naive — scan (reference)',
-  prefix: 'prefix — prefix sums',
-  fenwickPlain: 'fenwickPlain — one BIT',
-  fenwick: 'fenwick — two BITs (range add)',
-  segtree: 'segtree — lazy, sum/min/max',
-  sparse: 'sparse — sparse table',
-  sqrt: 'sqrt — √n blocks',
-  auto: 'auto — adaptive selector (Ext. 1)',
+  naive: 'Naive scan (reference)',
+  prefix: 'Prefix sums',
+  fenwickPlain: 'Fenwick tree, one BIT',
+  fenwick: 'Fenwick tree, two BITs',
+  segtree: 'Segment tree (lazy, min/max)',
+  sparse: 'Sparse table',
+  sqrt: 'Square-root blocks (√n)',
+  auto: 'Auto: adaptive selector (Ext. 1)',
 };
 
 /** Above this size a long-range naive check would freeze the page. */
@@ -90,7 +89,7 @@ function load(kind = $('dataset').value) {
     const values = kind === 'catalog' ? CATALOG_EXAMPLE : generateSales(n, readInt('seed', 'Seed'));
     setCounting(true);
     const id = $('engine').value;
-    // Auto reports its switches into the update log (full selector log: Dec 7, W5)
+    // Auto reports its switches into the update log (full table: selector view)
     const options = id === 'auto' ? { onSwitch: (e) => logSwitch(e) } : undefined;
     state.engine = createEngine(id, options).build(values);
     state.engine.pause?.();
@@ -126,8 +125,10 @@ function safeRange() {
 
 function refreshChart() {
   chart.setData(state.engine.toArray()); // O(n), outside every timed region
-  $('chartInfo').textContent =
-    state.engine.len > 1000 ? `(${fmt.format(state.engine.len)} days, per-pixel min/max)` : `(${fmt.format(state.engine.len)} days)`;
+  const len = state.engine.len;
+  $('chartInfo').textContent = len > 1000
+    ? `${fmt.format(len)} days · each pixel column shows the lowest and highest day it covers · synthetic dates`
+    : `${fmt.format(len)} days`;
 }
 
 // ---------- query ----------
@@ -273,7 +274,7 @@ function refreshSelectorLog() {
 }
 
 function logSwitch(e) {
-  state.log.unshift({ html: `⇄ <b>Auto switched ${e.from} → ${e.to}</b> after op ${fmt.format(e.op)} · rebuild ${formatLatency(e.measuredRebuildMs)} · <span class="muted">${e.reason}</span>` });
+  state.log.unshift({ cls: 'switch', html: `⇄ <b>Auto switched ${e.from} → ${e.to}</b> after op ${fmt.format(e.op)} · rebuild ${formatLatency(e.measuredRebuildMs)} · <span class="muted">${e.reason}</span>` });
   if (state.log.length > 30) state.log.pop();
   renderLog();
   if (!state.running) refreshSelectorLog();
@@ -283,12 +284,13 @@ function renderLog() {
   const ol = $('updateLog');
   ol.innerHTML = '';
   if (!state.log.length) {
-    ol.innerHTML = '<li class="muted">No updates yet. Edit a value, append a day or run a range add.</li>';
+    ol.innerHTML = '<li class="empty">No updates yet. Edit a value, append a day or run a range add.</li>';
     return;
   }
   for (const x of state.log) {
     const li = document.createElement('li');
     if (x.html) {
+      li.className = x.cls ?? '';
       li.innerHTML = x.html;
       ol.append(li);
       continue;
@@ -299,10 +301,10 @@ function renderLog() {
   }
 }
 
-// ---------- catalog demo (steps 1-3) ----------
+// ---------- guided demo, steps 1-3 on the worked example ----------
 function expectText(res, want) {
   if (!res) return '';
-  return res.sum === want ? `engine returned ${res.sum} ✓ (catalog expects ${want})` : `engine returned ${res.sum}, catalog expects ${want} ✗`;
+  return res.sum === want ? `engine returned ${res.sum}, expected ${want} ✓` : `engine returned ${res.sum}, expected ${want} ✗`;
 }
 
 $('demo1').addEventListener('click', () => {
@@ -310,7 +312,7 @@ $('demo1').addEventListener('click', () => {
   writeRange(1, 3);
   load('catalog');
   const res = runQuery();
-  showMessage(`Step 1 — sum of days 2–4 = 2 + 7 + 3: ${expectText(res, 12)}`);
+  showMessage(`Step 1: sum of days 2–4 = 2 + 7 + 3: ${expectText(res, 12)}`);
 });
 
 $('demo2').addEventListener('click', () => {
@@ -320,7 +322,7 @@ $('demo2').addEventListener('click', () => {
   writeRange(1, 3);
   if (!update('Set day 3 = 10', (e) => e.pointSet(2, 10))) return;
   const res = runQuery();
-  showMessage(`Step 2 — day 3 corrected 7 → 10, same range: ${expectText(res, 15)}`);
+  showMessage(`Step 2: day 3 corrected from 7 to 10, same range: ${expectText(res, 15)}`);
 });
 
 $('demo3').addEventListener('click', () => {
@@ -329,7 +331,7 @@ $('demo3').addEventListener('click', () => {
   const before = live(() => state.engine.query(1, 3)).sum;
   if (!update('Range add +2 on days 2–4', (e) => e.rangeAdd(1, 3, 2))) return;
   const res = runQuery();
-  showMessage(`Step 3 (Extension 2) — +2 on 3 days adds 6: ${expectText(res, before + 6)}`);
+  showMessage(`Step 3: +2 on 3 days adds 6 to the sum: ${expectText(res, before + 6)}`);
 });
 
 // ---------- demo step 4: adaptive selector on 100,000 days ----------
@@ -356,7 +358,7 @@ async function runStep4(kind = $('wl').value) {
     $('stopWl').disabled = false;
     $('dataset').value = String(STEP4_N);
     $('engine').value = 'auto';
-    showMessage(`Step 4 — generating ${fmt.format(STEP4_N)} days and ${fmt.format(ops.length)} operations…`);
+    showMessage(`Step 4: generating ${fmt.format(STEP4_N)} days and ${fmt.format(ops.length)} operations…`);
     await new Promise((r) => setTimeout(r, 30)); // let the message paint
 
     const values = generateSales(STEP4_N, seed);
@@ -380,8 +382,8 @@ async function runStep4(kind = $('wl').value) {
     renderLog();
     setDayLimits(STEP4_N);
     refreshChart();
-    costChart.clear(ops.length, boundaries, `auto (${$('wlRouting').checked ? 'routing on' : 'routing off'})`, fixedId ? `fixed ${fixedId}` : null);
-    showMessage(`Step 4 — replaying ${boundaries.map((b) => b.name).join(' → ')} on auto${fixedId ? ` and fixed ${fixedId}` : ''}…`);
+    costChart.clear(ops.length, boundaries, 'Auto', fixedId ? `fixed ${fixedId}` : null);
+    showMessage(`Step 4: replaying ${boundaries.map((b) => b.name).join(' → ')} on auto${fixedId ? ` and fixed ${fixedId}` : ''}…`);
 
     const summary = (r, done) => {
       const p95a = percentile(r.autoBatchNs, 95);
@@ -390,12 +392,12 @@ async function runStep4(kind = $('wl').value) {
       const st = auto.stats();
       $('wlSummary').innerHTML =
         `${done ? '<b>Done.</b>' : 'Running…'} ${fmt.format(r.ops)} / ${fmt.format(ops.length)} ops · ` +
-        `<b>auto</b>${model.calibrated ? ' (calibrated here)' : ' (default constants)'}: ${r.autoMs.toFixed(1)} ms total, p95 of batch means ${fmtNs(p95a)}/op, ${st.switches} switch${st.switches === 1 ? '' : 'es'}, ${fmt.format(st.routed)} short-range scans, now on <b>${st.active}</b>` +
-        (fixed ? ` · <b>fixed ${fixedId}</b>: ${r.fixedMs.toFixed(1)} ms, p95 ${fmtNs(p95f)}/op · auto is <b>${ratio >= 1 ? `${ratio.toFixed(2)}× faster` : `${(1 / ratio).toFixed(2)}× slower`}</b>` : '') +
+        `<b>Auto</b>${model.calibrated ? ' (calibrated here)' : ' (default constants)'}: ${r.autoMs.toFixed(1)} ms total, p95 of batch means ${fmtNs(p95a)}/op, ${st.switches} switch${st.switches === 1 ? '' : 'es'}, ${fmt.format(st.routed)} short-range scans, now on <b>${st.active}</b>` +
+        (fixed ? ` · <b>fixed ${fixedId}</b>: ${r.fixedMs.toFixed(1)} ms, p95 ${fmtNs(p95f)}/op · Auto is <b>${ratio >= 1 ? `${ratio.toFixed(2)}× faster` : `${(1 / ratio).toFixed(2)}× slower`}</b>` : '') +
         ` · answers checked against naive: ${fmt.format(r.checked)} ${r.mismatches ? `<span class="bad">✗ ${r.mismatches} mismatches (${r.firstMismatch})</span>` : '<span class="ok">✓ 0 mismatches</span>'}` +
         `, ${fmt.format(r.skipped)} long ranges (k > ${fmt.format(CHECK_K)}) not checked live (X1 covers them in Node)` +
-        `<br><span class="muted">Browser timing: batch means of ${batch} ops (performance.now() is rounded to ~0.1 ms). Totals include Auto's rebuilds. ` +
-        `For per-operation p95 use <code>node scripts/run-x4.mjs</code>.</span>`;
+        `<br><span class="muted">Browser timing: batch means of ${batch} ops, because performance.now() is rounded to about 0.1 ms. Totals include Auto's rebuilds. ` +
+        `Per-operation percentiles come from the Node benchmark (X4).</span>`;
     };
 
     const res = await runWorkload({
@@ -421,7 +423,7 @@ async function runStep4(kind = $('wl').value) {
     writeRange(STEP4_N - 30, STEP4_N - 1);
     const switches = auto.log.length;
     runQuery({ sumOnly: true }); // a min/max request here would force a switch nobody asked for
-    showMessage(`Step 4 — ${state.stop ? 'stopped' : 'done'}: Auto made ${switches} switch${switches === 1 ? '' : 'es'} (see the selector log); the GUI now continues on this Auto engine. ` +
+    showMessage(`Step 4 ${state.stop ? 'stopped' : 'done'}: Auto made ${switches} switch${switches === 1 ? '' : 'es'} (see the selector log); the GUI now continues on this Auto engine. ` +
       `Tick "Also min/max" and query to see the capability rule.`);
   } catch (err) {
     showMessage(err.message, 'error');
@@ -478,4 +480,4 @@ for (const id of ['from', 'to']) {
 
 initViews();
 load();
-renderExperimentsPanel($('experiments')); // static X2–X6 figures (Dec 9), independent of the live engine
+renderExperimentsPanel($('experiments')); // static X2–X6 figures, independent of the live engine

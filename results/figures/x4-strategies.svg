@@ -1,65 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 590" width="900" height="590" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
-<rect width="100%" height="100%" fill="#ffffff"/>
-<text x="24" y="28" font-size="16" font-weight="600" fill="#191919">X4 · Auto vs fixed engines vs the offline oracle (4 phases × 25,000 ops)</text>
-<text x="24" y="46" font-size="12" fill="#666666">Total time, median of 5 runs, rebuilds included; log scale. Prefix and Fenwick alone cannot answer min/max phases.</text>
-<text x="24" y="90" font-size="13" font-weight="600" fill="#191919">phases4: read-heavy → update-heavy → range-add burst → min/max</text>
-<line x1="200" y1="108" x2="200" y2="238" stroke="#e6e6e6"/>
-<text x="200" y="253" font-size="11" fill="#666666" text-anchor="middle">10 ms</text>
-<line x1="386.7" y1="108" x2="386.7" y2="238" stroke="#e6e6e6"/>
-<text x="386.7" y="253" font-size="11" fill="#666666" text-anchor="middle">100 ms</text>
-<line x1="573.3" y1="108" x2="573.3" y2="238" stroke="#e6e6e6"/>
-<text x="573.3" y="253" font-size="11" fill="#666666" text-anchor="middle">1 s</text>
-<line x1="760" y1="108" x2="760" y2="238" stroke="#e6e6e6"/>
-<text x="760" y="253" font-size="11" fill="#666666" text-anchor="middle">10 s</text>
-<text x="190" y="125" font-size="12" fill="#191919" text-anchor="end">offline oracle</text>
-<line x1="200" y1="121" x2="325.6" y2="121" stroke="#e6e6e6" stroke-width="2"/>
-<path d="M325.6,115L331.6,121L325.6,127L319.6,121Z" fill="#191919"><title>offline oracle: 47.1 ms — plan segtree -&gt; fenwick -&gt; segtree</title></path>
-<text x="337.6" y="125" font-size="11" fill="#666666">47.1 ms — segtree -&gt; fenwick -&gt; segtree</text>
-<text x="190" y="151" font-size="12" fill="#191919" text-anchor="end">Auto</text>
-<line x1="200" y1="147" x2="358.3" y2="147" stroke="#e6e6e6" stroke-width="2"/>
-<circle cx="358.3" cy="147" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto: 70.4 ms, regret 23.4 ms (+49.6%)</title></circle>
-<text x="370.3" y="151" font-size="11" fill="#666666">70.4 ms (1.50× oracle, 3 switches)</text>
-<text x="190" y="177" font-size="12" fill="#191919" text-anchor="end">Auto, routing off</text>
-<line x1="200" y1="173" x2="361.7" y2="173" stroke="#e6e6e6" stroke-width="2"/>
-<circle cx="361.7" cy="173" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto, routing off: 73.5 ms, regret 26.4 ms (+56.2%)</title></circle>
-<text x="373.7" y="177" font-size="11" fill="#666666">73.5 ms (1.56× oracle, 3 switches)</text>
-<text x="190" y="203" font-size="12" fill="#191919" text-anchor="end">naive (reference)</text>
-<line x1="200" y1="199" x2="664.6" y2="199" stroke="#e6e6e6" stroke-width="2"/>
-<rect x="661.1" y="195.5" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 3.08 s, regret 3.03 s (+6444%)</title></rect>
-<text x="676.6" y="203" font-size="11" fill="#666666">3.08 s (65.44× oracle)</text>
-<text x="190" y="229" font-size="12" fill="#191919" text-anchor="end">segment tree</text>
-<line x1="200" y1="225" x2="390.5" y2="225" stroke="#e6e6e6" stroke-width="2"/>
-<circle cx="390.5" cy="225" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 105 ms, regret 57.8 ms (+123%)</title></circle>
-<text x="402.5" y="229" font-size="11" fill="#666666">105 ms (2.23× oracle)</text>
-<text x="200" y="272" font-size="11" fill="#666666">Cannot answer every phase: prefix sums, Fenwick (two-BIT)</text>
-<text x="24" y="340" font-size="13" font-weight="600" fill="#191919">dashboard: sums + short min/max → corrections → sums → long min/max</text>
-<line x1="200" y1="358" x2="200" y2="488" stroke="#e6e6e6"/>
-<text x="200" y="503" font-size="11" fill="#666666" text-anchor="middle">10 ms</text>
-<line x1="386.7" y1="358" x2="386.7" y2="488" stroke="#e6e6e6"/>
-<text x="386.7" y="503" font-size="11" fill="#666666" text-anchor="middle">100 ms</text>
-<line x1="573.3" y1="358" x2="573.3" y2="488" stroke="#e6e6e6"/>
-<text x="573.3" y="503" font-size="11" fill="#666666" text-anchor="middle">1 s</text>
-<line x1="760" y1="358" x2="760" y2="488" stroke="#e6e6e6"/>
-<text x="760" y="503" font-size="11" fill="#666666" text-anchor="middle">10 s</text>
-<text x="190" y="375" font-size="12" fill="#191919" text-anchor="end">offline oracle</text>
-<line x1="200" y1="371" x2="341.2" y2="371" stroke="#e6e6e6" stroke-width="2"/>
-<path d="M341.2,365L347.2,371L341.2,377L335.2,371Z" fill="#191919"><title>offline oracle: 57.1 ms — plan segtree -&gt; prefix -&gt; fenwick -&gt; prefix -&gt; segtree</title></path>
-<text x="353.2" y="375" font-size="11" fill="#666666">57.1 ms — segtree -&gt; prefix -&gt; fenwick -&gt; prefix -&gt; segtree</text>
-<text x="190" y="401" font-size="12" fill="#191919" text-anchor="end">Auto</text>
-<line x1="200" y1="397" x2="428.3" y2="397" stroke="#e6e6e6" stroke-width="2"/>
-<circle cx="428.3" cy="397" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto: 167 ms, regret 110 ms (+193%)</title></circle>
-<text x="440.3" y="401" font-size="11" fill="#666666">167 ms (2.93× oracle, 6 switches)</text>
-<text x="190" y="427" font-size="12" fill="#191919" text-anchor="end">Auto, routing off</text>
-<line x1="200" y1="423" x2="402.3" y2="423" stroke="#e6e6e6" stroke-width="2"/>
-<circle cx="402.3" cy="423" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto, routing off: 121 ms, regret 64.2 ms (+112%)</title></circle>
-<text x="414.3" y="427" font-size="11" fill="#666666">121 ms (2.12× oracle, 2 switches)</text>
-<text x="190" y="453" font-size="12" fill="#191919" text-anchor="end">naive (reference)</text>
-<line x1="200" y1="449" x2="729.4" y2="449" stroke="#e6e6e6" stroke-width="2"/>
-<rect x="725.9" y="445.5" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 6.86 s, regret 6.8 s (+11918%)</title></rect>
-<text x="741.4" y="453" font-size="11" fill="#666666">6.86 s (120.18× oracle)</text>
-<text x="190" y="479" font-size="12" fill="#191919" text-anchor="end">segment tree</text>
-<line x1="200" y1="475" x2="391.1" y2="475" stroke="#e6e6e6" stroke-width="2"/>
-<circle cx="391.1" cy="475" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 106 ms, regret 48.6 ms (+85.1%)</title></circle>
-<text x="403.1" y="479" font-size="11" fill="#666666">106 ms (1.85× oracle)</text>
-<text x="200" y="522" font-size="11" fill="#666666">Cannot answer every phase: prefix sums, Fenwick (two-BIT)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 632" width="900" height="632" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="100%" height="100%" fill="#fffdf9"/>
+<rect x="24" y="18" width="3" height="12" fill="#c4572e"/>
+<text x="33" y="28" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#6b7476">X4 · AUTO VS FIXED ENGINES VS THE OFFLINE ORACLE (4 PHASES × 25,000 OPS)</text>
+<text x="24" y="54" font-size="20" font-weight="600" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" fill="#1f2a2e">A wrong fixed engine costs 60–120× the oracle, and two cannot run the stream at all</text>
+<text x="24" y="74" font-size="12" fill="#6b7476">Total time, median of 5 runs, rebuilds included; log scale. Prefix and Fenwick alone cannot answer min/max phases.</text>
+<text x="24" y="118" font-size="13.5" font-weight="600" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" fill="#1f2a2e">phases4: read-heavy → update-heavy → range-add burst → min/max</text>
+<line x1="200" y1="136" x2="200" y2="266" stroke="#ebe5d8" stroke-dasharray="2 4"/>
+<text x="200" y="281" font-size="11" fill="#6b7476" text-anchor="middle">10 ms</text>
+<line x1="386.7" y1="136" x2="386.7" y2="266" stroke="#ebe5d8" stroke-dasharray="2 4"/>
+<text x="386.7" y="281" font-size="11" fill="#6b7476" text-anchor="middle">100 ms</text>
+<line x1="573.3" y1="136" x2="573.3" y2="266" stroke="#ebe5d8" stroke-dasharray="2 4"/>
+<text x="573.3" y="281" font-size="11" fill="#6b7476" text-anchor="middle">1 s</text>
+<line x1="760" y1="136" x2="760" y2="266" stroke="#ebe5d8" stroke-dasharray="2 4"/>
+<text x="760" y="281" font-size="11" fill="#6b7476" text-anchor="middle">10 s</text>
+<text x="190" y="153" font-size="12" fill="#1f2a2e" text-anchor="end">offline oracle</text>
+<line x1="200" y1="149" x2="325.6" y2="149" stroke="#1f2a2e" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<path d="M325.6,143L331.6,149L325.6,155L319.6,149Z" fill="#1f2a2e"><title>offline oracle: 47.1 ms — plan segtree -&gt; fenwick -&gt; segtree</title></path>
+<text x="337.6" y="153" font-size="11" fill="#6b7476">47.1 ms — segtree -&gt; fenwick -&gt; segtree</text>
+<text x="190" y="179" font-size="12" fill="#1f2a2e" text-anchor="end">Auto</text>
+<line x1="200" y1="175" x2="358.3" y2="175" stroke="#1f2a2e" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="358.3" cy="175" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto: 70.4 ms, regret 23.4 ms (+49.6%)</title></circle>
+<text x="370.3" y="179" font-size="11" fill="#6b7476">70.4 ms (1.50× oracle, 3 switches)</text>
+<text x="190" y="205" font-size="12" fill="#1f2a2e" text-anchor="end">Auto, routing off</text>
+<line x1="200" y1="201" x2="361.7" y2="201" stroke="#1f2a2e" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="361.7" cy="201" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto, routing off: 73.5 ms, regret 26.4 ms (+56.2%)</title></circle>
+<text x="373.7" y="205" font-size="11" fill="#6b7476">73.5 ms (1.56× oracle, 3 switches)</text>
+<text x="190" y="231" font-size="12" fill="#1f2a2e" text-anchor="end">naive (reference)</text>
+<line x1="200" y1="227" x2="664.6" y2="227" stroke="#ebe5d8" stroke-width="3" stroke-linecap="round" />
+<rect x="661.8" y="224.2" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 3.08 s, regret 3.03 s (+6444%)</title></rect>
+<text x="676.6" y="231" font-size="11" fill="#6b7476">3.08 s (65.44× oracle)</text>
+<text x="190" y="257" font-size="12" fill="#1f2a2e" text-anchor="end">segment tree</text>
+<line x1="200" y1="253" x2="390.5" y2="253" stroke="#ebe5d8" stroke-width="3" stroke-linecap="round" />
+<circle cx="390.5" cy="253" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 105 ms, regret 57.8 ms (+123%)</title></circle>
+<text x="402.5" y="257" font-size="11" fill="#6b7476">105 ms (2.23× oracle)</text>
+<text x="200" y="300" font-size="11" fill="#6b7476">Cannot answer every phase: prefix sums, Fenwick (two-BIT)</text>
+<text x="24" y="368" font-size="13.5" font-weight="600" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" fill="#1f2a2e">dashboard: sums + short min/max → corrections → sums → long min/max</text>
+<line x1="200" y1="386" x2="200" y2="516" stroke="#ebe5d8" stroke-dasharray="2 4"/>
+<text x="200" y="531" font-size="11" fill="#6b7476" text-anchor="middle">10 ms</text>
+<line x1="386.7" y1="386" x2="386.7" y2="516" stroke="#ebe5d8" stroke-dasharray="2 4"/>
+<text x="386.7" y="531" font-size="11" fill="#6b7476" text-anchor="middle">100 ms</text>
+<line x1="573.3" y1="386" x2="573.3" y2="516" stroke="#ebe5d8" stroke-dasharray="2 4"/>
+<text x="573.3" y="531" font-size="11" fill="#6b7476" text-anchor="middle">1 s</text>
+<line x1="760" y1="386" x2="760" y2="516" stroke="#ebe5d8" stroke-dasharray="2 4"/>
+<text x="760" y="531" font-size="11" fill="#6b7476" text-anchor="middle">10 s</text>
+<text x="190" y="403" font-size="12" fill="#1f2a2e" text-anchor="end">offline oracle</text>
+<line x1="200" y1="399" x2="341.2" y2="399" stroke="#1f2a2e" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<path d="M341.2,393L347.2,399L341.2,405L335.2,399Z" fill="#1f2a2e"><title>offline oracle: 57.1 ms — plan segtree -&gt; prefix -&gt; fenwick -&gt; prefix -&gt; segtree</title></path>
+<text x="353.2" y="403" font-size="11" fill="#6b7476">57.1 ms — segtree -&gt; prefix -&gt; fenwick -&gt; prefix -&gt; segtree</text>
+<text x="190" y="429" font-size="12" fill="#1f2a2e" text-anchor="end">Auto</text>
+<line x1="200" y1="425" x2="428.3" y2="425" stroke="#1f2a2e" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="428.3" cy="425" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto: 167 ms, regret 110 ms (+193%)</title></circle>
+<text x="440.3" y="429" font-size="11" fill="#6b7476">167 ms (2.93× oracle, 6 switches)</text>
+<text x="190" y="455" font-size="12" fill="#1f2a2e" text-anchor="end">Auto, routing off</text>
+<line x1="200" y1="451" x2="402.3" y2="451" stroke="#1f2a2e" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="402.3" cy="451" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto, routing off: 121 ms, regret 64.2 ms (+112%)</title></circle>
+<text x="414.3" y="455" font-size="11" fill="#6b7476">121 ms (2.12× oracle, 2 switches)</text>
+<text x="190" y="481" font-size="12" fill="#1f2a2e" text-anchor="end">naive (reference)</text>
+<line x1="200" y1="477" x2="729.4" y2="477" stroke="#ebe5d8" stroke-width="3" stroke-linecap="round" />
+<rect x="726.6" y="474.2" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 6.86 s, regret 6.8 s (+11918%)</title></rect>
+<text x="741.4" y="481" font-size="11" fill="#6b7476">6.86 s (120.18× oracle)</text>
+<text x="190" y="507" font-size="12" fill="#1f2a2e" text-anchor="end">segment tree</text>
+<line x1="200" y1="503" x2="391.1" y2="503" stroke="#ebe5d8" stroke-width="3" stroke-linecap="round" />
+<circle cx="391.1" cy="503" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 106 ms, regret 48.6 ms (+85.1%)</title></circle>
+<text x="403.1" y="507" font-size="11" fill="#6b7476">106 ms (1.85× oracle)</text>
+<text x="200" y="550" font-size="11" fill="#6b7476">Cannot answer every phase: prefix sums, Fenwick (two-BIT)</text>
 </svg>

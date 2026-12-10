@@ -1,7 +1,7 @@
 {
   "name": "b16-live-sales",
   "version": "0.1.0",
-  "description": "B16 Live Sales Analytics with Dynamic Range Queries (DSA project, IU VNU-HCM)",
+  "description": "Live Sales Analytics with Dynamic Range Queries",
   "type": "module",
   "private": true,
   "scripts": {

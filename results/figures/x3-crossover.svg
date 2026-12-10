@@ -1,229 +1,147 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 540" width="1180" height="540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
-<rect width="100%" height="100%" fill="#ffffff"/>
-<text x="24" y="28" font-size="16" font-weight="600" fill="#191919">X3 · Where engines cross over: total time for 100,000 operations</text>
-<text x="24" y="46" font-size="12" fill="#666666">n = 100,000 days; queries = range sums, updates = point corrections; median of 3 runs; extrapolated from a partial run: naive (reference) 1% long</text>
-<line x1="24" y1="64" x2="48" y2="64" stroke="#257de0" stroke-width="2" />
-<circle cx="36" cy="64" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"></circle>
-<text x="54" y="68" font-size="12" fill="#191919">segment tree</text>
-<line x1="147.2" y1="64" x2="171.2" y2="64" stroke="#f47230" stroke-width="2" />
-<rect x="155.2" y="60" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"></rect>
-<text x="177.2" y="68" font-size="12" fill="#191919">Fenwick (two-BIT)</text>
-<line x1="303.4" y1="64" x2="327.4" y2="64" stroke="#00b894" stroke-width="2" />
-<path d="M315.4,58.5L320.4,68L310.4,68Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"></path>
-<text x="333.4" y="68" font-size="12" fill="#191919">prefix sums</text>
-<line x1="420" y1="64" x2="444" y2="64" stroke="#f2a600" stroke-width="2" />
-<path d="M432,58.5L437.5,64L432,69.5L426.5,64Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"></path>
-<text x="450" y="68" font-size="12" fill="#191919">sqrt decomposition</text>
-<line x1="582.8" y1="64" x2="606.8" y2="64" stroke="#ee7fac" stroke-width="2" />
-<path d="M594.8,69.5L599.8,60L589.8,60Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"></path>
-<text x="612.8" y="68" font-size="12" fill="#191919">Fenwick (plain)</text>
-<line x1="725.8" y1="64" x2="749.8" y2="64" stroke="#6a4ce2" stroke-width="2" />
-<circle cx="737.8" cy="64" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"></circle>
-<text x="755.8" y="68" font-size="12" fill="#191919">Auto (Ext. 1)</text>
-<line x1="855.5999999999999" y1="64" x2="879.5999999999999" y2="64" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5 4"/>
-<rect x="864.1" y="60.5" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"></rect>
-<text x="885.5999999999999" y="68" font-size="12" fill="#191919">naive (reference)</text>
-<text x="90" y="104" font-size="13" font-weight="600" fill="#191919">Short ranges (1–32 days)</text>
-<line x1="90" y1="456" x2="340" y2="456" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="460" font-size="11" fill="#666666" text-anchor="end">1 ms</text>
-<line x1="90" y1="371" x2="340" y2="371" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="375" font-size="11" fill="#666666" text-anchor="end">10 ms</text>
-<line x1="90" y1="286" x2="340" y2="286" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="290" font-size="11" fill="#666666" text-anchor="end">100 ms</text>
-<line x1="90" y1="201" x2="340" y2="201" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="205" font-size="11" fill="#666666" text-anchor="end">1 s</text>
-<line x1="90" y1="116" x2="340" y2="116" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="120" font-size="11" fill="#666666" text-anchor="end">10 s</text>
-<line x1="115" y1="456" x2="115" y2="460" stroke="#bdbdbd"/>
-<text x="115" y="473" font-size="11" fill="#666666" text-anchor="middle">1%</text>
-<line x1="165" y1="456" x2="165" y2="460" stroke="#bdbdbd"/>
-<text x="165" y="473" font-size="11" fill="#666666" text-anchor="middle">10%</text>
-<line x1="215" y1="456" x2="215" y2="460" stroke="#bdbdbd"/>
-<text x="215" y="473" font-size="11" fill="#666666" text-anchor="middle">50%</text>
-<line x1="265" y1="456" x2="265" y2="460" stroke="#bdbdbd"/>
-<text x="265" y="473" font-size="11" fill="#666666" text-anchor="middle">90%</text>
-<line x1="315" y1="456" x2="315" y2="460" stroke="#bdbdbd"/>
-<text x="315" y="473" font-size="11" fill="#666666" text-anchor="middle">99%</text>
-<line x1="90" y1="456" x2="340" y2="456" stroke="#bdbdbd"/>
-<text x="215" y="492" font-size="12" fill="#666666" text-anchor="middle">share of operations that are updates</text>
-<text transform="translate(34,286) rotate(-90)" font-size="12" fill="#666666" text-anchor="middle">total time (log scale)</text>
-<path d="M115,371.3L165,356.6L215,374.6L265,398.3L315,429.1" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<path d="M115,331L165,320.9L215,329.6L265,342.9L315,343.2" fill="none" stroke="#6a4ce2" stroke-width="2" stroke-linejoin="round" />
-<path d="M115,376.1L165,383.7L215,367.5L265,383.7L315,375.1" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" />
-<path d="M115,362.6L165,348.5L215,321.1L265,307.9L315,301.7" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" />
-<path d="M115,314.2L165,236L215,171.5L265,150.3L315,148.5" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" />
-<path d="M115,364.1L165,362.5L215,342.4L265,358.7L315,359.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" />
-<path d="M115,294.2L165,297.8L215,289L265,302.9L315,298.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" />
-<rect x="111.5" y="367.8" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 1% updates: 9.93 ms</title></rect>
-<rect x="161.5" y="353.1" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 10% updates: 14.8 ms</title></rect>
-<rect x="211.5" y="371.1" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 50% updates: 9.06 ms</title></rect>
-<rect x="261.5" y="394.8" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 90% updates: 4.77 ms</title></rect>
-<rect x="311.5" y="425.6" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 99% updates: 2.07 ms</title></rect>
-<circle cx="115" cy="331" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto (Ext. 1): 1% updates: 29.5 ms, ended on naive</title></circle>
-<circle cx="165" cy="320.9" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto (Ext. 1): 10% updates: 38.9 ms, ended on naive</title></circle>
-<circle cx="215" cy="329.6" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto (Ext. 1): 50% updates: 30.7 ms, ended on naive</title></circle>
-<circle cx="265" cy="342.9" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto (Ext. 1): 90% updates: 21.4 ms, ended on naive</title></circle>
-<circle cx="315" cy="343.2" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto (Ext. 1): 99% updates: 21.3 ms, ended on naive</title></circle>
-<path d="M115,381.6L120,372.1L110,372.1Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 1% updates: 8.71 ms</title></path>
-<path d="M165,389.2L170,379.7L160,379.7Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 10% updates: 7.09 ms</title></path>
-<path d="M215,373L220,363.5L210,363.5Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 50% updates: 11 ms</title></path>
-<path d="M265,389.2L270,379.7L260,379.7Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 90% updates: 7.09 ms</title></path>
-<path d="M315,380.6L320,371.1L310,371.1Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 99% updates: 8.95 ms</title></path>
-<path d="M115,357.1L120.5,362.6L115,368.1L109.5,362.6Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 1% updates: 12.6 ms</title></path>
-<path d="M165,343L170.5,348.5L165,354L159.5,348.5Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 10% updates: 18.4 ms</title></path>
-<path d="M215,315.6L220.5,321.1L215,326.6L209.5,321.1Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 50% updates: 38.6 ms</title></path>
-<path d="M265,302.4L270.5,307.9L265,313.4L259.5,307.9Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 90% updates: 55.2 ms</title></path>
-<path d="M315,296.2L320.5,301.7L315,307.2L309.5,301.7Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 99% updates: 65.4 ms</title></path>
-<path d="M115,308.7L120,318.2L110,318.2Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: 1% updates: 46.6 ms</title></path>
-<path d="M165,230.5L170,240L160,240Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: 10% updates: 387 ms</title></path>
-<path d="M215,166L220,175.5L210,175.5Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: 50% updates: 2.22 s</title></path>
-<path d="M265,144.8L270,154.3L260,154.3Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: 90% updates: 3.94 s</title></path>
-<path d="M315,143L320,152.5L310,152.5Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: 99% updates: 4.15 s</title></path>
-<rect x="111" y="360.1" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 1% updates: 12 ms</title></rect>
-<rect x="161" y="358.5" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 10% updates: 12.6 ms</title></rect>
-<rect x="211" y="338.4" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 50% updates: 21.7 ms</title></rect>
-<rect x="261" y="354.7" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 90% updates: 14 ms</title></rect>
-<rect x="311" y="355.8" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 99% updates: 13.5 ms</title></rect>
-<circle cx="115" cy="294.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 1% updates: 80 ms</title></circle>
-<circle cx="165" cy="297.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 10% updates: 72.6 ms</title></circle>
-<circle cx="215" cy="289" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 50% updates: 92.2 ms</title></circle>
-<circle cx="265" cy="302.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 90% updates: 63.3 ms</title></circle>
-<circle cx="315" cy="298.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 99% updates: 71.6 ms</title></circle>
-<text x="450" y="104" font-size="13" font-weight="600" fill="#191919">Medium ranges (≈ √n days)</text>
-<line x1="450" y1="456" x2="700" y2="456" stroke="#e6e6e6" stroke-width="1"/>
-<text x="444" y="460" font-size="11" fill="#666666" text-anchor="end">1 ms</text>
-<line x1="450" y1="371" x2="700" y2="371" stroke="#e6e6e6" stroke-width="1"/>
-<text x="444" y="375" font-size="11" fill="#666666" text-anchor="end">10 ms</text>
-<line x1="450" y1="286" x2="700" y2="286" stroke="#e6e6e6" stroke-width="1"/>
-<text x="444" y="290" font-size="11" fill="#666666" text-anchor="end">100 ms</text>
-<line x1="450" y1="201" x2="700" y2="201" stroke="#e6e6e6" stroke-width="1"/>
-<text x="444" y="205" font-size="11" fill="#666666" text-anchor="end">1 s</text>
-<line x1="450" y1="116" x2="700" y2="116" stroke="#e6e6e6" stroke-width="1"/>
-<text x="444" y="120" font-size="11" fill="#666666" text-anchor="end">10 s</text>
-<line x1="475" y1="456" x2="475" y2="460" stroke="#bdbdbd"/>
-<text x="475" y="473" font-size="11" fill="#666666" text-anchor="middle">1%</text>
-<line x1="525" y1="456" x2="525" y2="460" stroke="#bdbdbd"/>
-<text x="525" y="473" font-size="11" fill="#666666" text-anchor="middle">10%</text>
-<line x1="575" y1="456" x2="575" y2="460" stroke="#bdbdbd"/>
-<text x="575" y="473" font-size="11" fill="#666666" text-anchor="middle">50%</text>
-<line x1="625" y1="456" x2="625" y2="460" stroke="#bdbdbd"/>
-<text x="625" y="473" font-size="11" fill="#666666" text-anchor="middle">90%</text>
-<line x1="675" y1="456" x2="675" y2="460" stroke="#bdbdbd"/>
-<text x="675" y="473" font-size="11" fill="#666666" text-anchor="middle">99%</text>
-<line x1="450" y1="456" x2="700" y2="456" stroke="#bdbdbd"/>
-<text x="575" y="492" font-size="12" fill="#666666" text-anchor="middle">share of operations that are updates</text>
-<path d="M475,295.8L525,294L575,300.7L625,374.2L675,424.6" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<path d="M475,304.9L525,328.6L575,321.5L625,325.4L675,336.2" fill="none" stroke="#6a4ce2" stroke-width="2" stroke-linejoin="round" />
-<path d="M475,374.2L525,383.5L575,381.1L625,381.5L675,382.9" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" />
-<path d="M475,295.6L525,292.6L575,296.8L625,298L675,305.7" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" />
-<path d="M475,306.5L525,234.3L575,171.5L625,149.1L675,144.8" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" />
-<path d="M475,359L525,359.1L575,355.1L625,354L675,361.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" />
-<path d="M475,282.4L525,296L575,295.2L625,294.9L675,304" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" />
-<rect x="471.5" y="292.3" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 1% updates: 76.6 ms</title></rect>
-<rect x="521.5" y="290.5" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 10% updates: 80.5 ms</title></rect>
-<rect x="571.5" y="297.2" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 50% updates: 67.1 ms</title></rect>
-<rect x="621.5" y="370.7" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 90% updates: 9.18 ms</title></rect>
-<rect x="671.5" y="421.1" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 99% updates: 2.34 ms</title></rect>
-<circle cx="475" cy="304.9" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto (Ext. 1): 1% updates: 59.9 ms, ended on fenwick</title></circle>
-<circle cx="525" cy="328.6" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto (Ext. 1): 10% updates: 31.5 ms, ended on fenwick</title></circle>
-<circle cx="575" cy="321.5" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto (Ext. 1): 50% updates: 38.2 ms, ended on fenwick</title></circle>
-<circle cx="625" cy="325.4" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto (Ext. 1): 90% updates: 34.4 ms, ended on naive</title></circle>
-<circle cx="675" cy="336.2" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto (Ext. 1): 99% updates: 25.7 ms, ended on naive</title></circle>
-<path d="M475,379.7L480,370.2L470,370.2Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 1% updates: 9.17 ms</title></path>
-<path d="M525,389L530,379.5L520,379.5Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 10% updates: 7.13 ms</title></path>
-<path d="M575,386.6L580,377.1L570,377.1Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 50% updates: 7.6 ms</title></path>
-<path d="M625,387L630,377.5L620,377.5Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 90% updates: 7.53 ms</title></path>
-<path d="M675,388.4L680,378.9L670,378.9Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 99% updates: 7.25 ms</title></path>
-<path d="M475,290.1L480.5,295.6L475,301.1L469.5,295.6Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 1% updates: 77.2 ms</title></path>
-<path d="M525,287.1L530.5,292.6L525,298.1L519.5,292.6Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 10% updates: 83.5 ms</title></path>
-<path d="M575,291.3L580.5,296.8L575,302.3L569.5,296.8Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 50% updates: 74.6 ms</title></path>
-<path d="M625,292.5L630.5,298L625,303.5L619.5,298Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 90% updates: 72.2 ms</title></path>
-<path d="M675,300.2L680.5,305.7L675,311.2L669.5,305.7Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 99% updates: 58.6 ms</title></path>
-<path d="M475,301L480,310.5L470,310.5Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: 1% updates: 57.5 ms</title></path>
-<path d="M525,228.8L530,238.3L520,238.3Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: 10% updates: 405 ms</title></path>
-<path d="M575,166L580,175.5L570,175.5Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: 50% updates: 2.22 s</title></path>
-<path d="M625,143.6L630,153.1L620,153.1Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: 90% updates: 4.07 s</title></path>
-<path d="M675,139.3L680,148.8L670,148.8Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: 99% updates: 4.58 s</title></path>
-<rect x="471" y="355" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 1% updates: 13.8 ms</title></rect>
-<rect x="521" y="355.1" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 10% updates: 13.8 ms</title></rect>
-<rect x="571" y="351.1" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 50% updates: 15.4 ms</title></rect>
-<rect x="621" y="350" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 90% updates: 15.9 ms</title></rect>
-<rect x="671" y="357.8" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 99% updates: 12.8 ms</title></rect>
-<circle cx="475" cy="282.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 1% updates: 110 ms</title></circle>
-<circle cx="525" cy="296" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 10% updates: 76.2 ms</title></circle>
-<circle cx="575" cy="295.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 50% updates: 77.9 ms</title></circle>
-<circle cx="625" cy="294.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 90% updates: 78.5 ms</title></circle>
-<circle cx="675" cy="304" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 99% updates: 61.5 ms</title></circle>
-<text x="810" y="104" font-size="13" font-weight="600" fill="#191919">Long ranges (n/10 … n days)</text>
-<line x1="810" y1="456" x2="1060" y2="456" stroke="#e6e6e6" stroke-width="1"/>
-<text x="804" y="460" font-size="11" fill="#666666" text-anchor="end">1 ms</text>
-<line x1="810" y1="371" x2="1060" y2="371" stroke="#e6e6e6" stroke-width="1"/>
-<text x="804" y="375" font-size="11" fill="#666666" text-anchor="end">10 ms</text>
-<line x1="810" y1="286" x2="1060" y2="286" stroke="#e6e6e6" stroke-width="1"/>
-<text x="804" y="290" font-size="11" fill="#666666" text-anchor="end">100 ms</text>
-<line x1="810" y1="201" x2="1060" y2="201" stroke="#e6e6e6" stroke-width="1"/>
-<text x="804" y="205" font-size="11" fill="#666666" text-anchor="end">1 s</text>
-<line x1="810" y1="116" x2="1060" y2="116" stroke="#e6e6e6" stroke-width="1"/>
-<text x="804" y="120" font-size="11" fill="#666666" text-anchor="end">10 s</text>
-<line x1="835" y1="456" x2="835" y2="460" stroke="#bdbdbd"/>
-<text x="835" y="473" font-size="11" fill="#666666" text-anchor="middle">1%</text>
-<line x1="885" y1="456" x2="885" y2="460" stroke="#bdbdbd"/>
-<text x="885" y="473" font-size="11" fill="#666666" text-anchor="middle">10%</text>
-<line x1="935" y1="456" x2="935" y2="460" stroke="#bdbdbd"/>
-<text x="935" y="473" font-size="11" fill="#666666" text-anchor="middle">50%</text>
-<line x1="985" y1="456" x2="985" y2="460" stroke="#bdbdbd"/>
-<text x="985" y="473" font-size="11" fill="#666666" text-anchor="middle">90%</text>
-<line x1="1035" y1="456" x2="1035" y2="460" stroke="#bdbdbd"/>
-<text x="1035" y="473" font-size="11" fill="#666666" text-anchor="middle">99%</text>
-<line x1="810" y1="456" x2="1060" y2="456" stroke="#bdbdbd"/>
-<text x="935" y="492" font-size="12" fill="#666666" text-anchor="middle">share of operations that are updates</text>
-<path d="M835,121.3L885,125L935,138.5L985,205.2L1035,292.1" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<path d="M835,304.7L885,324.5L935,321.6L985,322.9L1035,317.7" fill="none" stroke="#6a4ce2" stroke-width="2" stroke-linejoin="round" />
-<path d="M835,381.7L885,386.5L935,379L985,382.3L1035,379.1" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" />
-<path d="M835,274.6L885,280.8L935,286.3L985,303.1L1035,305.1" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" />
-<path d="M835,308.4L885,240.2L935,168.2L985,149.8L1035,137.5" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" />
-<path d="M835,357.3L885,366.1L935,360.2L985,355L1035,363.1" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" />
-<path d="M835,277.5L885,292.2L935,289.5L985,300.1L1035,306.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" />
-<rect x="831.5" y="117.8" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 1% updates: 8.66 s (extrapolated)</title></rect>
-<rect x="881.5" y="121.5" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 10% updates: 7.83 s</title></rect>
-<rect x="931.5" y="135" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 50% updates: 5.44 s</title></rect>
-<rect x="981.5" y="201.7" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 90% updates: 893 ms</title></rect>
-<rect x="1031.5" y="288.6" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 99% updates: 84.7 ms</title></rect>
-<circle cx="835" cy="304.7" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto (Ext. 1): 1% updates: 60.3 ms, ended on fenwick</title></circle>
-<circle cx="885" cy="324.5" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto (Ext. 1): 10% updates: 35.2 ms, ended on fenwick</title></circle>
-<circle cx="935" cy="321.6" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto (Ext. 1): 50% updates: 38.2 ms, ended on fenwick</title></circle>
-<circle cx="985" cy="322.9" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto (Ext. 1): 90% updates: 36.8 ms, ended on fenwick</title></circle>
-<circle cx="1035" cy="317.7" r="4" fill="#ffffff" stroke="#6a4ce2" stroke-width="2.5"><title>Auto (Ext. 1): 99% updates: 42.3 ms, ended on fenwick</title></circle>
-<path d="M835,387.2L840,377.7L830,377.7Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 1% updates: 7.49 ms</title></path>
-<path d="M885,392L890,382.5L880,382.5Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 10% updates: 6.56 ms</title></path>
-<path d="M935,384.5L940,375L930,375Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 50% updates: 8.04 ms</title></path>
-<path d="M985,387.8L990,378.3L980,378.3Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 90% updates: 7.37 ms</title></path>
-<path d="M1035,384.6L1040,375.1L1030,375.1Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 99% updates: 8.02 ms</title></path>
-<path d="M835,269.1L840.5,274.6L835,280.1L829.5,274.6Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 1% updates: 136 ms</title></path>
-<path d="M885,275.3L890.5,280.8L885,286.3L879.5,280.8Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 10% updates: 115 ms</title></path>
-<path d="M935,280.8L940.5,286.3L935,291.8L929.5,286.3Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 50% updates: 99.2 ms</title></path>
-<path d="M985,297.6L990.5,303.1L985,308.6L979.5,303.1Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 90% updates: 62.9 ms</title></path>
-<path d="M1035,299.6L1040.5,305.1L1035,310.6L1029.5,305.1Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 99% updates: 59.6 ms</title></path>
-<path d="M835,302.9L840,312.4L830,312.4Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: 1% updates: 54.6 ms</title></path>
-<path d="M885,234.7L890,244.2L880,244.2Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: 10% updates: 346 ms</title></path>
-<path d="M935,162.7L940,172.2L930,172.2Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: 50% updates: 2.43 s</title></path>
-<path d="M985,144.3L990,153.8L980,153.8Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: 90% updates: 4 s</title></path>
-<path d="M1035,132L1040,141.5L1030,141.5Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: 99% updates: 5.58 s</title></path>
-<rect x="831" y="353.3" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 1% updates: 14.5 ms</title></rect>
-<rect x="881" y="362.1" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 10% updates: 11.4 ms</title></rect>
-<rect x="931" y="356.2" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 50% updates: 13.4 ms</title></rect>
-<rect x="981" y="351" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 90% updates: 15.4 ms</title></rect>
-<rect x="1031" y="359.1" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 99% updates: 12.4 ms</title></rect>
-<circle cx="835" cy="277.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 1% updates: 126 ms</title></circle>
-<circle cx="885" cy="292.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 10% updates: 84.5 ms</title></circle>
-<circle cx="935" cy="289.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 50% updates: 90.8 ms</title></circle>
-<circle cx="985" cy="300.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 90% updates: 68.2 ms</title></circle>
-<circle cx="1035" cy="306.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 99% updates: 57.7 ms</title></circle>
-<text x="1068" y="141.5" font-size="11" fill="#191919">prefix sums</text>
-<text x="1068" y="296.1" font-size="11" fill="#191919">naive (reference)</text>
-<text x="1068" y="309.1" font-size="11" fill="#191919">sqrt decomposition</text>
-<text x="1068" y="322.1" font-size="11" fill="#191919">segment tree</text>
-<text x="1068" y="335.1" font-size="11" fill="#191919">Auto (Ext. 1)</text>
-<text x="1068" y="367.1" font-size="11" fill="#191919">Fenwick (two-BIT)</text>
-<text x="1068" y="383.1" font-size="11" fill="#191919">Fenwick (plain)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 562" width="1180" height="562" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="100%" height="100%" fill="#fffdf9"/>
+<rect x="24" y="18" width="3" height="12" fill="#c4572e"/>
+<text x="33" y="28" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#6b7476">X3 · TOTAL TIME FOR 100,000 OPERATIONS</text>
+<text x="24" y="54" font-size="20" font-weight="600" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" fill="#1f2a2e">Prefix sums win only when updates are rare; Fenwick is close to the best everywhere</text>
+<text x="24" y="74" font-size="12" fill="#6b7476">n = 100,000 days; queries = range sums, updates = point corrections; median of 3 runs; extrapolated from a partial run: naive (reference) 1% long</text>
+<line x1="24" y1="92" x2="46" y2="92" stroke="#0e6b66" stroke-width="2" stroke-linecap="round" />
+<circle cx="35" cy="92" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"></circle>
+<text x="52" y="96" font-size="11.5" fill="#6b7476">segment tree</text>
+<line x1="147.2" y1="92" x2="169.2" y2="92" stroke="#c4572e" stroke-width="2" stroke-linecap="round" />
+<rect x="154.9" y="88.7" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"></rect>
+<text x="175.2" y="96" font-size="11.5" fill="#6b7476">Fenwick (two-BIT)</text>
+<line x1="303.4" y1="92" x2="325.4" y2="92" stroke="#b8860b" stroke-width="2" stroke-linecap="round" />
+<path d="M314.4,87.2L318.7,95.3L310.1,95.3Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"></path>
+<text x="331.4" y="96" font-size="11.5" fill="#6b7476">prefix sums</text>
+<line x1="420" y1="92" x2="442" y2="92" stroke="#7b4b94" stroke-width="2" stroke-linecap="round" />
+<path d="M431,87.2L435.8,92L431,96.8L426.2,92Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"></path>
+<text x="448" y="96" font-size="11.5" fill="#6b7476">sqrt decomposition</text>
+<line x1="582.8" y1="92" x2="604.8" y2="92" stroke="#d4849a" stroke-width="2" stroke-linecap="round" />
+<path d="M593.8,96.8L598.1,88.7L589.5,88.7Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"></path>
+<text x="610.8" y="96" font-size="11.5" fill="#6b7476">Fenwick (plain)</text>
+<line x1="725.8" y1="92" x2="747.8" y2="92" stroke="#1f2a2e" stroke-width="2" stroke-linecap="round" />
+<circle cx="736.8" cy="92" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"></circle>
+<text x="753.8" y="96" font-size="11.5" fill="#6b7476">Auto (Ext. 1)</text>
+<line x1="855.5999999999999" y1="92" x2="877.5999999999999" y2="92" stroke="#9a9286" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="863.8" y="89.2" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"></rect>
+<text x="883.5999999999999" y="96" font-size="11.5" fill="#6b7476">naive (reference)</text>
+<text x="90" y="130" font-size="13.5" font-weight="600" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" fill="#1f2a2e">Short ranges (1–32 days)</text>
+<line x1="90" y1="484" x2="340" y2="484" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="488" font-size="11" fill="#6b7476" text-anchor="end">1 ms</text>
+<line x1="90" y1="399" x2="340" y2="399" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="403" font-size="11" fill="#6b7476" text-anchor="end">10 ms</text>
+<line x1="90" y1="314" x2="340" y2="314" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="318" font-size="11" fill="#6b7476" text-anchor="end">100 ms</text>
+<line x1="90" y1="229" x2="340" y2="229" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="233" font-size="11" fill="#6b7476" text-anchor="end">1 s</text>
+<line x1="90" y1="144" x2="340" y2="144" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="148" font-size="11" fill="#6b7476" text-anchor="end">10 s</text>
+<line x1="115" y1="484" x2="115" y2="488" stroke="#cfc6b4"/>
+<text x="115" y="501" font-size="11" fill="#6b7476" text-anchor="middle">1%</text>
+<line x1="165" y1="484" x2="165" y2="488" stroke="#cfc6b4"/>
+<text x="165" y="501" font-size="11" fill="#6b7476" text-anchor="middle">10%</text>
+<line x1="215" y1="484" x2="215" y2="488" stroke="#cfc6b4"/>
+<text x="215" y="501" font-size="11" fill="#6b7476" text-anchor="middle">50%</text>
+<line x1="265" y1="484" x2="265" y2="488" stroke="#cfc6b4"/>
+<text x="265" y="501" font-size="11" fill="#6b7476" text-anchor="middle">90%</text>
+<line x1="315" y1="484" x2="315" y2="488" stroke="#cfc6b4"/>
+<text x="315" y="501" font-size="11" fill="#6b7476" text-anchor="middle">99%</text>
+<line x1="90" y1="484" x2="340" y2="484" stroke="#cfc6b4"/>
+<text x="215" y="520" font-size="12" fill="#6b7476" text-anchor="middle">share of operations that are updates</text>
+<text transform="translate(34,314) rotate(-90)" font-size="12" fill="#6b7476" text-anchor="middle">total time (log scale)</text>
+<path d="M115,399.3L165,384.6L215,402.6L265,426.3L315,457.1" fill="none" stroke="#9a9286" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  stroke-dasharray="5 4"/>
+<path d="M115,359L165,348.9L215,357.6L265,370.9L315,371.2" fill="none" stroke="#1f2a2e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M115,404.1L165,411.7L215,395.5L265,411.7L315,403.1" fill="none" stroke="#d4849a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M115,390.6L165,376.5L215,349.1L265,335.9L315,329.7" fill="none" stroke="#7b4b94" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M115,342.2L165,264L215,199.5L265,178.3L315,176.5" fill="none" stroke="#b8860b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M115,392.1L165,390.5L215,370.4L265,386.7L315,387.8" fill="none" stroke="#c4572e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M115,322.2L165,325.8L215,317L265,330.9L315,326.3" fill="none" stroke="#0e6b66" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="112.2" y="396.5" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 1% updates: 9.93 ms</title></rect><rect x="162.2" y="381.8" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 10% updates: 14.8 ms</title></rect><rect x="212.2" y="399.8" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 50% updates: 9.06 ms</title></rect><rect x="262.2" y="423.5" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 90% updates: 4.77 ms</title></rect><rect x="312.2" y="454.3" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 99% updates: 2.07 ms</title></rect>
+<circle cx="115" cy="359" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto (Ext. 1): 1% updates: 29.5 ms, ended on naive</title></circle><circle cx="165" cy="348.9" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto (Ext. 1): 10% updates: 38.9 ms, ended on naive</title></circle><circle cx="215" cy="357.6" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto (Ext. 1): 50% updates: 30.7 ms, ended on naive</title></circle><circle cx="265" cy="370.9" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto (Ext. 1): 90% updates: 21.4 ms, ended on naive</title></circle><circle cx="315" cy="371.2" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto (Ext. 1): 99% updates: 21.3 ms, ended on naive</title></circle>
+<path d="M115,408.9L119.3,400.8L110.7,400.8Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 1% updates: 8.71 ms</title></path><path d="M165,416.5L169.3,408.4L160.7,408.4Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 10% updates: 7.09 ms</title></path><path d="M215,400.3L219.3,392.2L210.7,392.2Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 50% updates: 11 ms</title></path><path d="M265,416.5L269.3,408.4L260.7,408.4Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 90% updates: 7.09 ms</title></path><path d="M315,407.9L319.3,399.8L310.7,399.8Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 99% updates: 8.95 ms</title></path>
+<path d="M115,385.8L119.8,390.6L115,395.4L110.2,390.6Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 1% updates: 12.6 ms</title></path><path d="M165,371.7L169.8,376.5L165,381.3L160.2,376.5Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 10% updates: 18.4 ms</title></path><path d="M215,344.3L219.8,349.1L215,353.9L210.2,349.1Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 50% updates: 38.6 ms</title></path><path d="M265,331.1L269.8,335.9L265,340.7L260.2,335.9Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 90% updates: 55.2 ms</title></path><path d="M315,324.9L319.8,329.7L315,334.5L310.2,329.7Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 99% updates: 65.4 ms</title></path>
+<path d="M115,337.4L119.3,345.5L110.7,345.5Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: 1% updates: 46.6 ms</title></path><path d="M165,259.2L169.3,267.3L160.7,267.3Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: 10% updates: 387 ms</title></path><path d="M215,194.7L219.3,202.8L210.7,202.8Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: 50% updates: 2.22 s</title></path><path d="M265,173.5L269.3,181.6L260.7,181.6Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: 90% updates: 3.94 s</title></path><path d="M315,171.7L319.3,179.8L310.7,179.8Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: 99% updates: 4.15 s</title></path>
+<rect x="111.7" y="388.8" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 1% updates: 12 ms</title></rect><rect x="161.7" y="387.2" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 10% updates: 12.6 ms</title></rect><rect x="211.7" y="367.1" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 50% updates: 21.7 ms</title></rect><rect x="261.7" y="383.4" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 90% updates: 14 ms</title></rect><rect x="311.7" y="384.5" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 99% updates: 13.5 ms</title></rect>
+<circle cx="115" cy="322.2" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 1% updates: 80 ms</title></circle><circle cx="165" cy="325.8" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 10% updates: 72.6 ms</title></circle><circle cx="215" cy="317" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 50% updates: 92.2 ms</title></circle><circle cx="265" cy="330.9" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 90% updates: 63.3 ms</title></circle><circle cx="315" cy="326.3" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 99% updates: 71.6 ms</title></circle>
+<text x="450" y="130" font-size="13.5" font-weight="600" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" fill="#1f2a2e">Medium ranges (≈ √n days)</text>
+<line x1="450" y1="484" x2="700" y2="484" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="444" y="488" font-size="11" fill="#6b7476" text-anchor="end">1 ms</text>
+<line x1="450" y1="399" x2="700" y2="399" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="444" y="403" font-size="11" fill="#6b7476" text-anchor="end">10 ms</text>
+<line x1="450" y1="314" x2="700" y2="314" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="444" y="318" font-size="11" fill="#6b7476" text-anchor="end">100 ms</text>
+<line x1="450" y1="229" x2="700" y2="229" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="444" y="233" font-size="11" fill="#6b7476" text-anchor="end">1 s</text>
+<line x1="450" y1="144" x2="700" y2="144" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="444" y="148" font-size="11" fill="#6b7476" text-anchor="end">10 s</text>
+<line x1="475" y1="484" x2="475" y2="488" stroke="#cfc6b4"/>
+<text x="475" y="501" font-size="11" fill="#6b7476" text-anchor="middle">1%</text>
+<line x1="525" y1="484" x2="525" y2="488" stroke="#cfc6b4"/>
+<text x="525" y="501" font-size="11" fill="#6b7476" text-anchor="middle">10%</text>
+<line x1="575" y1="484" x2="575" y2="488" stroke="#cfc6b4"/>
+<text x="575" y="501" font-size="11" fill="#6b7476" text-anchor="middle">50%</text>
+<line x1="625" y1="484" x2="625" y2="488" stroke="#cfc6b4"/>
+<text x="625" y="501" font-size="11" fill="#6b7476" text-anchor="middle">90%</text>
+<line x1="675" y1="484" x2="675" y2="488" stroke="#cfc6b4"/>
+<text x="675" y="501" font-size="11" fill="#6b7476" text-anchor="middle">99%</text>
+<line x1="450" y1="484" x2="700" y2="484" stroke="#cfc6b4"/>
+<text x="575" y="520" font-size="12" fill="#6b7476" text-anchor="middle">share of operations that are updates</text>
+<path d="M475,323.8L525,322L575,328.7L625,402.2L675,452.6" fill="none" stroke="#9a9286" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  stroke-dasharray="5 4"/>
+<path d="M475,332.9L525,356.6L575,349.5L625,353.4L675,364.2" fill="none" stroke="#1f2a2e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M475,402.2L525,411.5L575,409.1L625,409.5L675,410.9" fill="none" stroke="#d4849a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M475,323.6L525,320.6L575,324.8L625,326L675,333.7" fill="none" stroke="#7b4b94" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M475,334.5L525,262.3L575,199.5L625,177.1L675,172.8" fill="none" stroke="#b8860b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M475,387L525,387.1L575,383.1L625,382L675,389.8" fill="none" stroke="#c4572e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M475,310.4L525,324L575,323.2L625,322.9L675,332" fill="none" stroke="#0e6b66" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="472.2" y="321" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 1% updates: 76.6 ms</title></rect><rect x="522.2" y="319.2" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 10% updates: 80.5 ms</title></rect><rect x="572.2" y="325.9" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 50% updates: 67.1 ms</title></rect><rect x="622.2" y="399.4" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 90% updates: 9.18 ms</title></rect><rect x="672.2" y="449.8" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 99% updates: 2.34 ms</title></rect>
+<circle cx="475" cy="332.9" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto (Ext. 1): 1% updates: 59.9 ms, ended on fenwick</title></circle><circle cx="525" cy="356.6" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto (Ext. 1): 10% updates: 31.5 ms, ended on fenwick</title></circle><circle cx="575" cy="349.5" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto (Ext. 1): 50% updates: 38.2 ms, ended on fenwick</title></circle><circle cx="625" cy="353.4" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto (Ext. 1): 90% updates: 34.4 ms, ended on naive</title></circle><circle cx="675" cy="364.2" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto (Ext. 1): 99% updates: 25.7 ms, ended on naive</title></circle>
+<path d="M475,407L479.3,398.9L470.7,398.9Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 1% updates: 9.17 ms</title></path><path d="M525,416.3L529.3,408.2L520.7,408.2Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 10% updates: 7.13 ms</title></path><path d="M575,413.9L579.3,405.8L570.7,405.8Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 50% updates: 7.6 ms</title></path><path d="M625,414.3L629.3,406.2L620.7,406.2Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 90% updates: 7.53 ms</title></path><path d="M675,415.7L679.3,407.6L670.7,407.6Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 99% updates: 7.25 ms</title></path>
+<path d="M475,318.8L479.8,323.6L475,328.4L470.2,323.6Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 1% updates: 77.2 ms</title></path><path d="M525,315.8L529.8,320.6L525,325.4L520.2,320.6Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 10% updates: 83.5 ms</title></path><path d="M575,320L579.8,324.8L575,329.6L570.2,324.8Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 50% updates: 74.6 ms</title></path><path d="M625,321.2L629.8,326L625,330.8L620.2,326Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 90% updates: 72.2 ms</title></path><path d="M675,328.9L679.8,333.7L675,338.5L670.2,333.7Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 99% updates: 58.6 ms</title></path>
+<path d="M475,329.7L479.3,337.8L470.7,337.8Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: 1% updates: 57.5 ms</title></path><path d="M525,257.5L529.3,265.6L520.7,265.6Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: 10% updates: 405 ms</title></path><path d="M575,194.7L579.3,202.8L570.7,202.8Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: 50% updates: 2.22 s</title></path><path d="M625,172.3L629.3,180.4L620.7,180.4Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: 90% updates: 4.07 s</title></path><path d="M675,168L679.3,176.1L670.7,176.1Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: 99% updates: 4.58 s</title></path>
+<rect x="471.7" y="383.7" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 1% updates: 13.8 ms</title></rect><rect x="521.7" y="383.8" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 10% updates: 13.8 ms</title></rect><rect x="571.7" y="379.8" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 50% updates: 15.4 ms</title></rect><rect x="621.7" y="378.7" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 90% updates: 15.9 ms</title></rect><rect x="671.7" y="386.5" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 99% updates: 12.8 ms</title></rect>
+<circle cx="475" cy="310.4" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 1% updates: 110 ms</title></circle><circle cx="525" cy="324" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 10% updates: 76.2 ms</title></circle><circle cx="575" cy="323.2" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 50% updates: 77.9 ms</title></circle><circle cx="625" cy="322.9" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 90% updates: 78.5 ms</title></circle><circle cx="675" cy="332" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 99% updates: 61.5 ms</title></circle>
+<text x="810" y="130" font-size="13.5" font-weight="600" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" fill="#1f2a2e">Long ranges (n/10 … n days)</text>
+<line x1="810" y1="484" x2="1060" y2="484" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="804" y="488" font-size="11" fill="#6b7476" text-anchor="end">1 ms</text>
+<line x1="810" y1="399" x2="1060" y2="399" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="804" y="403" font-size="11" fill="#6b7476" text-anchor="end">10 ms</text>
+<line x1="810" y1="314" x2="1060" y2="314" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="804" y="318" font-size="11" fill="#6b7476" text-anchor="end">100 ms</text>
+<line x1="810" y1="229" x2="1060" y2="229" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="804" y="233" font-size="11" fill="#6b7476" text-anchor="end">1 s</text>
+<line x1="810" y1="144" x2="1060" y2="144" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="804" y="148" font-size="11" fill="#6b7476" text-anchor="end">10 s</text>
+<line x1="835" y1="484" x2="835" y2="488" stroke="#cfc6b4"/>
+<text x="835" y="501" font-size="11" fill="#6b7476" text-anchor="middle">1%</text>
+<line x1="885" y1="484" x2="885" y2="488" stroke="#cfc6b4"/>
+<text x="885" y="501" font-size="11" fill="#6b7476" text-anchor="middle">10%</text>
+<line x1="935" y1="484" x2="935" y2="488" stroke="#cfc6b4"/>
+<text x="935" y="501" font-size="11" fill="#6b7476" text-anchor="middle">50%</text>
+<line x1="985" y1="484" x2="985" y2="488" stroke="#cfc6b4"/>
+<text x="985" y="501" font-size="11" fill="#6b7476" text-anchor="middle">90%</text>
+<line x1="1035" y1="484" x2="1035" y2="488" stroke="#cfc6b4"/>
+<text x="1035" y="501" font-size="11" fill="#6b7476" text-anchor="middle">99%</text>
+<line x1="810" y1="484" x2="1060" y2="484" stroke="#cfc6b4"/>
+<text x="935" y="520" font-size="12" fill="#6b7476" text-anchor="middle">share of operations that are updates</text>
+<path d="M835,149.3L885,153L935,166.5L985,233.2L1035,320.1" fill="none" stroke="#9a9286" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  stroke-dasharray="5 4"/>
+<path d="M835,332.7L885,352.5L935,349.6L985,350.9L1035,345.7" fill="none" stroke="#1f2a2e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M835,409.7L885,414.5L935,407L985,410.3L1035,407.1" fill="none" stroke="#d4849a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M835,302.6L885,308.8L935,314.3L985,331.1L1035,333.1" fill="none" stroke="#7b4b94" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M835,336.4L885,268.2L935,196.2L985,177.8L1035,165.5" fill="none" stroke="#b8860b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M835,385.3L885,394.1L935,388.2L985,383L1035,391.1" fill="none" stroke="#c4572e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M835,305.5L885,320.2L935,317.5L985,328.1L1035,334.3" fill="none" stroke="#0e6b66" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="832.2" y="146.5" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 1% updates: 8.66 s (extrapolated)</title></rect><rect x="882.2" y="150.2" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 10% updates: 7.83 s</title></rect><rect x="932.2" y="163.7" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 50% updates: 5.44 s</title></rect><rect x="982.2" y="230.4" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 90% updates: 893 ms</title></rect><rect x="1032.2" y="317.3" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 99% updates: 84.7 ms</title></rect>
+<circle cx="835" cy="332.7" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto (Ext. 1): 1% updates: 60.3 ms, ended on fenwick</title></circle><circle cx="885" cy="352.5" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto (Ext. 1): 10% updates: 35.2 ms, ended on fenwick</title></circle><circle cx="935" cy="349.6" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto (Ext. 1): 50% updates: 38.2 ms, ended on fenwick</title></circle><circle cx="985" cy="350.9" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto (Ext. 1): 90% updates: 36.8 ms, ended on fenwick</title></circle><circle cx="1035" cy="345.7" r="3.3" fill="#fffdf9" stroke="#1f2a2e" stroke-width="2.5"><title>Auto (Ext. 1): 99% updates: 42.3 ms, ended on fenwick</title></circle>
+<path d="M835,414.5L839.3,406.4L830.7,406.4Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 1% updates: 7.49 ms</title></path><path d="M885,419.3L889.3,411.2L880.7,411.2Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 10% updates: 6.56 ms</title></path><path d="M935,411.8L939.3,403.7L930.7,403.7Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 50% updates: 8.04 ms</title></path><path d="M985,415.1L989.3,407L980.7,407Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 90% updates: 7.37 ms</title></path><path d="M1035,411.9L1039.3,403.8L1030.7,403.8Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): 99% updates: 8.02 ms</title></path>
+<path d="M835,297.8L839.8,302.6L835,307.4L830.2,302.6Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 1% updates: 136 ms</title></path><path d="M885,304L889.8,308.8L885,313.6L880.2,308.8Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 10% updates: 115 ms</title></path><path d="M935,309.5L939.8,314.3L935,319.1L930.2,314.3Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 50% updates: 99.2 ms</title></path><path d="M985,326.3L989.8,331.1L985,335.9L980.2,331.1Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 90% updates: 62.9 ms</title></path><path d="M1035,328.3L1039.8,333.1L1035,337.9L1030.2,333.1Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 99% updates: 59.6 ms</title></path>
+<path d="M835,331.6L839.3,339.7L830.7,339.7Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: 1% updates: 54.6 ms</title></path><path d="M885,263.4L889.3,271.5L880.7,271.5Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: 10% updates: 346 ms</title></path><path d="M935,191.4L939.3,199.5L930.7,199.5Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: 50% updates: 2.43 s</title></path><path d="M985,173L989.3,181.1L980.7,181.1Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: 90% updates: 4 s</title></path><path d="M1035,160.7L1039.3,168.8L1030.7,168.8Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: 99% updates: 5.58 s</title></path>
+<rect x="831.7" y="382" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 1% updates: 14.5 ms</title></rect><rect x="881.7" y="390.8" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 10% updates: 11.4 ms</title></rect><rect x="931.7" y="384.9" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 50% updates: 13.4 ms</title></rect><rect x="981.7" y="379.7" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 90% updates: 15.4 ms</title></rect><rect x="1031.7" y="387.8" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): 99% updates: 12.4 ms</title></rect>
+<circle cx="835" cy="305.5" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 1% updates: 126 ms</title></circle><circle cx="885" cy="320.2" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 10% updates: 84.5 ms</title></circle><circle cx="935" cy="317.5" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 50% updates: 90.8 ms</title></circle><circle cx="985" cy="328.1" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 90% updates: 68.2 ms</title></circle><circle cx="1035" cy="334.3" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 99% updates: 57.7 ms</title></circle>
+<text x="1068" y="169.5" font-size="11" font-weight="600" fill="#b8860b" >prefix sums</text>
+<text x="1068" y="324.1" font-size="11" font-weight="600" fill="#9a9286" >naive (reference)</text>
+<text x="1068" y="337.1" font-size="11" font-weight="600" fill="#7b4b94" >sqrt decomposition</text>
+<text x="1068" y="350.1" font-size="11" font-weight="600" fill="#0e6b66" >segment tree</text>
+<text x="1068" y="363.1" font-size="11" font-weight="600" fill="#1f2a2e" >Auto (Ext. 1)</text>
+<text x="1068" y="395.1" font-size="11" font-weight="600" fill="#c4572e" >Fenwick (two-BIT)</text>
+<text x="1068" y="411.1" font-size="11" font-weight="600" fill="#d4849a" >Fenwick (plain)</text>
 </svg>
