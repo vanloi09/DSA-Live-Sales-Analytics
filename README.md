@@ -23,7 +23,7 @@ Every report number comes from a CSV in `results/`; each CSV has a `.meta.json` 
 | `npm run x4-sweep` | X4 phase-length sweep: 10k, 25k, 50k, 100k ops per phase | `x4-p*.csv`, `x4-sweep.csv` | ≈ 10 min |
 | `npm run x5` | X5 — is lazy propagation worth it? range-add width k = 1 … n on 7 engines, time + touched, final state checked against naive | `x5.csv` | ≈ 1 min |
 | `npm run x6` | X6 — min/max structure vs update rate 0–50%: total time, per-kind latency, bytes, state checked against naive | `x6.csv` | ≈ 1.5 min |
-| `npm run figures` | SVG figures for the report from the CSVs, plus `index.html` gallery, `captions.md` and `manifest.json` (read by the GUI's **Experiment results** panel) | `results/figures/` | 1 s |
+| `npm run figures` | SVG figures for the report from the CSVs, `captions.md` and `manifest.json` (read by the GUI's **Experiment results** panel) | `results/figures/` | 1 s |
 | `npm run experiments` | all of the above in order | | ≈ 17 min |
 
 Every script takes `--name=value` flags (see the header comment of each file), e.g. `node scripts/run-x2.mjs --sizes=1k,10k --ops=5000` for a quick check. Slow combinations (naive or sparse table at 1M) stop at a time budget; the CSV records how many ops ran and flags extrapolated totals. Per-op numbers include the timer's own cost (≈ 80 ns per `hrtime` pair, written to `x2.meta.json`); wall-clock columns do not.

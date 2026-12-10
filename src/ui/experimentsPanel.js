@@ -103,8 +103,7 @@ export async function renderExperimentsPanel(root) {
       <p class="xsrc">Source: ${src} · <a href="${BASE}figures/${fig.name}.svg" target="_blank" rel="noopener">open figure</a></p>
       <details class="repro"><summary>How to reproduce</summary>
         <p>Run <code>npm run experiments</code> (about 17 min; or <code>npm run x2</code> … <code>npm run x6</code> one at a time), then
-        <code>npm run figures</code> and reload this page. All figures on one page:
-        <a href="${BASE}figures/index.html" target="_blank" rel="noopener">results/figures/index.html</a>.</p></details>`;
+        <code>npm run figures</code> and reload this page.</p></details>`;
     const el = view.querySelector('.xfig svg');
     if (el) {
       el.removeAttribute('width');
