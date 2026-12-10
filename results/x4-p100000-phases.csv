@@ -1,0 +1,33 @@
+workload,phase,engine,ms
+phases4,read-heavy,naive,9112.442
+phases4,update-heavy,naive,319.087
+phases4,range-add burst,naive,47.577
+phases4,min/max browsing,naive,2948.2
+phases4,read-heavy,prefix,10.512
+phases4,update-heavy,prefix,4011.569
+phases4,range-add burst,prefix,4943.902
+phases4,min/max browsing,prefix,
+phases4,read-heavy,fenwick,12.526
+phases4,update-heavy,fenwick,12.511
+phases4,range-add burst,fenwick,15.939
+phases4,min/max browsing,fenwick,
+phases4,read-heavy,segtree,98.252
+phases4,update-heavy,segtree,66.696
+phases4,range-add burst,segtree,147.424
+phases4,min/max browsing,segtree,78.281
+dashboard,dashboard,naive,8065.582
+dashboard,corrections,naive,1455.522
+dashboard,dashboard again,naive,8807.399
+dashboard,min/max analysis,naive,8444.703
+dashboard,dashboard,prefix,5.774
+dashboard,corrections,prefix,3270.693
+dashboard,dashboard again,prefix,5.906
+dashboard,min/max analysis,prefix,
+dashboard,dashboard,fenwick,
+dashboard,corrections,fenwick,12.096
+dashboard,dashboard again,fenwick,
+dashboard,min/max analysis,fenwick,
+dashboard,dashboard,segtree,92.761
+dashboard,corrections,segtree,65.851
+dashboard,dashboard again,segtree,116.944
+dashboard,min/max analysis,segtree,92.617

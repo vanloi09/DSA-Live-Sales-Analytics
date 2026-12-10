@@ -9,6 +9,13 @@
     "x1": "node tests/x1-correctness.mjs",
     "workloads": "node scripts/make-workloads.mjs",
     "selector": "node scripts/selector-demo.mjs",
-    "x4": "node scripts/run-x4.mjs"
+    "x4": "node scripts/run-x4.mjs",
+    "x2": "node --expose-gc scripts/run-x2.mjs",
+    "x3": "node scripts/run-x3.mjs",
+    "x4-sweep": "node scripts/run-x4-sweep.mjs",
+    "x5": "node scripts/run-x5.mjs",
+    "x6": "node scripts/run-x6.mjs",
+    "figures": "node scripts/make-figures.mjs",
+    "experiments": "npm run x2 && npm run x3 && npm run x4 && npm run x4-sweep && npm run x5 && npm run x6 && npm run figures"
   }
 }

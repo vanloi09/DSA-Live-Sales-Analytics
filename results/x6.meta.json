@@ -1,0 +1,31 @@
+{
+  "experiment": "x6",
+  "params": {
+    "n": 100000,
+    "ops": 50000,
+    "seed": 42,
+    "reps": 3,
+    "budgetMs": 10000,
+    "shares": [
+      0,
+      1,
+      5,
+      10,
+      25,
+      50
+    ],
+    "engines": [
+      "sparse",
+      "segtree",
+      "sqrt",
+      "naive"
+    ],
+    "rangeDist": "mixed"
+  },
+  "rows": 24,
+  "node": "v22.23.5",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 2,
+  "platform": "linux x64",
+  "date": "2026-12-05T16:02:43.804Z"
+}

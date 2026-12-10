@@ -3,136 +3,230 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>B16 Live Sales Analytics</title>
+  <title>Live Sales Analytics · Dynamic Range Queries (B16)</title>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="icon" href="data:," />
 </head>
 <body>
-  <header>
-    <h1>B16 Live Sales Analytics</h1>
-    <p class="sub">Dynamic range queries · every number on this page comes from the running engine</p>
+  <div class="sticky">
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">B16</span>
+      <div>
+        <h1>Live Sales Analytics</h1>
+        <p class="sub">Dynamic range queries over daily sales · DSA project, International University – VNU-HCM</p>
+      </div>
+    </div>
+    <nav class="views" role="tablist" aria-label="Sections">
+      <a href="#explore" role="tab" data-view="explore">1 · Explore</a>
+      <a href="#selector" role="tab" data-view="selector">2 · Adaptive selector</a>
+      <a href="#results" role="tab" data-view="results">3 · Experiment results</a>
+    </nav>
   </header>
 
-  <main>
-    <aside class="panel" id="controls">
-      <h2>Data &amp; engine</h2>
-      <label>Engine <select id="engine"></select></label>
-      <label>Data
-        <select id="dataset">
-          <option value="catalog">Catalog example [5, 2, 7, 3, 4]</option>
-          <option value="1000">Synthetic 1,000 days</option>
-          <option value="10000">Synthetic 10,000 days</option>
-          <option value="100000" selected>Synthetic 100,000 days</option>
-          <option value="1000000">Synthetic 1,000,000 days</option>
-        </select>
-      </label>
-      <label>Seed <input id="seed" type="number" value="42" step="1" /></label>
-      <button id="load" class="primary">Load</button>
-      <p class="note" id="lenNote"></p>
+  <!-- one status line for every view (load, query, update, workload messages) -->
+  <div class="statusbar"><p id="message" class="msg" role="status" aria-live="polite"></p></div>
+  </div>
 
-      <h2>Catalog demo</h2>
-      <div class="demo">
-        <button id="demo1">1 · Load [5, 2, 7, 3, 4], query days 2–4</button>
-        <button id="demo2">2 · Correct day 3 to 10, query again</button>
-        <button id="demo3">3 · Range add +2 on days 2–4 (Ext. 2)</button>
-        <button id="demo4">4 · Scale to 100,000 days: read-heavy → update-heavy (Ext. 1)</button>
+  <!-- ===================== 1. EXPLORE (live) ===================== -->
+  <section class="view" id="view-explore" data-view="explore">
+    <div class="viewhead">
+      <div>
+        <h2>Explore the data</h2>
+        <p class="lead">Query any range of days, correct values and watch the engine answer. <span class="pill live">Live</span> every number in this view comes from the running engine.</p>
       </div>
-
-      <h2>Query</h2>
-      <label>From day <input id="from" type="number" value="2" min="1" step="1" /></label>
-      <label>To day <input id="to" type="number" value="4" min="1" step="1" /></label>
-      <label class="check"><input id="wantMinMax" type="checkbox" checked /> Also min / max / argmax (Ext. 3)</label>
-      <button id="query" class="primary">Query range</button>
-      <p class="note">Or drag across the chart to select a range.</p>
-
-      <h2>Edit</h2>
-      <label>Day <input id="editDay" type="number" value="3" min="1" step="1" /></label>
-      <label>New value <input id="editValue" type="number" value="10" step="1" /></label>
-      <button id="edit">Set value (point correction)</button>
-
-      <label>Append value <input id="appendValue" type="number" value="60000" step="1" /></label>
-      <button id="append">Append new day</button>
-
-      <label>Add from day <input id="addFrom" type="number" value="2" min="1" step="1" /></label>
-      <label>Add to day <input id="addTo" type="number" value="4" min="1" step="1" /></label>
-      <label>Delta <input id="addDelta" type="number" value="2" step="1" /></label>
-      <button id="rangeAdd">Range add (Ext. 2)</button>
-    </aside>
-
-    <div class="right">
-      <section class="panel">
-        <h2>Sales timeline <span class="muted" id="chartInfo"></span></h2>
-        <canvas id="chart"></canvas>
-        <p class="note" id="hover">&nbsp;</p>
-      </section>
-
-      <section class="panel" id="evidence">
-        <h2>Evidence <span class="muted">engine: <b id="engineName">–</b></span></h2>
-        <div class="cards">
-          <div class="card big"><span>Total revenue (thousand VND)</span><b id="total">–</b><small id="totalVnd"></small></div>
-          <div class="card"><span>Days covered</span><b id="days">–</b><small>r − l + 1</small></div>
-          <div class="card"><span>Average per day</span><b id="avg">–</b><small>sum / count</small></div>
-          <div class="card"><span>Reference (naive)</span><b id="ref">–</b><small id="refNote"></small></div>
-          <div class="card"><span>Minimum</span><b id="min">–</b><small>Ext. 3</small></div>
-          <div class="card"><span>Maximum</span><b id="max">–</b><small id="maxDay"></small></div>
-          <div class="card"><span>Query latency</span><b id="time">–</b><small id="timeNote"></small></div>
-          <div class="card"><span>Elements touched</span><b id="touched">–</b><small>by this query</small></div>
-          <div class="card"><span>Engine memory</span><b id="bytes">–</b><small>typed-array byteLength</small></div>
-        </div>
-        <p id="message" class="msg"></p>
-      </section>
-
-      <div class="two">
-        <section class="panel">
-          <h2>Values in range <span class="muted">(editable, up to 50 days)</span></h2>
-          <table id="rangeTable">
-            <thead><tr><th>Day</th><th>Date</th><th>Sales (thousand VND)</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </section>
-        <section class="panel">
-          <h2>Update log <span class="muted">(latest first, with update trace)</span></h2>
-          <ol id="updateLog" class="log"></ol>
-        </section>
-      </div>
-
-      <section class="panel">
-        <h2>Tree view <span class="muted">(last operation; segment tree or Fenwick, up to 16 days)</span></h2>
-        <div id="treeView" class="treebox"></div>
-      </section>
-
-      <section class="panel" id="step4">
-        <h2>Adaptive selector — demo step 4 <span class="muted">(Extension 1: live cost chart and selector log)</span></h2>
-        <div class="wlctl">
-          <label>Workload
-            <select id="wl">
-              <option value="demo4">Step 4: read-heavy → update-heavy (2 × 50,000 ops)</option>
-              <option value="phases4">X4: 4 phases × 25,000 ops</option>
-              <option value="dashboard">X4: dashboard with short min/max (4 × 25,000)</option>
-            </select>
-          </label>
-          <label>Compare with
-            <select id="wlCompare">
-              <option value="segtree" selected>fixed segtree</option>
-              <option value="fenwick">fixed fenwick</option>
-              <option value="prefix">fixed prefix</option>
-              <option value="naive">fixed naive (slow)</option>
-              <option value="none">nothing</option>
-            </select>
-          </label>
-          <label>Batch <input id="wlBatch" type="number" value="500" min="50" step="50" /></label>
-          <label class="check"><input id="wlCalibrate" type="checkbox" checked /> calibrate cost model in this browser</label>
-          <label class="check"><input id="wlRouting" type="checkbox" checked /> short-range routing</label>
-          <button id="runWl" class="primary">Run on 100,000 days</button>
-          <button id="stopWl" disabled>Stop</button>
-        </div>
-        <canvas id="costChart"></canvas>
-        <p id="wlSummary" class="note">Runs the workload on Auto and on the chosen fixed engine in batches; each point is the mean time per operation of one batch (browser timers are too coarse for single operations). Dashed lines mark Auto's switches.</p>
-        <h3>Selector log</h3>
-        <div id="selectorLog"></div>
-      </section>
     </div>
-  </main>
+
+    <ol class="stepper" aria-label="Guided demo">
+      <li><button id="demo1" type="button"><b>1</b><span><strong>Load &amp; query</strong>Catalog data [5, 2, 7, 3, 4], sum of days 2–4</span></button></li>
+      <li><button id="demo2" type="button"><b>2</b><span><strong>Point correction</strong>Set day 3 to 10, query again</span></button></li>
+      <li><button id="demo3" type="button"><b>3</b><span><strong>Range add</strong>+2 on days 2–4 · Extension 2</span></button></li>
+      <li><button id="demo4" type="button"><b>4</b><span><strong>Adaptive selector</strong>100,000 days, read → update-heavy · Extension 1</span></button></li>
+    </ol>
+
+    <div class="layout">
+      <aside class="panel sidebar" id="controls" aria-label="Controls">
+        <h3>Dataset</h3>
+        <label class="field">Data
+          <select id="dataset">
+            <option value="catalog">Catalog example [5, 2, 7, 3, 4]</option>
+            <option value="1000">Synthetic · 1,000 days</option>
+            <option value="10000">Synthetic · 10,000 days</option>
+            <option value="100000" selected>Synthetic · 100,000 days</option>
+            <option value="1000000">Synthetic · 1,000,000 days</option>
+          </select>
+        </label>
+        <label class="field">Engine <select id="engine"></select></label>
+        <div class="row">
+          <label class="field">Seed <input id="seed" type="number" value="42" step="1" /></label>
+          <button id="load" class="primary" type="button">Load</button>
+        </div>
+        <p class="note" id="lenNote"></p>
+
+        <h3>Range query</h3>
+        <div class="row">
+          <label class="field">From day <input id="from" type="number" value="2" min="1" step="1" /></label>
+          <label class="field">To day <input id="to" type="number" value="4" min="1" step="1" /></label>
+        </div>
+        <label class="check"><input id="wantMinMax" type="checkbox" checked /> Also min / max / peak day <span class="ext">Ext. 3</span></label>
+        <button id="query" class="primary block" type="button">Query range</button>
+        <p class="note">Tip: drag across the timeline to select a range.</p>
+
+        <h3>Updates</h3>
+        <p class="subhead">Point correction</p>
+        <div class="row">
+          <label class="field">Day <input id="editDay" type="number" value="3" min="1" step="1" /></label>
+          <label class="field">New value <input id="editValue" type="number" value="10" step="1" /></label>
+        </div>
+        <button id="edit" class="block" type="button">Set value</button>
+
+        <p class="subhead">Append a new day</p>
+        <div class="row">
+          <label class="field">Value <input id="appendValue" type="number" value="60000" step="1" /></label>
+          <button id="append" type="button">Append</button>
+        </div>
+
+        <p class="subhead">Range add <span class="ext">Ext. 2</span></p>
+        <div class="row three">
+          <label class="field">From <input id="addFrom" type="number" value="2" min="1" step="1" /></label>
+          <label class="field">To <input id="addTo" type="number" value="4" min="1" step="1" /></label>
+          <label class="field">Delta <input id="addDelta" type="number" value="2" step="1" /></label>
+        </div>
+        <button id="rangeAdd" class="block" type="button">Add to range</button>
+      </aside>
+
+      <div class="main">
+        <section class="panel">
+          <div class="phead">
+            <h3>Sales timeline</h3>
+            <span class="muted" id="chartInfo"></span>
+          </div>
+          <canvas id="chart"></canvas>
+          <p class="note" id="hover">&nbsp;</p>
+        </section>
+
+        <section class="panel" id="evidence">
+          <div class="phead">
+            <h3>Query result</h3>
+            <span class="muted">answered by <b id="engineName">–</b></span>
+          </div>
+          <p class="group">Answer</p>
+          <div class="cards five">
+            <div class="card big"><span>Total revenue (thousand VND)</span><b id="total">–</b><small id="totalVnd"></small></div>
+            <div class="card"><span>Days covered</span><b id="days">–</b><small>r − l + 1</small></div>
+            <div class="card"><span>Average per day</span><b id="avg">–</b><small>sum / count</small></div>
+            <div class="card"><span>Minimum <i class="ext">Ext. 3</i></span><b id="min">–</b><small>lowest day in range</small></div>
+            <div class="card"><span>Maximum <i class="ext">Ext. 3</i></span><b id="max">–</b><small id="maxDay"></small></div>
+          </div>
+          <p class="group">Verification &amp; cost</p>
+          <div class="cards four">
+            <div class="card"><span>Reference check (naive)</span><b id="ref">–</b><small id="refNote"></small></div>
+            <div class="card"><span>Query latency</span><b id="time">–</b><small id="timeNote"></small></div>
+            <div class="card"><span>Elements touched</span><b id="touched">–</b><small>by this query</small></div>
+            <div class="card"><span>Engine memory</span><b id="bytes">–</b><small>typed-array byteLength</small></div>
+          </div>
+        </section>
+
+        <div class="two">
+          <section class="panel">
+            <div class="phead">
+              <h3>Values in range</h3>
+              <span class="muted">editable · up to 50 days</span>
+            </div>
+            <div class="scroll">
+              <table id="rangeTable">
+                <thead><tr><th>Day</th><th>Date</th><th>Sales (thousand VND)</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="phead">
+              <h3>Update log</h3>
+              <span class="muted">latest first · with update trace</span>
+            </div>
+            <div class="scroll">
+              <ol id="updateLog" class="log"></ol>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="phead">
+            <h3>Tree view</h3>
+            <span class="muted">last operation · segment tree or Fenwick · drawn for ≤ 16 days</span>
+          </div>
+          <div id="treeView" class="treebox"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 2. ADAPTIVE SELECTOR (live) ===================== -->
+  <section class="view" id="view-selector" data-view="selector" hidden>
+    <div class="viewhead">
+      <div>
+        <h2>Adaptive selector <span class="ext big">Extension 1</span></h2>
+        <p class="lead">Auto watches the recent operation mix and rebuilds into the engine its cost model predicts is cheapest.
+          This view replays a phased workload on 100,000 days, on Auto and on one fixed engine side by side. <span class="pill live">Live</span> measured in this browser.</p>
+      </div>
+    </div>
+
+    <section class="panel" id="step4">
+      <div class="toolbar wlctl">
+        <label class="field">Workload
+          <select id="wl">
+            <option value="demo4">Demo step 4 · read-heavy → update-heavy (2 × 50,000 ops)</option>
+            <option value="phases4">X4 · four phases (4 × 25,000 ops)</option>
+            <option value="dashboard">X4 · dashboard with short min/max (4 × 25,000 ops)</option>
+          </select>
+        </label>
+        <label class="field">Compare with
+          <select id="wlCompare">
+            <option value="segtree" selected>fixed segment tree</option>
+            <option value="fenwick">fixed Fenwick (two-BIT)</option>
+            <option value="prefix">fixed prefix sums</option>
+            <option value="naive">fixed naive (slow)</option>
+            <option value="none">nothing</option>
+          </select>
+        </label>
+        <label class="field narrow">Batch size <input id="wlBatch" type="number" value="500" min="50" step="50" /></label>
+        <div class="checks">
+          <label class="check"><input id="wlCalibrate" type="checkbox" checked /> Calibrate cost model in this browser</label>
+          <label class="check"><input id="wlRouting" type="checkbox" checked /> Short-range routing</label>
+        </div>
+        <div class="actions">
+          <button id="runWl" class="primary" type="button">Run on 100,000 days</button>
+          <button id="stopWl" type="button" disabled>Stop</button>
+        </div>
+      </div>
+
+      <div class="phead"><h3>Cost per operation</h3><span class="muted">batch mean · log scale · dashed lines = Auto's switches</span></div>
+      <canvas id="costChart"></canvas>
+      <p id="wlSummary" class="note">Each point is the mean time per operation of one batch (browser timers are too coarse to time single operations). Phase bands are shaded; a spike on the Auto line is the O(n) rebuild that a switch has to repay.</p>
+
+      <div class="phead"><h3>Selector log</h3><span class="muted">each switch with its window statistics, reason and predicted vs measured saving</span></div>
+      <div id="selectorLog"></div>
+    </section>
+  </section>
+
+  <!-- ===================== 3. EXPERIMENT RESULTS (offline) ===================== -->
+  <section class="view" id="view-results" data-view="results" hidden>
+    <div class="viewhead">
+      <div>
+        <h2>Experiment results X2–X6</h2>
+        <p class="lead">The benchmarks behind the report. <span class="pill offline">Offline</span> measured beforehand in Node with a nanosecond timer, not in this browser.
+          Each figure is drawn from a CSV in <code>results/</code>; hover a marker for its exact value. <span class="muted xgen"></span></p>
+      </div>
+    </div>
+    <section class="panel" id="experiments">
+      <div class="xbody"><p class="note">Loading figures…</p></div>
+    </section>
+  </section>
+
+  <footer class="foot">
+    X1 correctness (all engines vs naive) runs in Node: <code>npm run x1</code> · open with VS Code Live Server, not <code>file://</code>
+  </footer>
 
   <!-- ES modules: open with VS Code Live Server, not file:// -->
   <script type="module" src="src/ui/app.js"></script>

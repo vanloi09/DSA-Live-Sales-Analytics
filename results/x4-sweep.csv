@@ -1,0 +1,57 @@
+workload,strategy,total_ms,p95_ns,switches,scans,regret_ms,regret_pct,check,plan,n,ops_per_phase
+phases4,oracle,35.024,,2,–,0,0,offline,segtree -> fenwick -> segtree,100000,10000
+phases4,auto,61.925,1975,3,3,26.9,76.805,0 mismatches,,100000,10000
+phases4,auto (no routing),74.038,2284,3,0,39.014,111.392,0 mismatches,,100000,10000
+phases4,fixed naive,1130.651,140896,0,–,1095.626,3128.201,,,100000,10000
+phases4,fixed prefix,,,0,–,,,cannot answer every phase,,100000,10000
+phases4,fixed fenwick,,,0,–,,,cannot answer every phase,,100000,10000
+phases4,fixed segtree,44.782,2246,0,–,9.758,27.861,,,100000,10000
+dashboard,oracle,37.549,,4,–,0,0,offline,segtree -> prefix -> fenwick -> prefix -> segtree,100000,10000
+dashboard,auto,109.66,2248,4,175,72.111,192.042,0 mismatches,,100000,10000
+dashboard,auto (no routing),54.235,2000,0,0,16.686,44.437,0 mismatches,,100000,10000
+dashboard,fixed naive,3246.9,200831,0,–,3209.35,8546.985,,,100000,10000
+dashboard,fixed prefix,,,0,–,,,cannot answer every phase,,100000,10000
+dashboard,fixed fenwick,,,0,–,,,cannot answer every phase,,100000,10000
+dashboard,fixed segtree,46.858,1520,0,–,9.308,24.789,,,100000,10000
+phases4,oracle,50.27,,2,–,0,0,offline,segtree -> fenwick -> segtree,100000,25000
+phases4,auto,83.716,2072,3,2,33.446,66.533,0 mismatches,,100000,25000
+phases4,auto (no routing),66.903,2016,3,0,16.633,33.088,0 mismatches,,100000,25000
+phases4,fixed naive,3099.614,200585,0,–,3049.344,6065.919,,,100000,25000
+phases4,fixed prefix,,,0,–,,,cannot answer every phase,,100000,25000
+phases4,fixed fenwick,,,0,–,,,cannot answer every phase,,100000,25000
+phases4,fixed segtree,110.878,1987,0,–,60.608,120.564,,,100000,25000
+dashboard,oracle,61.438,,4,–,0,0,offline,segtree -> prefix -> fenwick -> prefix -> segtree,100000,25000
+dashboard,auto,114.263,1315,6,769,52.825,85.981,0 mismatches,,100000,25000
+dashboard,auto (no routing),94.268,1443,2,0,32.83,53.435,0 mismatches,,100000,25000
+dashboard,fixed naive,7333.092,184046,0,–,7271.654,11835.733,,,100000,25000
+dashboard,fixed prefix,,,0,–,,,cannot answer every phase,,100000,25000
+dashboard,fixed fenwick,,,0,–,,,cannot answer every phase,,100000,25000
+dashboard,fixed segtree,125.335,1962,0,–,63.897,104.002,,,100000,25000
+phases4,oracle,86.766,,2,–,0,0,offline,segtree -> fenwick -> segtree,100000,50000
+phases4,auto,131.941,1595,2,0,45.174,52.064,0 mismatches,,100000,50000
+phases4,auto (no routing),123.639,1146,2,0,36.873,42.496,0 mismatches,,100000,50000
+phases4,fixed naive,5936.942,134217,0,–,5850.176,6742.442,,,100000,50000
+phases4,fixed prefix,,,0,–,,,cannot answer every phase,,100000,50000
+phases4,fixed fenwick,,,0,–,,,cannot answer every phase,,100000,50000
+phases4,fixed segtree,232.908,1937,0,–,146.141,168.431,,,100000,50000
+dashboard,oracle,80.565,,4,–,0,0,offline,segtree -> prefix -> fenwick -> prefix -> segtree,100000,50000
+dashboard,auto,152.499,1824,6,1786,71.934,89.287,0 mismatches,,100000,50000
+dashboard,auto (no routing),210.166,1466,2,0,129.601,160.865,0 mismatches,,100000,50000
+dashboard,fixed naive,13736.757,175728,0,–,13656.192,16950.544,,,100000,50000
+dashboard,fixed prefix,,,0,–,,,cannot answer every phase,,100000,50000
+dashboard,fixed fenwick,,,0,–,,,cannot answer every phase,,100000,50000
+dashboard,fixed segtree,182.369,1437,0,–,101.804,126.362,,,100000,50000
+phases4,oracle,130.503,,2,–,0,0,offline,segtree -> fenwick -> segtree,100000,100000
+phases4,auto,181.506,1162,3,0,51.003,39.082,0 mismatches,,100000,100000
+phases4,auto (no routing),205.654,1200,3,0,75.151,57.586,0 mismatches,,100000,100000
+phases4,fixed naive,12427.306,162551,0,–,12296.803,9422.614,,,100000,100000
+phases4,fixed prefix,,,0,–,,,cannot answer every phase,,100000,100000
+phases4,fixed fenwick,,,0,–,,,cannot answer every phase,,100000,100000
+phases4,fixed segtree,390.652,1862,0,–,260.149,199.343,,,100000,100000
+dashboard,oracle,141.163,,4,–,0,0,offline,segtree -> prefix -> fenwick -> prefix -> segtree,100000,100000
+dashboard,auto,260.592,1355,6,3892,119.43,84.604,0 mismatches,,100000,100000
+dashboard,auto (no routing),445.953,1857,2,0,304.79,215.914,0 mismatches,,100000,100000
+dashboard,fixed naive,26773.207,159248,0,–,26632.044,18866.19,,,100000,100000
+dashboard,fixed prefix,,,0,–,,,cannot answer every phase,,100000,100000
+dashboard,fixed fenwick,,,0,–,,,cannot answer every phase,,100000,100000
+dashboard,fixed segtree,368.172,1335,0,–,227.01,160.814,,,100000,100000

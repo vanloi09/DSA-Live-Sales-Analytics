@@ -28,6 +28,8 @@ import { $, readInt, readRange, writeRange, setDayLimits, showMessage } from './
 import { TimelineChart } from './timelineChart.js';
 import { renderRangeTable } from './rangeTable.js';
 import { renderEvidence, formatLatency } from './evidenceCards.js';
+import { renderExperimentsPanel } from './experimentsPanel.js';
+import { initViews, showView } from './views.js';
 
 const fmt = new Intl.NumberFormat('en-US');
 
@@ -264,7 +266,7 @@ function opTime(ms) {
 function refreshSelectorLog() {
   const box = $('selectorLog');
   if (!(state.engine instanceof AutoEngine)) {
-    box.innerHTML = '<p class="muted">The selector log belongs to the <b>auto</b> engine. Choose it above, or press <b>Run on 100,000 days</b> / demo step 4.</p>';
+    box.innerHTML = '<p class="note">No switches yet. Press <b>Run on 100,000 days</b> above (or demo step 4), or choose the <b>auto</b> engine in Explore.</p>';
     return;
   }
   renderSelectorLog(box, state.engine.log, { phases: state.phases, stats: state.engine.stats() });
@@ -350,7 +352,7 @@ async function runStep4(kind = $('wl').value) {
 
     state.running = true;
     state.stop = false;
-    for (const id of ['runWl', 'demo4', 'load', 'engine']) $(id).disabled = true;
+    for (const id of ['runWl', 'demo1', 'demo2', 'demo3', 'demo4', 'load', 'engine']) $(id).disabled = true;
     $('stopWl').disabled = false;
     $('dataset').value = String(STEP4_N);
     $('engine').value = 'auto';
@@ -425,7 +427,7 @@ async function runStep4(kind = $('wl').value) {
     showMessage(err.message, 'error');
   } finally {
     state.running = false;
-    for (const id of ['runWl', 'demo4', 'load', 'engine']) $(id).disabled = false;
+    for (const id of ['runWl', 'demo1', 'demo2', 'demo3', 'demo4', 'load', 'engine']) $(id).disabled = false;
     $('stopWl').disabled = true;
   }
 }
@@ -435,8 +437,8 @@ $('stopWl').addEventListener('click', () => (state.stop = true));
 $('demo4').addEventListener('click', () => {
   $('wl').value = 'demo4';
   $('wlCompare').value = 'segtree';
+  showView('selector');
   runStep4('demo4');
-  $('step4').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 // ---------- buttons ----------
@@ -474,4 +476,6 @@ for (const id of ['from', 'to']) {
   });
 }
 
+initViews();
 load();
+renderExperimentsPanel($('experiments')); // static X2–X6 figures (Dec 9), independent of the live engine

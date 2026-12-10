@@ -114,6 +114,15 @@ export class CostChart {
     ctx.textAlign = 'right';
     ctx.fillText(new Intl.NumberFormat('en-US').format(this.totalOps), PAD.left + W, cssH - 16);
 
+    // empty state: say what to do instead of showing a blank 0..1 axis
+    if (!this.series.auto.length && !this.series.fixed.length) {
+      ctx.fillStyle = COLORS.axis;
+      ctx.textAlign = 'center';
+      ctx.font = '13px system-ui, sans-serif';
+      ctx.fillText('No run yet. Choose a workload and press "Run on 100,000 days".', PAD.left + W / 2, PAD.top + H / 2);
+      return;
+    }
+
     // lines (fixed first, Auto on top)
     for (const name of ['fixed', 'auto']) {
       const s = this.series[name];
@@ -149,9 +158,9 @@ export class CostChart {
     for (const [name, label] of items.reverse()) {
       const w = ctx.measureText(label).width;
       ctx.fillStyle = COLORS.axis;
-      ctx.fillText(label, lx, PAD.top + H - 8);
+      ctx.fillText(label, lx, PAD.top - 7);
       ctx.fillStyle = COLORS[name];
-      ctx.fillRect(lx - w - 16, PAD.top + H - 13, 12, 3);
+      ctx.fillRect(lx - w - 16, PAD.top - 12, 12, 3);
       lx -= w + 30;
     }
   }

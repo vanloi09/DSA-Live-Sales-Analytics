@@ -1,0 +1,15 @@
+workload,strategy,total_ms,p95_ns,switches,scans,regret_ms,regret_pct,check,plan,n,ops_per_phase
+phases4,oracle,130.503,,2,–,0,0,offline,segtree -> fenwick -> segtree,100000,100000
+phases4,auto,181.506,1162,3,0,51.003,39.082,0 mismatches,,100000,100000
+phases4,auto (no routing),205.654,1200,3,0,75.151,57.586,0 mismatches,,100000,100000
+phases4,fixed naive,12427.306,162551,0,–,12296.803,9422.614,,,100000,100000
+phases4,fixed prefix,,,0,–,,,cannot answer every phase,,100000,100000
+phases4,fixed fenwick,,,0,–,,,cannot answer every phase,,100000,100000
+phases4,fixed segtree,390.652,1862,0,–,260.149,199.343,,,100000,100000
+dashboard,oracle,141.163,,4,–,0,0,offline,segtree -> prefix -> fenwick -> prefix -> segtree,100000,100000
+dashboard,auto,260.592,1355,6,3892,119.43,84.604,0 mismatches,,100000,100000
+dashboard,auto (no routing),445.953,1857,2,0,304.79,215.914,0 mismatches,,100000,100000
+dashboard,fixed naive,26773.207,159248,0,–,26632.044,18866.19,,,100000,100000
+dashboard,fixed prefix,,,0,–,,,cannot answer every phase,,100000,100000
+dashboard,fixed fenwick,,,0,–,,,cannot answer every phase,,100000,100000
+dashboard,fixed segtree,368.172,1335,0,–,227.01,160.814,,,100000,100000

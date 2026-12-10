@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="600" fill="#191919">X2 · Structure size per stored day</text>
+<text x="24" y="46" font-size="12" fill="#666666">Exact typed-array byteLength divided by n (decimal bytes). Prefix and two-BIT Fenwick overlap at 16 B; naive and plain Fenwick at 8 B</text>
+<line x1="24" y1="64" x2="48" y2="64" stroke="#257de0" stroke-width="2" />
+<circle cx="36" cy="64" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"></circle>
+<text x="54" y="68" font-size="12" fill="#191919">segment tree</text>
+<line x1="147.2" y1="64" x2="171.2" y2="64" stroke="#f47230" stroke-width="2" />
+<rect x="155.2" y="60" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"></rect>
+<text x="177.2" y="68" font-size="12" fill="#191919">Fenwick (two-BIT)</text>
+<line x1="303.4" y1="64" x2="327.4" y2="64" stroke="#00b894" stroke-width="2" />
+<path d="M315.4,58.5L320.4,68L310.4,68Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"></path>
+<text x="333.4" y="68" font-size="12" fill="#191919">prefix sums</text>
+<line x1="420" y1="64" x2="444" y2="64" stroke="#f2a600" stroke-width="2" />
+<path d="M432,58.5L437.5,64L432,69.5L426.5,64Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"></path>
+<text x="450" y="68" font-size="12" fill="#191919">sqrt decomposition</text>
+<line x1="582.8" y1="64" x2="606.8" y2="64" stroke="#ee7fac" stroke-width="2" />
+<path d="M594.8,69.5L599.8,60L589.8,60Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"></path>
+<text x="612.8" y="68" font-size="12" fill="#191919">Fenwick (plain)</text>
+<line x1="24" y1="84" x2="48" y2="84" stroke="#008a17" stroke-width="2" />
+<g><path d="M31.5,79.5L40.5,88.5M31.5,88.5L40.5,79.5" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M31.5,79.5L40.5,88.5M31.5,88.5L40.5,79.5" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
+<text x="54" y="88" font-size="12" fill="#191919">sparse table</text>
+<line x1="147.2" y1="84" x2="171.2" y2="84" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="155.7" y="80.5" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"></rect>
+<text x="177.2" y="88" font-size="12" fill="#191919">naive (reference)</text>
+<line x1="80" y1="452" x2="550" y2="452" stroke="#e6e6e6" stroke-width="1"/>
+<text x="74" y="456" font-size="11" fill="#666666" text-anchor="end">0 B</text>
+<line x1="80" y1="363.1" x2="550" y2="363.1" stroke="#e6e6e6" stroke-width="1"/>
+<text x="74" y="367.1" font-size="11" fill="#666666" text-anchor="end">50 B</text>
+<line x1="80" y1="274.2" x2="550" y2="274.2" stroke="#e6e6e6" stroke-width="1"/>
+<text x="74" y="278.2" font-size="11" fill="#666666" text-anchor="end">100 B</text>
+<line x1="80" y1="185.3" x2="550" y2="185.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="74" y="189.3" font-size="11" fill="#666666" text-anchor="end">150 B</text>
+<line x1="80" y1="452" x2="80" y2="456" stroke="#bdbdbd"/>
+<text x="80" y="469" font-size="11" fill="#666666" text-anchor="middle">1k</text>
+<line x1="236.7" y1="452" x2="236.7" y2="456" stroke="#bdbdbd"/>
+<text x="236.7" y="469" font-size="11" fill="#666666" text-anchor="middle">10k</text>
+<line x1="393.3" y1="452" x2="393.3" y2="456" stroke="#bdbdbd"/>
+<text x="393.3" y="469" font-size="11" fill="#666666" text-anchor="middle">100k</text>
+<line x1="550" y1="452" x2="550" y2="456" stroke="#bdbdbd"/>
+<text x="550" y="469" font-size="11" fill="#666666" text-anchor="middle">1M</text>
+<line x1="80" y1="452" x2="550" y2="452" stroke="#bdbdbd"/>
+<text x="315" y="488" font-size="12" fill="#666666" text-anchor="middle">days stored (n, log scale)</text>
+<text transform="translate(28,292) rotate(-90)" font-size="12" fill="#666666" text-anchor="middle">bytes per day</text>
+<path d="M80,437.8L236.7,437.8L393.3,437.8L550,437.8" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M80,295.5L236.7,238.7L393.3,196L550,153.3" fill="none" stroke="#008a17" stroke-width="2" stroke-linejoin="round" />
+<path d="M80,437.8L236.7,437.8L393.3,437.8L550,437.8" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" />
+<path d="M80,435.7L236.7,437.1L393.3,437.6L550,437.7" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" />
+<path d="M80,423.5L236.7,423.6L393.3,423.6L550,423.6" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" />
+<path d="M80,423.5L236.7,423.6L393.3,423.6L550,423.6" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" />
+<path d="M80,320.9L236.7,242.3L393.3,284.2L550,317.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" />
+<rect x="76.5" y="434.3" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): n = 1k: 0.01 MB (8 B/day)</title></rect>
+<rect x="233.2" y="434.3" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): n = 10k: 0.08 MB (8 B/day)</title></rect>
+<rect x="389.8" y="434.3" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): n = 100k: 0.80 MB (8 B/day)</title></rect>
+<rect x="546.5" y="434.3" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): n = 1M: 8.00 MB (8 B/day)</title></rect>
+<g><title>sparse table: n = 1k: 0.09 MB (88 B/day)</title><path d="M75.5,291L84.5,300M75.5,300L84.5,291" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M75.5,291L84.5,300M75.5,300L84.5,291" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
+<g><title>sparse table: n = 10k: 1.20 MB (120 B/day)</title><path d="M232.2,234.2L241.2,243.2M232.2,243.2L241.2,234.2" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M232.2,234.2L241.2,243.2M232.2,243.2L241.2,234.2" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
+<g><title>sparse table: n = 100k: 14.40 MB (144 B/day)</title><path d="M388.8,191.5L397.8,200.5M388.8,200.5L397.8,191.5" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M388.8,191.5L397.8,200.5M388.8,200.5L397.8,191.5" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
+<g><title>sparse table: n = 1M: 168.00 MB (168 B/day)</title><path d="M545.5,148.8L554.5,157.8M545.5,157.8L554.5,148.8" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M545.5,148.8L554.5,157.8M545.5,157.8L554.5,148.8" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
+<path d="M80,443.3L85,433.8L75,433.8Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 1k: 0.01 MB (8.01 B/day)</title></path>
+<path d="M236.7,443.3L241.7,433.8L231.7,433.8Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 10k: 0.08 MB (8 B/day)</title></path>
+<path d="M393.3,443.3L398.3,433.8L388.3,433.8Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 100k: 0.80 MB (8 B/day)</title></path>
+<path d="M550,443.3L555,433.8L545,433.8Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 1M: 8.00 MB (8 B/day)</title></path>
+<path d="M80,430.2L85.5,435.7L80,441.2L74.5,435.7Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 1k: 0.01 MB (9.15 B/day)</title></path>
+<path d="M236.7,431.6L242.2,437.1L236.7,442.6L231.2,437.1Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 10k: 0.08 MB (8.36 B/day)</title></path>
+<path d="M393.3,432.1L398.8,437.6L393.3,443.1L387.8,437.6Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 100k: 0.81 MB (8.11 B/day)</title></path>
+<path d="M550,432.2L555.5,437.7L550,443.2L544.5,437.7Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 1M: 8.04 MB (8.04 B/day)</title></path>
+<path d="M80,418L85,427.5L75,427.5Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 1k: 0.02 MB (16 B/day)</title></path>
+<path d="M236.7,418.1L241.7,427.6L231.7,427.6Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 10k: 0.16 MB (16 B/day)</title></path>
+<path d="M393.3,418.1L398.3,427.6L388.3,427.6Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 100k: 1.60 MB (16 B/day)</title></path>
+<path d="M550,418.1L555,427.6L545,427.6Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 1M: 16.00 MB (16 B/day)</title></path>
+<rect x="76" y="419.5" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 1k: 0.02 MB (16 B/day)</title></rect>
+<rect x="232.7" y="419.6" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 10k: 0.16 MB (16 B/day)</title></rect>
+<rect x="389.3" y="419.6" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 100k: 1.60 MB (16 B/day)</title></rect>
+<rect x="546" y="419.6" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 1M: 16.00 MB (16 B/day)</title></rect>
+<circle cx="80" cy="320.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: n = 1k: 0.07 MB (73.7 B/day)</title></circle>
+<circle cx="236.7" cy="242.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: n = 10k: 1.18 MB (118 B/day)</title></circle>
+<circle cx="393.3" cy="284.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: n = 100k: 9.44 MB (94.4 B/day)</title></circle>
+<circle cx="550" cy="317.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: n = 1M: 75.50 MB (75.5 B/day)</title></circle>
+<text x="558" y="139.8" font-size="11" fill="#191919">sparse table</text>
+<text x="558" y="304.2" font-size="11" fill="#191919">segment tree</text>
+<text x="558" y="410" font-size="11" fill="#191919">prefix sums</text>
+<text x="558" y="423" font-size="11" fill="#191919">Fenwick (two-BIT)</text>
+<text x="558" y="436" font-size="11" fill="#191919">sqrt decomposition</text>
+<text x="558" y="449" font-size="11" fill="#191919">naive (reference)</text>
+<text x="558" y="462" font-size="11" fill="#191919">Fenwick (plain)</text>
+</svg>

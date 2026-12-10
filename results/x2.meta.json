@@ -1,0 +1,35 @@
+{
+  "experiment": "x2",
+  "params": {
+    "sizes": [
+      1000,
+      10000,
+      100000,
+      1000000
+    ],
+    "ops": 20000,
+    "seed": 42,
+    "budgetMs": 5000,
+    "mix": {
+      "query": 0.9,
+      "pointSet": 0.1
+    },
+    "rangeDist": "mixed",
+    "engines": [
+      "naive",
+      "prefix",
+      "fenwickPlain",
+      "fenwick",
+      "segtree",
+      "sparse",
+      "sqrt"
+    ],
+    "timerOverheadNs": 82
+  },
+  "rows": 84,
+  "node": "v22.23.5",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 2,
+  "platform": "linux x64",
+  "date": "2026-12-05T15:54:40.328Z"
+}

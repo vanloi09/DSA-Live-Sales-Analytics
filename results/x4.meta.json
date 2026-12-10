@@ -1,0 +1,18 @@
+{
+  "experiment": "x4",
+  "params": {
+    "n": 100000,
+    "opsPerPhase": 25000,
+    "seed": 42,
+    "reps": 5,
+    "workloads": [
+      "phases4",
+      "dashboard"
+    ],
+    "cost": "calibrated at n = 100000 in 2.6 s"
+  },
+  "node": "v22.23.5",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 2,
+  "date": "2026-12-05T16:29:15.682Z"
+}

@@ -23,10 +23,11 @@
  *   results/x4-switches.csv every Auto switch with predicted vs measured numbers
  *
  * Usage: node scripts/run-x4.mjs [n=100000] [perPhase=25000] [seed=42]
- *          [--reps=5] [--workload=phases4|dashboard|all] [--defaults]
+ *          [--reps=5] [--workload=phases4|dashboard|all] [--defaults] [--out=x4]
  *   --defaults uses the fixed DEFAULT_COEFFS instead of calibrating at n.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
 import { AutoEngine } from '../src/selector/AutoEngine.js';
 import { CostModel, CORE_ENGINES } from '../src/selector/CostModel.js';
 import { offlineOracle, greedyPlan, regret } from '../src/selector/Oracle.js';
@@ -49,6 +50,7 @@ const seed = Number(pos[2] ?? 42);
 const reps = Number(flag('reps', 5)); // median of 5, as in the proposal
 const which = flag('workload', 'all');
 const useDefaults = process.argv.includes('--defaults');
+const outName = flag('out', 'x4'); // file prefix in results/ (run-x4-sweep.mjs uses x4-p<per>)
 const START = 'segtree'; // Auto's initial engine; the oracle starts there too
 const ENGINE_IDS = Object.keys(CORE_ENGINES);
 
@@ -255,7 +257,11 @@ for (const wname of workloads) {
 }
 
 mkdirSync('results', { recursive: true });
-writeFileSync('results/x4.csv', toCSV(rowsSummary));
-writeFileSync('results/x4-phases.csv', toCSV(rowsPhases));
-writeFileSync('results/x4-switches.csv', toCSV(rowsSwitches));
-console.log('\nWrote results/x4.csv, results/x4-phases.csv, results/x4-switches.csv');
+writeFileSync(`results/${outName}.csv`, toCSV(rowsSummary.map((r) => ({ ...r, n, ops_per_phase: per }))));
+writeFileSync(`results/${outName}-phases.csv`, toCSV(rowsPhases));
+writeFileSync(`results/${outName}-switches.csv`, toCSV(rowsSwitches));
+writeFileSync(
+  `results/${outName}.meta.json`,
+  JSON.stringify({ experiment: outName, params: { n, opsPerPhase: per, seed, reps, workloads, cost: modelNote }, node: process.version, cpu: os.cpus()[0]?.model ?? 'unknown', cores: os.cpus().length, date: new Date().toISOString() }, null, 2) + '\n',
+);
+console.log(`\nWrote results/${outName}.csv, results/${outName}-phases.csv, results/${outName}-switches.csv`);

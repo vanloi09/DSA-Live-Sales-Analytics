@@ -1,0 +1,10 @@
+workload,op,phase,from,to,reason,predicted_gain_ns_per_op,measured_before_ns,measured_after_ns,predicted_rebuild_ms,measured_rebuild_ms,cutoff
+phases4,5000,read-heavy,segtree,prefix,prefix predicted 96% cheaper per op; saving 4.928 ms over 4800 ops > rebuild 3.954 ms,1026.634,1106.086,197.317,3.954,3.791,490
+phases4,25200,update-heavy,prefix,fenwick,fenwick predicted 98% cheaper per op; saving 7.243 ms over 2000 ops > rebuild 4.869 ms,3621.335,875.172,187.015,4.869,6.558,490
+phases4,75002,min/max browsing,fenwick,segtree,capability: fenwick cannot answer a long min/max (k = 53998 > cutoff 490); segtree is the cheapest engine that can,,312.789,1365.951,8.601,7.679,490
+dashboard,5000,dashboard,segtree,prefix,prefix predicted 96% cheaper per op; saving 4.925 ms over 4800 ops > rebuild 3.954 ms,1025.995,1082.467,123.048,3.954,3.531,490
+dashboard,25600,corrections,prefix,segtree,segtree predicted 91% cheaper per op; saving 17.832 ms over 2000 ops > rebuild 10.427 ms,8915.922,2091.197,780.903,10.427,8.264,490
+dashboard,37400,corrections,segtree,fenwick,fenwick predicted 85% cheaper per op; saving 5.007 ms over 10600 ops > rebuild 4.109 ms,472.323,774.852,185.442,4.109,3.465,490
+dashboard,50050,dashboard again,fenwick,segtree,capability: fenwick cannot answer minmaxShort; segtree is the cheapest engine that can,,170.77,1061.737,8.601,5.908,490
+dashboard,56850,dashboard again,segtree,prefix,prefix predicted 96% cheaper per op; saving 4.926 ms over 4800 ops > rebuild 3.954 ms,1026.246,1061.737,124.715,3.954,3.449,490
+dashboard,75001,min/max analysis,prefix,segtree,capability: prefix cannot answer a long min/max (k = 30258 > cutoff 490); segtree is the cheapest engine that can,,108.241,1191.313,10.427,9.467,490

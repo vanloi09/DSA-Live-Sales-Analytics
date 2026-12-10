@@ -1,0 +1,37 @@
+{
+  "experiment": "x3",
+  "params": {
+    "n": 100000,
+    "ops": 100000,
+    "seed": 42,
+    "reps": 3,
+    "budgetMs": 8000,
+    "shares": [
+      1,
+      10,
+      50,
+      90,
+      99
+    ],
+    "ranges": [
+      "short",
+      "medium",
+      "long"
+    ],
+    "engines": [
+      "naive",
+      "prefix",
+      "fenwickPlain",
+      "fenwick",
+      "segtree",
+      "sqrt",
+      "auto"
+    ]
+  },
+  "rows": 105,
+  "node": "v22.23.5",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 2,
+  "platform": "linux x64",
+  "date": "2026-12-05T15:58:55.051Z"
+}
