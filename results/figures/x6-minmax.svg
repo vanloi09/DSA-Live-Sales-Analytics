@@ -1,96 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
-<rect width="100%" height="100%" fill="#ffffff"/>
-<text x="24" y="28" font-size="16" font-weight="600" fill="#191919">X6 · Which min/max structure fits which update rate?</text>
-<text x="24" y="46" font-size="12" fill="#666666">n = 100,000 days, 50,000 ops (min/max queries over mixed ranges + point corrections); median of 3 runs</text>
-<line x1="24" y1="64" x2="48" y2="64" stroke="#257de0" stroke-width="2" />
-<circle cx="36" cy="64" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"></circle>
-<text x="54" y="68" font-size="12" fill="#191919">segment tree</text>
-<line x1="147.2" y1="64" x2="171.2" y2="64" stroke="#f2a600" stroke-width="2" />
-<path d="M159.2,58.5L164.7,64L159.2,69.5L153.7,64Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"></path>
-<text x="177.2" y="68" font-size="12" fill="#191919">sqrt decomposition</text>
-<line x1="310" y1="64" x2="334" y2="64" stroke="#008a17" stroke-width="2" />
-<g><path d="M317.5,59.5L326.5,68.5M317.5,68.5L326.5,59.5" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M317.5,59.5L326.5,68.5M317.5,68.5L326.5,59.5" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<text x="340" y="68" font-size="12" fill="#191919">sparse table</text>
-<line x1="433.2" y1="64" x2="457.2" y2="64" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5 4"/>
-<rect x="441.7" y="60.5" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"></rect>
-<text x="463.2" y="68" font-size="12" fill="#191919">naive (reference)</text>
-<text x="90" y="104" font-size="13" font-weight="600" fill="#191919">Total time</text>
-<line x1="90" y1="456" x2="510" y2="456" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="460" font-size="11" fill="#666666" text-anchor="end">1 ms</text>
-<line x1="90" y1="371" x2="510" y2="371" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="375" font-size="11" fill="#666666" text-anchor="end">10 ms</text>
-<line x1="90" y1="286" x2="510" y2="286" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="290" font-size="11" fill="#666666" text-anchor="end">100 ms</text>
-<line x1="90" y1="201" x2="510" y2="201" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="205" font-size="11" fill="#666666" text-anchor="end">1 s</text>
-<line x1="90" y1="116" x2="510" y2="116" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="120" font-size="11" fill="#666666" text-anchor="end">10 s</text>
-<line x1="125" y1="456" x2="125" y2="460" stroke="#bdbdbd"/>
-<text x="125" y="473" font-size="11" fill="#666666" text-anchor="middle">0%</text>
-<line x1="195" y1="456" x2="195" y2="460" stroke="#bdbdbd"/>
-<text x="195" y="473" font-size="11" fill="#666666" text-anchor="middle">1%</text>
-<line x1="265" y1="456" x2="265" y2="460" stroke="#bdbdbd"/>
-<text x="265" y="473" font-size="11" fill="#666666" text-anchor="middle">5%</text>
-<line x1="335" y1="456" x2="335" y2="460" stroke="#bdbdbd"/>
-<text x="335" y="473" font-size="11" fill="#666666" text-anchor="middle">10%</text>
-<line x1="405" y1="456" x2="405" y2="460" stroke="#bdbdbd"/>
-<text x="405" y="473" font-size="11" fill="#666666" text-anchor="middle">25%</text>
-<line x1="475" y1="456" x2="475" y2="460" stroke="#bdbdbd"/>
-<text x="475" y="473" font-size="11" fill="#666666" text-anchor="middle">50%</text>
-<line x1="90" y1="456" x2="510" y2="456" stroke="#bdbdbd"/>
-<text x="300" y="492" font-size="12" fill="#666666" text-anchor="middle">share of operations that are point corrections</text>
-<text transform="translate(34,286) rotate(-90)" font-size="12" fill="#666666" text-anchor="middle">total time (log scale)</text>
-<path d="M125,191.1L195,185.3L265,191.2L335,188.2L405,205.4L475,209.8" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<path d="M125,394.1L195,258.7L265,201.3L335,178.4L405,139.9L475,119.6" fill="none" stroke="#008a17" stroke-width="2" stroke-linejoin="round" />
-<path d="M125,326.5L195,323.9L265,327.4L335,321.3L405,313.8L475,329.3" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" />
-<path d="M125,315.3L195,309.6L265,317.6L335,315.8L405,319.2L475,327.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" />
-<rect x="121.5" y="187.6" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 0% updates: 1.31 s (query mean 26.5 µs)</title></rect>
-<rect x="191.5" y="181.8" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 1% updates: 1.53 s (query mean 26.6 µs, update mean 546 ns)</title></rect>
-<rect x="261.5" y="187.7" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 5% updates: 1.3 s (query mean 26.8 µs, update mean 215 ns)</title></rect>
-<rect x="331.5" y="184.7" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 10% updates: 1.42 s (query mean 30.2 µs, update mean 219 ns)</title></rect>
-<rect x="401.5" y="201.9" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 25% updates: 889 ms (query mean 22.9 µs, update mean 134 ns)</title></rect>
-<rect x="471.5" y="206.3" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): 50% updates: 788 ms (query mean 30.9 µs, update mean 145 ns)</title></rect>
-<g><title>sparse table: 0% updates: 5.35 ms (query mean 243 ns)</title><path d="M120.5,389.6L129.5,398.6M120.5,398.6L129.5,389.6" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M120.5,389.6L129.5,398.6M120.5,398.6L129.5,389.6" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<g><title>sparse table: 1% updates: 209 ms (query mean 308 ns, update mean 399 µs)</title><path d="M190.5,254.2L199.5,263.2M190.5,263.2L199.5,254.2" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M190.5,254.2L199.5,263.2M190.5,263.2L199.5,254.2" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<g><title>sparse table: 5% updates: 991 ms (query mean 406 ns, update mean 424 µs)</title><path d="M260.5,196.8L269.5,205.8M260.5,205.8L269.5,196.8" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M260.5,196.8L269.5,205.8M260.5,205.8L269.5,196.8" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<g><title>sparse table: 10% updates: 1.84 s (query mean 445 ns, update mean 401 µs)</title><path d="M330.5,173.9L339.5,182.9M330.5,182.9L339.5,173.9" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M330.5,173.9L339.5,182.9M330.5,182.9L339.5,173.9" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<g><title>sparse table: 25% updates: 5.24 s (query mean 497 ns, update mean 386 µs)</title><path d="M400.5,135.4L409.5,144.4M400.5,144.4L409.5,135.4" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M400.5,135.4L409.5,144.4M400.5,144.4L409.5,135.4" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<g><title>sparse table: 50% updates: 9.07 s (query mean 686 ns, update mean 348 µs)</title><path d="M470.5,115.1L479.5,124.1M470.5,124.1L479.5,115.1" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M470.5,115.1L479.5,124.1M470.5,124.1L479.5,115.1" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<path d="M125,321L130.5,326.5L125,332L119.5,326.5Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 0% updates: 33.4 ms (query mean 789 ns)</title></path>
-<path d="M195,318.4L200.5,323.9L195,329.4L189.5,323.9Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 1% updates: 35.8 ms (query mean 953 ns, update mean 1.36 µs)</title></path>
-<path d="M265,321.9L270.5,327.4L265,332.9L259.5,327.4Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 5% updates: 32.6 ms (query mean 728 ns, update mean 620 ns)</title></path>
-<path d="M335,315.8L340.5,321.3L335,326.8L329.5,321.3Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 10% updates: 38.4 ms (query mean 844 ns, update mean 733 ns)</title></path>
-<path d="M405,308.3L410.5,313.8L405,319.3L399.5,313.8Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 25% updates: 47.1 ms (query mean 779 ns, update mean 650 ns)</title></path>
-<path d="M475,323.8L480.5,329.3L475,334.8L469.5,329.3Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 50% updates: 30.9 ms (query mean 777 ns, update mean 614 ns)</title></path>
-<circle cx="125" cy="315.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 0% updates: 45.3 ms (query mean 968 ns)</title></circle>
-<circle cx="195" cy="309.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 1% updates: 52.8 ms (query mean 845 ns, update mean 1.26 µs)</title></circle>
-<circle cx="265" cy="317.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 5% updates: 42.4 ms (query mean 859 ns, update mean 803 ns)</title></circle>
-<circle cx="335" cy="315.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 10% updates: 44.6 ms (query mean 958 ns, update mean 926 ns)</title></circle>
-<circle cx="405" cy="319.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 25% updates: 40.7 ms (query mean 847 ns, update mean 745 ns)</title></circle>
-<circle cx="475" cy="327.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: 50% updates: 32.6 ms (query mean 771 ns, update mean 647 ns)</title></circle>
-<text x="518" y="123.6" font-size="11" fill="#191919">sparse table</text>
-<text x="518" y="213.8" font-size="11" fill="#191919">naive (reference)</text>
-<text x="518" y="331.4" font-size="11" fill="#191919">segment tree</text>
-<text x="518" y="344.4" font-size="11" fill="#191919">sqrt decomposition</text>
-<text x="610" y="104" font-size="13" font-weight="600" fill="#191919">Structure size</text>
-<line x1="700" y1="116" x2="700" y2="276" stroke="#e6e6e6"/>
-<text x="700" y="291" font-size="11" fill="#666666" text-anchor="middle">0 MB</text>
-<line x1="776.7" y1="116" x2="776.7" y2="276" stroke="#e6e6e6"/>
-<text x="776.7" y="291" font-size="11" fill="#666666" text-anchor="middle">5 MB</text>
-<line x1="853.3" y1="116" x2="853.3" y2="276" stroke="#e6e6e6"/>
-<text x="853.3" y="291" font-size="11" fill="#666666" text-anchor="middle">10 MB</text>
-<line x1="930" y1="116" x2="930" y2="276" stroke="#e6e6e6"/>
-<text x="930" y="291" font-size="11" fill="#666666" text-anchor="middle">15 MB</text>
-<text x="692" y="140" font-size="12" fill="#191919" text-anchor="end">segment tree</text>
-<path d="M700,126h140.7a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-140.7Z" fill="#257de0"><title>segment tree: 9.44 MB</title></path>
-<text x="850.7" y="140" font-size="11" fill="#191919">9.44 MB</text>
-<text x="692" y="180" font-size="12" fill="#191919" text-anchor="end">sqrt decomposition</text>
-<path d="M700,166h8.4a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-8.4Z" fill="#f2a600"><title>sqrt decomposition: 0.81 MB</title></path>
-<text x="718.4" y="180" font-size="11" fill="#191919">0.81 MB</text>
-<text x="692" y="220" font-size="12" fill="#191919" text-anchor="end">sparse table</text>
-<path d="M700,206h216.8a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-216.8Z" fill="#008a17"><title>sparse table: 14.40 MB</title></path>
-<text x="926.8" y="220" font-size="11" fill="#191919">14.40 MB</text>
-<text x="692" y="260" font-size="12" fill="#191919" text-anchor="end">naive (reference)</text>
-<path d="M700,246h8.3a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-8.3Z" fill="#8a8a8a"><title>naive (reference): 0.80 MB</title></path>
-<text x="718.3" y="260" font-size="11" fill="#191919">0.80 MB</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="100%" height="100%" fill="#fffdf9"/>
+<rect x="24" y="18" width="3" height="12" fill="#c4572e"/>
+<text x="33" y="28" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#6b7476">X6 · WHICH MIN/MAX STRUCTURE FITS WHICH UPDATE RATE?</text>
+<text x="24" y="54" font-size="20" font-weight="600" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" fill="#1f2a2e">The sparse table wins only when nothing changes</text>
+<text x="24" y="74" font-size="12" fill="#6b7476">n = 100,000 days, 50,000 ops (min/max queries over mixed ranges + point corrections); median of 3 runs</text>
+<line x1="24" y1="92" x2="46" y2="92" stroke="#0e6b66" stroke-width="2" stroke-linecap="round" />
+<circle cx="35" cy="92" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"></circle>
+<text x="52" y="96" font-size="11.5" fill="#6b7476">segment tree</text>
+<line x1="147.2" y1="92" x2="169.2" y2="92" stroke="#7b4b94" stroke-width="2" stroke-linecap="round" />
+<path d="M158.2,87.2L163,92L158.2,96.8L153.4,92Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"></path>
+<text x="175.2" y="96" font-size="11.5" fill="#6b7476">sqrt decomposition</text>
+<line x1="310" y1="92" x2="332" y2="92" stroke="#3d6c9e" stroke-width="2" stroke-linecap="round" />
+<g><path d="M317.2,88.2L324.8,95.8M317.2,95.8L324.8,88.2" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M317.2,88.2L324.8,95.8M317.2,95.8L324.8,88.2" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g>
+<text x="338" y="96" font-size="11.5" fill="#6b7476">sparse table</text>
+<line x1="433.2" y1="92" x2="455.2" y2="92" stroke="#9a9286" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="441.4" y="89.2" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"></rect>
+<text x="461.2" y="96" font-size="11.5" fill="#6b7476">naive (reference)</text>
+<text x="90" y="130" font-size="13.5" font-weight="600" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" fill="#1f2a2e">Total time</text>
+<line x1="90" y1="484" x2="510" y2="484" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="488" font-size="11" fill="#6b7476" text-anchor="end">1 ms</text>
+<line x1="90" y1="399" x2="510" y2="399" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="403" font-size="11" fill="#6b7476" text-anchor="end">10 ms</text>
+<line x1="90" y1="314" x2="510" y2="314" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="318" font-size="11" fill="#6b7476" text-anchor="end">100 ms</text>
+<line x1="90" y1="229" x2="510" y2="229" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="233" font-size="11" fill="#6b7476" text-anchor="end">1 s</text>
+<line x1="90" y1="144" x2="510" y2="144" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="148" font-size="11" fill="#6b7476" text-anchor="end">10 s</text>
+<line x1="125" y1="484" x2="125" y2="488" stroke="#cfc6b4"/>
+<text x="125" y="501" font-size="11" fill="#6b7476" text-anchor="middle">0%</text>
+<line x1="195" y1="484" x2="195" y2="488" stroke="#cfc6b4"/>
+<text x="195" y="501" font-size="11" fill="#6b7476" text-anchor="middle">1%</text>
+<line x1="265" y1="484" x2="265" y2="488" stroke="#cfc6b4"/>
+<text x="265" y="501" font-size="11" fill="#6b7476" text-anchor="middle">5%</text>
+<line x1="335" y1="484" x2="335" y2="488" stroke="#cfc6b4"/>
+<text x="335" y="501" font-size="11" fill="#6b7476" text-anchor="middle">10%</text>
+<line x1="405" y1="484" x2="405" y2="488" stroke="#cfc6b4"/>
+<text x="405" y="501" font-size="11" fill="#6b7476" text-anchor="middle">25%</text>
+<line x1="475" y1="484" x2="475" y2="488" stroke="#cfc6b4"/>
+<text x="475" y="501" font-size="11" fill="#6b7476" text-anchor="middle">50%</text>
+<line x1="90" y1="484" x2="510" y2="484" stroke="#cfc6b4"/>
+<text x="300" y="520" font-size="12" fill="#6b7476" text-anchor="middle">share of operations that are point corrections</text>
+<text transform="translate(34,314) rotate(-90)" font-size="12" fill="#6b7476" text-anchor="middle">total time (log scale)</text>
+<path d="M125,219.1L195,213.3L265,219.2L335,216.2L405,233.4L475,237.8" fill="none" stroke="#9a9286" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.3" stroke-dasharray="5 4"/>
+<path d="M125,422.1L195,286.7L265,229.3L335,206.4L405,167.9L475,147.6" fill="none" stroke="#3d6c9e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M125,354.5L195,351.9L265,355.4L335,349.3L405,341.8L475,357.3" fill="none" stroke="#7b4b94" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M125,343.3L195,337.6L265,345.6L335,343.8L405,347.2L475,355.4" fill="none" stroke="#0e6b66" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<g opacity="0.35"><rect x="122.2" y="216.3" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 0% updates: 1.31 s (query mean 26.5 µs)</title></rect><rect x="192.2" y="210.5" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 1% updates: 1.53 s (query mean 26.6 µs, update mean 546 ns)</title></rect><rect x="262.2" y="216.4" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 5% updates: 1.3 s (query mean 26.8 µs, update mean 215 ns)</title></rect><rect x="332.2" y="213.4" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 10% updates: 1.42 s (query mean 30.2 µs, update mean 219 ns)</title></rect><rect x="402.2" y="230.6" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 25% updates: 889 ms (query mean 22.9 µs, update mean 134 ns)</title></rect><rect x="472.2" y="235" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): 50% updates: 788 ms (query mean 30.9 µs, update mean 145 ns)</title></rect></g>
+<g><title>sparse table: 0% updates: 5.35 ms (query mean 243 ns)</title><path d="M121.2,418.3L128.8,425.9M121.2,425.9L128.8,418.3" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M121.2,418.3L128.8,425.9M121.2,425.9L128.8,418.3" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g><g><title>sparse table: 1% updates: 209 ms (query mean 308 ns, update mean 399 µs)</title><path d="M191.2,282.9L198.8,290.5M191.2,290.5L198.8,282.9" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M191.2,282.9L198.8,290.5M191.2,290.5L198.8,282.9" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g><g><title>sparse table: 5% updates: 991 ms (query mean 406 ns, update mean 424 µs)</title><path d="M261.2,225.5L268.8,233.1M261.2,233.1L268.8,225.5" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M261.2,225.5L268.8,233.1M261.2,233.1L268.8,225.5" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g><g><title>sparse table: 10% updates: 1.84 s (query mean 445 ns, update mean 401 µs)</title><path d="M331.2,202.6L338.8,210.2M331.2,210.2L338.8,202.6" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M331.2,202.6L338.8,210.2M331.2,210.2L338.8,202.6" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g><g><title>sparse table: 25% updates: 5.24 s (query mean 497 ns, update mean 386 µs)</title><path d="M401.2,164.1L408.8,171.7M401.2,171.7L408.8,164.1" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M401.2,164.1L408.8,171.7M401.2,171.7L408.8,164.1" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g><g><title>sparse table: 50% updates: 9.07 s (query mean 686 ns, update mean 348 µs)</title><path d="M471.2,143.8L478.8,151.4M471.2,151.4L478.8,143.8" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M471.2,143.8L478.8,151.4M471.2,151.4L478.8,143.8" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g>
+<path d="M125,349.7L129.8,354.5L125,359.3L120.2,354.5Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 0% updates: 33.4 ms (query mean 789 ns)</title></path><path d="M195,347.1L199.8,351.9L195,356.7L190.2,351.9Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 1% updates: 35.8 ms (query mean 953 ns, update mean 1.36 µs)</title></path><path d="M265,350.6L269.8,355.4L265,360.2L260.2,355.4Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 5% updates: 32.6 ms (query mean 728 ns, update mean 620 ns)</title></path><path d="M335,344.5L339.8,349.3L335,354.1L330.2,349.3Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 10% updates: 38.4 ms (query mean 844 ns, update mean 733 ns)</title></path><path d="M405,337L409.8,341.8L405,346.6L400.2,341.8Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 25% updates: 47.1 ms (query mean 779 ns, update mean 650 ns)</title></path><path d="M475,352.5L479.8,357.3L475,362.1L470.2,357.3Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: 50% updates: 30.9 ms (query mean 777 ns, update mean 614 ns)</title></path>
+<circle cx="125" cy="343.3" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 0% updates: 45.3 ms (query mean 968 ns)</title></circle><circle cx="195" cy="337.6" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 1% updates: 52.8 ms (query mean 845 ns, update mean 1.26 µs)</title></circle><circle cx="265" cy="345.6" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 5% updates: 42.4 ms (query mean 859 ns, update mean 803 ns)</title></circle><circle cx="335" cy="343.8" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 10% updates: 44.6 ms (query mean 958 ns, update mean 926 ns)</title></circle><circle cx="405" cy="347.2" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 25% updates: 40.7 ms (query mean 847 ns, update mean 745 ns)</title></circle><circle cx="475" cy="355.4" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: 50% updates: 32.6 ms (query mean 771 ns, update mean 647 ns)</title></circle>
+<text x="518" y="151.6" font-size="11" font-weight="600" fill="#3d6c9e" >sparse table</text>
+<text x="518" y="241.8" font-size="11" font-weight="400" fill="#6b7476" opacity="0.7">naive (reference)</text>
+<text x="518" y="359.4" font-size="11" font-weight="600" fill="#0e6b66" >segment tree</text>
+<text x="518" y="372.4" font-size="11" font-weight="600" fill="#7b4b94" >sqrt decomposition</text>
+<text x="610" y="130" font-size="13.5" font-weight="600" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" fill="#1f2a2e">Structure size</text>
+<line x1="700" y1="144" x2="700" y2="304" stroke="#ebe5d8"/>
+<text x="700" y="319" font-size="11" fill="#6b7476" text-anchor="middle">0 MB</text>
+<line x1="776.7" y1="144" x2="776.7" y2="304" stroke="#ebe5d8"/>
+<text x="776.7" y="319" font-size="11" fill="#6b7476" text-anchor="middle">5 MB</text>
+<line x1="853.3" y1="144" x2="853.3" y2="304" stroke="#ebe5d8"/>
+<text x="853.3" y="319" font-size="11" fill="#6b7476" text-anchor="middle">10 MB</text>
+<line x1="930" y1="144" x2="930" y2="304" stroke="#ebe5d8"/>
+<text x="930" y="319" font-size="11" fill="#6b7476" text-anchor="middle">15 MB</text>
+<text x="692" y="168" font-size="12" fill="#1f2a2e" text-anchor="end">segment tree</text>
+<path d="M700,154h140.7a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-140.7Z" fill="#0e6b66"><title>segment tree: 9.44 MB</title></path>
+<text x="850.7" y="168" font-size="11" fill="#1f2a2e">9.44 MB</text>
+<text x="692" y="208" font-size="12" fill="#1f2a2e" text-anchor="end">sqrt decomposition</text>
+<path d="M700,194h8.4a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-8.4Z" fill="#7b4b94"><title>sqrt decomposition: 0.81 MB</title></path>
+<text x="718.4" y="208" font-size="11" fill="#1f2a2e">0.81 MB</text>
+<text x="692" y="248" font-size="12" fill="#1f2a2e" text-anchor="end">sparse table</text>
+<path d="M700,234h216.8a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-216.8Z" fill="#3d6c9e"><title>sparse table: 14.40 MB</title></path>
+<text x="926.8" y="248" font-size="11" fill="#1f2a2e">14.40 MB</text>
+<text x="692" y="288" font-size="12" fill="#1f2a2e" text-anchor="end">naive (reference)</text>
+<path d="M700,274h8.3a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-8.3Z" fill="#9a9286"><title>naive (reference): 0.80 MB</title></path>
+<text x="718.3" y="288" font-size="11" fill="#1f2a2e">0.80 MB</text>
 </svg>

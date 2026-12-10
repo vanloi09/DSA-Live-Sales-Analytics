@@ -1,5 +1,5 @@
 /**
- * Tree view (W5, Dec 7) and the text update trace (any n).
+ * Tree view and the text update trace (any n).
  *
  * Tree view — only when capacity <= 16, so every node fits on screen:
  *   segtree  the recursive tree over slots [0, capacity - 1]. Each box shows

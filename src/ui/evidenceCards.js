@@ -7,7 +7,7 @@
  *   Reference check naive answer computed OUTSIDE the timed region:
  *                   ✓ / ✗ / "skipped" (never a false ✓)
  *   Query latency   mean of a batch of repeated queries (browser timers are
- *                   coarse, see proposal review fix #4)
+ *                   coarse, about 0.1 ms)
  *   Elements touched, engine memory (typed-array byteLength), active engine
  */
 import { avg } from '../core/agg.js';

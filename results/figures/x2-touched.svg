@@ -1,165 +1,125 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
-<rect width="100%" height="100%" fill="#ffffff"/>
-<text x="24" y="28" font-size="16" font-weight="600" fill="#191919">X2 · Elements touched per operation (hardware-independent work)</text>
-<text x="24" y="46" font-size="12" fill="#666666">Counted inside the engines with timing off; same stream as the latency figure</text>
-<line x1="24" y1="64" x2="48" y2="64" stroke="#257de0" stroke-width="2" />
-<circle cx="36" cy="64" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"></circle>
-<text x="54" y="68" font-size="12" fill="#191919">segment tree</text>
-<line x1="147.2" y1="64" x2="171.2" y2="64" stroke="#f47230" stroke-width="2" />
-<rect x="155.2" y="60" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"></rect>
-<text x="177.2" y="68" font-size="12" fill="#191919">Fenwick (two-BIT)</text>
-<line x1="303.4" y1="64" x2="327.4" y2="64" stroke="#00b894" stroke-width="2" />
-<path d="M315.4,58.5L320.4,68L310.4,68Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"></path>
-<text x="333.4" y="68" font-size="12" fill="#191919">prefix sums</text>
-<line x1="420" y1="64" x2="444" y2="64" stroke="#f2a600" stroke-width="2" />
-<path d="M432,58.5L437.5,64L432,69.5L426.5,64Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"></path>
-<text x="450" y="68" font-size="12" fill="#191919">sqrt decomposition</text>
-<line x1="582.8" y1="64" x2="606.8" y2="64" stroke="#ee7fac" stroke-width="2" />
-<path d="M594.8,69.5L599.8,60L589.8,60Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"></path>
-<text x="612.8" y="68" font-size="12" fill="#191919">Fenwick (plain)</text>
-<line x1="725.8" y1="64" x2="749.8" y2="64" stroke="#008a17" stroke-width="2" />
-<g><path d="M733.3,59.5L742.3,68.5M733.3,68.5L742.3,59.5" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M733.3,59.5L742.3,68.5M733.3,68.5L742.3,59.5" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<text x="755.8" y="68" font-size="12" fill="#191919">sparse table</text>
-<line x1="24" y1="84" x2="48" y2="84" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5 4"/>
-<rect x="32.5" y="80.5" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"></rect>
-<text x="54" y="88" font-size="12" fill="#191919">naive (reference)</text>
-<text x="90" y="124" font-size="13" font-weight="600" fill="#191919">Range-sum query</text>
-<line x1="90" y1="466" x2="390" y2="466" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="470" font-size="11" fill="#666666" text-anchor="end">1</text>
-<line x1="90" y1="418.9" x2="390" y2="418.9" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="422.9" font-size="11" fill="#666666" text-anchor="end">10</text>
-<line x1="90" y1="371.7" x2="390" y2="371.7" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="375.7" font-size="11" fill="#666666" text-anchor="end">100</text>
-<line x1="90" y1="324.6" x2="390" y2="324.6" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="328.6" font-size="11" fill="#666666" text-anchor="end">1000</text>
-<line x1="90" y1="277.4" x2="390" y2="277.4" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="281.4" font-size="11" fill="#666666" text-anchor="end">10⁴</text>
-<line x1="90" y1="230.3" x2="390" y2="230.3" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="234.3" font-size="11" fill="#666666" text-anchor="end">10⁵</text>
-<line x1="90" y1="183.1" x2="390" y2="183.1" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="187.1" font-size="11" fill="#666666" text-anchor="end">10⁶</text>
-<line x1="90" y1="136" x2="390" y2="136" stroke="#e6e6e6" stroke-width="1"/>
-<text x="84" y="140" font-size="11" fill="#666666" text-anchor="end">10⁷</text>
-<line x1="90" y1="466" x2="90" y2="470" stroke="#bdbdbd"/>
-<text x="90" y="483" font-size="11" fill="#666666" text-anchor="middle">1k</text>
-<line x1="190" y1="466" x2="190" y2="470" stroke="#bdbdbd"/>
-<text x="190" y="483" font-size="11" fill="#666666" text-anchor="middle">10k</text>
-<line x1="290" y1="466" x2="290" y2="470" stroke="#bdbdbd"/>
-<text x="290" y="483" font-size="11" fill="#666666" text-anchor="middle">100k</text>
-<line x1="390" y1="466" x2="390" y2="470" stroke="#bdbdbd"/>
-<text x="390" y="483" font-size="11" fill="#666666" text-anchor="middle">1M</text>
-<line x1="90" y1="466" x2="390" y2="466" stroke="#bdbdbd"/>
-<text x="240" y="502" font-size="12" fill="#666666" text-anchor="middle">days stored (n, log scale)</text>
-<text transform="translate(40,301) rotate(-90)" font-size="12" fill="#666666" text-anchor="middle">mean elements touched (log scale)</text>
-<path d="M90,357L190,311.3L290,264.5L390,217.5" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<path d="M90,429.4L190,429.4L290,429.4L390,429.4" fill="none" stroke="#008a17" stroke-width="2" stroke-linejoin="round" />
-<path d="M90,419.1L190,413.8L290,408.9L390,404.9" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" />
-<path d="M90,395L190,374.2L290,351.5L390,328.3" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" />
-<path d="M90,451.8L190,451.8L290,451.8L390,451.8" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" />
-<path d="M90,405L190,399.6L290,394.7L390,390.7" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" />
-<path d="M90,404L190,398.1L290,393.6L390,390.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" />
-<rect x="86.5" y="353.5" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): n = 1k: 205 touched</title></rect>
-<rect x="186.5" y="307.8" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): n = 10k: 1911 touched</title></rect>
-<rect x="286.5" y="261" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): n = 100k: 18782 touched</title></rect>
-<rect x="386.5" y="214" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): n = 1M: 186930 touched</title></rect>
-<g><title>sparse table: n = 1k: 5.97 touched</title><path d="M85.5,424.9L94.5,433.9M85.5,433.9L94.5,424.9" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M85.5,424.9L94.5,433.9M85.5,433.9L94.5,424.9" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<g><title>sparse table: n = 10k: 5.97 touched</title><path d="M185.5,424.9L194.5,433.9M185.5,433.9L194.5,424.9" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M185.5,424.9L194.5,433.9M185.5,433.9L194.5,424.9" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<g><title>sparse table: n = 100k: 5.97 touched</title><path d="M285.5,424.9L294.5,433.9M285.5,433.9L294.5,424.9" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M285.5,424.9L294.5,433.9M285.5,433.9L294.5,424.9" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<g><title>sparse table: n = 1M: 5.97 touched</title><path d="M385.5,424.9L394.5,433.9M385.5,433.9L394.5,424.9" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M385.5,424.9L394.5,433.9M385.5,433.9L394.5,424.9" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<path d="M90,424.6L95,415.1L85,415.1Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 1k: 9.86 touched</title></path>
-<path d="M190,419.3L195,409.8L185,409.8Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 10k: 12.8 touched</title></path>
-<path d="M290,414.4L295,404.9L285,404.9Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 100k: 16.2 touched</title></path>
-<path d="M390,410.4L395,400.9L385,400.9Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 1M: 19.7 touched</title></path>
-<path d="M90,389.5L95.5,395L90,400.5L84.5,395Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 1k: 32.1 touched</title></path>
-<path d="M190,368.7L195.5,374.2L190,379.7L184.5,374.2Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 10k: 88.5 touched</title></path>
-<path d="M290,346L295.5,351.5L290,357L284.5,351.5Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 100k: 268 touched</title></path>
-<path d="M390,322.8L395.5,328.3L390,333.8L384.5,328.3Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 1M: 832 touched</title></path>
-<path d="M90,446.3L95,455.8L85,455.8Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 1k: 2 touched</title></path>
-<path d="M190,446.3L195,455.8L185,455.8Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 10k: 2 touched</title></path>
-<path d="M290,446.3L295,455.8L285,455.8Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 100k: 2 touched</title></path>
-<path d="M390,446.3L395,455.8L385,455.8Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 1M: 2 touched</title></path>
-<rect x="86" y="401" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 1k: 19.7 touched</title></rect>
-<rect x="186" y="395.6" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 10k: 25.6 touched</title></rect>
-<rect x="286" y="390.7" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 100k: 32.5 touched</title></rect>
-<rect x="386" y="386.7" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 1M: 39.5 touched</title></rect>
-<circle cx="90" cy="404" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: n = 1k: 20.6 touched</title></circle>
-<circle cx="190" cy="398.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: n = 10k: 27.6 touched</title></circle>
-<circle cx="290" cy="393.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: n = 100k: 34.3 touched</title></circle>
-<circle cx="390" cy="390.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: n = 1M: 40.8 touched</title></circle>
-<text x="398" y="221.5" font-size="11" fill="#191919">naive (reference)</text>
-<text x="398" y="332.3" font-size="11" fill="#191919">sqrt decomposition</text>
-<text x="398" y="394.1" font-size="11" fill="#191919">segment tree</text>
-<text x="398" y="407.1" font-size="11" fill="#191919">Fenwick (two-BIT)</text>
-<text x="398" y="420.1" font-size="11" fill="#191919">Fenwick (plain)</text>
-<text x="398" y="433.4" font-size="11" fill="#191919">sparse table</text>
-<text x="398" y="455.8" font-size="11" fill="#191919">prefix sums</text>
-<text x="550" y="124" font-size="13" font-weight="600" fill="#191919">Point correction</text>
-<line x1="550" y1="466" x2="850" y2="466" stroke="#e6e6e6" stroke-width="1"/>
-<text x="544" y="470" font-size="11" fill="#666666" text-anchor="end">1</text>
-<line x1="550" y1="418.9" x2="850" y2="418.9" stroke="#e6e6e6" stroke-width="1"/>
-<text x="544" y="422.9" font-size="11" fill="#666666" text-anchor="end">10</text>
-<line x1="550" y1="371.7" x2="850" y2="371.7" stroke="#e6e6e6" stroke-width="1"/>
-<text x="544" y="375.7" font-size="11" fill="#666666" text-anchor="end">100</text>
-<line x1="550" y1="324.6" x2="850" y2="324.6" stroke="#e6e6e6" stroke-width="1"/>
-<text x="544" y="328.6" font-size="11" fill="#666666" text-anchor="end">1000</text>
-<line x1="550" y1="277.4" x2="850" y2="277.4" stroke="#e6e6e6" stroke-width="1"/>
-<text x="544" y="281.4" font-size="11" fill="#666666" text-anchor="end">10⁴</text>
-<line x1="550" y1="230.3" x2="850" y2="230.3" stroke="#e6e6e6" stroke-width="1"/>
-<text x="544" y="234.3" font-size="11" fill="#666666" text-anchor="end">10⁵</text>
-<line x1="550" y1="183.1" x2="850" y2="183.1" stroke="#e6e6e6" stroke-width="1"/>
-<text x="544" y="187.1" font-size="11" fill="#666666" text-anchor="end">10⁶</text>
-<line x1="550" y1="136" x2="850" y2="136" stroke="#e6e6e6" stroke-width="1"/>
-<text x="544" y="140" font-size="11" fill="#666666" text-anchor="end">10⁷</text>
-<line x1="550" y1="466" x2="550" y2="470" stroke="#bdbdbd"/>
-<text x="550" y="483" font-size="11" fill="#666666" text-anchor="middle">1k</text>
-<line x1="650" y1="466" x2="650" y2="470" stroke="#bdbdbd"/>
-<text x="650" y="483" font-size="11" fill="#666666" text-anchor="middle">10k</text>
-<line x1="750" y1="466" x2="750" y2="470" stroke="#bdbdbd"/>
-<text x="750" y="483" font-size="11" fill="#666666" text-anchor="middle">100k</text>
-<line x1="850" y1="466" x2="850" y2="470" stroke="#bdbdbd"/>
-<text x="850" y="483" font-size="11" fill="#666666" text-anchor="middle">1M</text>
-<line x1="550" y1="466" x2="850" y2="466" stroke="#bdbdbd"/>
-<text x="700" y="502" font-size="12" fill="#666666" text-anchor="middle">days stored (n, log scale)</text>
-<path d="M550,466L650,466L750,466L850,466" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<path d="M550,321.4L650,273L750,226L850,179.8" fill="none" stroke="#008a17" stroke-width="2" stroke-linejoin="round" />
-<path d="M550,410.6L650,404.6L750,400L850,396.5" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" />
-<path d="M550,395.1L650,371.7L750,348.1L850,324.6" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" />
-<path d="M550,338.8L650,291.7L750,244.5L850,197.4" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" />
-<path d="M550,400.1L650,393L750,388.8L850,385.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" />
-<path d="M550,417L650,411.4L750,407.2L850,403.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" />
-<rect x="546.5" y="462.5" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): n = 1k: 1 touched</title></rect>
-<rect x="646.5" y="462.5" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): n = 10k: 1 touched</title></rect>
-<rect x="746.5" y="462.5" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): n = 100k: 1 touched</title></rect>
-<rect x="846.5" y="462.5" width="7" height="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"><title>naive (reference): n = 1M: 1 touched</title></rect>
-<g><title>sparse table: n = 1k: 1169 touched</title><path d="M545.5,316.9L554.5,325.9M545.5,325.9L554.5,316.9" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M545.5,316.9L554.5,325.9M545.5,325.9L554.5,316.9" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<g><title>sparse table: n = 10k: 12399 touched</title><path d="M645.5,268.5L654.5,277.5M645.5,277.5L654.5,268.5" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M645.5,268.5L654.5,277.5M645.5,277.5L654.5,268.5" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<g><title>sparse table: n = 100k: 123455 touched</title><path d="M745.5,221.5L754.5,230.5M745.5,230.5L754.5,221.5" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M745.5,221.5L754.5,230.5M745.5,230.5L754.5,221.5" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<g><title>sparse table: n = 1M: 1179868 touched</title><path d="M845.5,175.3L854.5,184.3M845.5,184.3L854.5,175.3" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><path d="M845.5,175.3L854.5,184.3M845.5,184.3L854.5,175.3" stroke="#008a17" stroke-width="2.5" stroke-linecap="round"/></g>
-<path d="M550,416.1L555,406.6L545,406.6Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 1k: 15 touched</title></path>
-<path d="M650,410.1L655,400.6L645,400.6Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 10k: 20 touched</title></path>
-<path d="M750,405.5L755,396L745,396Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 100k: 25.1 touched</title></path>
-<path d="M850,402L855,392.5L845,392.5Z" fill="#ee7fac" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 1M: 29.9 touched</title></path>
-<path d="M550,389.6L555.5,395.1L550,400.6L544.5,395.1Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 1k: 31.8 touched</title></path>
-<path d="M650,366.2L655.5,371.7L650,377.2L644.5,371.7Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 10k: 100 touched</title></path>
-<path d="M750,342.6L755.5,348.1L750,353.6L744.5,348.1Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 100k: 317 touched</title></path>
-<path d="M850,319.1L855.5,324.6L850,330.1L844.5,324.6Z" fill="#f2a600" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 1M: 1000 touched</title></path>
-<path d="M550,333.3L555,342.8L545,342.8Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 1k: 500 touched</title></path>
-<path d="M650,286.2L655,295.7L645,295.7Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 10k: 4986 touched</title></path>
-<path d="M750,239L755,248.5L745,248.5Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 100k: 49852 touched</title></path>
-<path d="M850,191.9L855,201.4L845,201.4Z" fill="#00b894" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 1M: 498503 touched</title></path>
-<rect x="546" y="396.1" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 1k: 25.1 touched</title></rect>
-<rect x="646" y="389" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 10k: 35.3 touched</title></rect>
-<rect x="746" y="384.8" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 100k: 43.3 touched</title></rect>
-<rect x="846" y="381.8" width="8" height="8" rx="1" fill="#f47230" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 1M: 50.3 touched</title></rect>
-<circle cx="550" cy="417" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: n = 1k: 11 touched</title></circle>
-<circle cx="650" cy="411.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: n = 10k: 14.4 touched</title></circle>
-<circle cx="750" cy="407.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: n = 100k: 17.7 touched</title></circle>
-<circle cx="850" cy="403.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2" paint-order="stroke"><title>segment tree: n = 1M: 20.9 touched</title></circle>
-<text x="858" y="183.8" font-size="11" fill="#191919">sparse table</text>
-<text x="858" y="201.4" font-size="11" fill="#191919">prefix sums</text>
-<text x="858" y="328.6" font-size="11" fill="#191919">sqrt decomposition</text>
-<text x="858" y="389.8" font-size="11" fill="#191919">Fenwick (two-BIT)</text>
-<text x="858" y="402.8" font-size="11" fill="#191919">Fenwick (plain)</text>
-<text x="858" y="415.8" font-size="11" fill="#191919">segment tree</text>
-<text x="858" y="470" font-size="11" fill="#191919">naive (reference)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 542" width="980" height="542" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="100%" height="100%" fill="#fffdf9"/>
+<rect x="24" y="18" width="3" height="12" fill="#c4572e"/>
+<text x="33" y="28" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#6b7476">X2 · ELEMENTS TOUCHED PER OPERATION (HARDWARE-INDEPENDENT WORK)</text>
+<text x="24" y="54" font-size="20" font-weight="600" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" fill="#1f2a2e">The slope of each line is its complexity class</text>
+<text x="24" y="74" font-size="12" fill="#6b7476">Counted inside the engines with timing off; same stream as the latency figure</text>
+<line x1="24" y1="92" x2="46" y2="92" stroke="#0e6b66" stroke-width="2" stroke-linecap="round" />
+<circle cx="35" cy="92" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"></circle>
+<text x="52" y="96" font-size="11.5" fill="#6b7476">segment tree</text>
+<line x1="147.2" y1="92" x2="169.2" y2="92" stroke="#c4572e" stroke-width="2" stroke-linecap="round" />
+<rect x="154.9" y="88.7" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"></rect>
+<text x="175.2" y="96" font-size="11.5" fill="#6b7476">Fenwick (two-BIT)</text>
+<line x1="303.4" y1="92" x2="325.4" y2="92" stroke="#b8860b" stroke-width="2" stroke-linecap="round" />
+<path d="M314.4,87.2L318.7,95.3L310.1,95.3Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"></path>
+<text x="331.4" y="96" font-size="11.5" fill="#6b7476">prefix sums</text>
+<line x1="420" y1="92" x2="442" y2="92" stroke="#7b4b94" stroke-width="2" stroke-linecap="round" />
+<path d="M431,87.2L435.8,92L431,96.8L426.2,92Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"></path>
+<text x="448" y="96" font-size="11.5" fill="#6b7476">sqrt decomposition</text>
+<line x1="582.8" y1="92" x2="604.8" y2="92" stroke="#d4849a" stroke-width="2" stroke-linecap="round" />
+<path d="M593.8,96.8L598.1,88.7L589.5,88.7Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"></path>
+<text x="610.8" y="96" font-size="11.5" fill="#6b7476">Fenwick (plain)</text>
+<line x1="725.8" y1="92" x2="747.8" y2="92" stroke="#3d6c9e" stroke-width="2" stroke-linecap="round" />
+<g><path d="M733,88.2L740.6,95.8M733,95.8L740.6,88.2" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M733,88.2L740.6,95.8M733,95.8L740.6,88.2" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g>
+<text x="753.8" y="96" font-size="11.5" fill="#6b7476">sparse table</text>
+<line x1="24" y1="112" x2="46" y2="112" stroke="#9a9286" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="32.2" y="109.2" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"></rect>
+<text x="52" y="116" font-size="11.5" fill="#6b7476">naive (reference)</text>
+<text x="90" y="150" font-size="13.5" font-weight="600" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" fill="#1f2a2e">Range-sum query</text>
+<line x1="90" y1="494" x2="390" y2="494" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="498" font-size="11" fill="#6b7476" text-anchor="end">1</text>
+<line x1="90" y1="446.9" x2="390" y2="446.9" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="450.9" font-size="11" fill="#6b7476" text-anchor="end">10</text>
+<line x1="90" y1="399.7" x2="390" y2="399.7" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="403.7" font-size="11" fill="#6b7476" text-anchor="end">100</text>
+<line x1="90" y1="352.6" x2="390" y2="352.6" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="356.6" font-size="11" fill="#6b7476" text-anchor="end">1000</text>
+<line x1="90" y1="305.4" x2="390" y2="305.4" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="309.4" font-size="11" fill="#6b7476" text-anchor="end">10⁴</text>
+<line x1="90" y1="258.3" x2="390" y2="258.3" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="262.3" font-size="11" fill="#6b7476" text-anchor="end">10⁵</text>
+<line x1="90" y1="211.1" x2="390" y2="211.1" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="215.1" font-size="11" fill="#6b7476" text-anchor="end">10⁶</text>
+<line x1="90" y1="164" x2="390" y2="164" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="84" y="168" font-size="11" fill="#6b7476" text-anchor="end">10⁷</text>
+<line x1="90" y1="494" x2="90" y2="498" stroke="#cfc6b4"/>
+<text x="90" y="511" font-size="11" fill="#6b7476" text-anchor="middle">1k</text>
+<line x1="190" y1="494" x2="190" y2="498" stroke="#cfc6b4"/>
+<text x="190" y="511" font-size="11" fill="#6b7476" text-anchor="middle">10k</text>
+<line x1="290" y1="494" x2="290" y2="498" stroke="#cfc6b4"/>
+<text x="290" y="511" font-size="11" fill="#6b7476" text-anchor="middle">100k</text>
+<line x1="390" y1="494" x2="390" y2="498" stroke="#cfc6b4"/>
+<text x="390" y="511" font-size="11" fill="#6b7476" text-anchor="middle">1M</text>
+<line x1="90" y1="494" x2="390" y2="494" stroke="#cfc6b4"/>
+<text x="240" y="530" font-size="12" fill="#6b7476" text-anchor="middle">days stored (n, log scale)</text>
+<text transform="translate(40,329) rotate(-90)" font-size="12" fill="#6b7476" text-anchor="middle">mean elements touched (log scale)</text>
+<path d="M90,385L190,339.3L290,292.5L390,245.5" fill="none" stroke="#9a9286" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  stroke-dasharray="5 4"/>
+<path d="M90,457.4L190,457.4L290,457.4L390,457.4" fill="none" stroke="#3d6c9e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M90,447.1L190,441.8L290,436.9L390,432.9" fill="none" stroke="#d4849a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M90,423L190,402.2L290,379.5L390,356.3" fill="none" stroke="#7b4b94" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M90,479.8L190,479.8L290,479.8L390,479.8" fill="none" stroke="#b8860b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M90,433L190,427.6L290,422.7L390,418.7" fill="none" stroke="#c4572e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M90,432L190,426.1L290,421.6L390,418.1" fill="none" stroke="#0e6b66" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="87.2" y="382.2" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): n = 1k: 205 touched</title></rect><rect x="187.2" y="336.5" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): n = 10k: 1911 touched</title></rect><rect x="287.2" y="289.7" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): n = 100k: 18782 touched</title></rect><rect x="387.2" y="242.7" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): n = 1M: 186930 touched</title></rect>
+<g><title>sparse table: n = 1k: 5.97 touched</title><path d="M86.2,453.6L93.8,461.2M86.2,461.2L93.8,453.6" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M86.2,453.6L93.8,461.2M86.2,461.2L93.8,453.6" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g><g><title>sparse table: n = 10k: 5.97 touched</title><path d="M186.2,453.6L193.8,461.2M186.2,461.2L193.8,453.6" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M186.2,453.6L193.8,461.2M186.2,461.2L193.8,453.6" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g><g><title>sparse table: n = 100k: 5.97 touched</title><path d="M286.2,453.6L293.8,461.2M286.2,461.2L293.8,453.6" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M286.2,453.6L293.8,461.2M286.2,461.2L293.8,453.6" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g><g><title>sparse table: n = 1M: 5.97 touched</title><path d="M386.2,453.6L393.8,461.2M386.2,461.2L393.8,453.6" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M386.2,453.6L393.8,461.2M386.2,461.2L393.8,453.6" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g>
+<path d="M90,451.9L94.3,443.8L85.7,443.8Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 1k: 9.86 touched</title></path><path d="M190,446.6L194.3,438.5L185.7,438.5Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 10k: 12.8 touched</title></path><path d="M290,441.7L294.3,433.6L285.7,433.6Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 100k: 16.2 touched</title></path><path d="M390,437.7L394.3,429.6L385.7,429.6Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 1M: 19.7 touched</title></path>
+<path d="M90,418.2L94.8,423L90,427.8L85.2,423Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 1k: 32.1 touched</title></path><path d="M190,397.4L194.8,402.2L190,407L185.2,402.2Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 10k: 88.5 touched</title></path><path d="M290,374.7L294.8,379.5L290,384.3L285.2,379.5Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 100k: 268 touched</title></path><path d="M390,351.5L394.8,356.3L390,361.1L385.2,356.3Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 1M: 832 touched</title></path>
+<path d="M90,475L94.3,483.1L85.7,483.1Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 1k: 2 touched</title></path><path d="M190,475L194.3,483.1L185.7,483.1Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 10k: 2 touched</title></path><path d="M290,475L294.3,483.1L285.7,483.1Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 100k: 2 touched</title></path><path d="M390,475L394.3,483.1L385.7,483.1Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 1M: 2 touched</title></path>
+<rect x="86.7" y="429.7" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 1k: 19.7 touched</title></rect><rect x="186.7" y="424.3" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 10k: 25.6 touched</title></rect><rect x="286.7" y="419.4" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 100k: 32.5 touched</title></rect><rect x="386.7" y="415.4" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 1M: 39.5 touched</title></rect>
+<circle cx="90" cy="432" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: n = 1k: 20.6 touched</title></circle><circle cx="190" cy="426.1" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: n = 10k: 27.6 touched</title></circle><circle cx="290" cy="421.6" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: n = 100k: 34.3 touched</title></circle><circle cx="390" cy="418.1" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: n = 1M: 40.8 touched</title></circle>
+<text x="398" y="249.5" font-size="11" font-weight="600" fill="#9a9286" >naive (reference)</text>
+<text x="398" y="360.3" font-size="11" font-weight="600" fill="#7b4b94" >sqrt decomposition</text>
+<text x="398" y="422.1" font-size="11" font-weight="600" fill="#0e6b66" >segment tree</text>
+<text x="398" y="435.1" font-size="11" font-weight="600" fill="#c4572e" >Fenwick (two-BIT)</text>
+<text x="398" y="448.1" font-size="11" font-weight="600" fill="#d4849a" >Fenwick (plain)</text>
+<text x="398" y="461.4" font-size="11" font-weight="600" fill="#3d6c9e" >sparse table</text>
+<text x="398" y="483.8" font-size="11" font-weight="600" fill="#b8860b" >prefix sums</text>
+<text x="550" y="150" font-size="13.5" font-weight="600" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" fill="#1f2a2e">Point correction</text>
+<line x1="550" y1="494" x2="850" y2="494" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="544" y="498" font-size="11" fill="#6b7476" text-anchor="end">1</text>
+<line x1="550" y1="446.9" x2="850" y2="446.9" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="544" y="450.9" font-size="11" fill="#6b7476" text-anchor="end">10</text>
+<line x1="550" y1="399.7" x2="850" y2="399.7" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="544" y="403.7" font-size="11" fill="#6b7476" text-anchor="end">100</text>
+<line x1="550" y1="352.6" x2="850" y2="352.6" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="544" y="356.6" font-size="11" fill="#6b7476" text-anchor="end">1000</text>
+<line x1="550" y1="305.4" x2="850" y2="305.4" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="544" y="309.4" font-size="11" fill="#6b7476" text-anchor="end">10⁴</text>
+<line x1="550" y1="258.3" x2="850" y2="258.3" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="544" y="262.3" font-size="11" fill="#6b7476" text-anchor="end">10⁵</text>
+<line x1="550" y1="211.1" x2="850" y2="211.1" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="544" y="215.1" font-size="11" fill="#6b7476" text-anchor="end">10⁶</text>
+<line x1="550" y1="164" x2="850" y2="164" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="544" y="168" font-size="11" fill="#6b7476" text-anchor="end">10⁷</text>
+<line x1="550" y1="494" x2="550" y2="498" stroke="#cfc6b4"/>
+<text x="550" y="511" font-size="11" fill="#6b7476" text-anchor="middle">1k</text>
+<line x1="650" y1="494" x2="650" y2="498" stroke="#cfc6b4"/>
+<text x="650" y="511" font-size="11" fill="#6b7476" text-anchor="middle">10k</text>
+<line x1="750" y1="494" x2="750" y2="498" stroke="#cfc6b4"/>
+<text x="750" y="511" font-size="11" fill="#6b7476" text-anchor="middle">100k</text>
+<line x1="850" y1="494" x2="850" y2="498" stroke="#cfc6b4"/>
+<text x="850" y="511" font-size="11" fill="#6b7476" text-anchor="middle">1M</text>
+<line x1="550" y1="494" x2="850" y2="494" stroke="#cfc6b4"/>
+<text x="700" y="530" font-size="12" fill="#6b7476" text-anchor="middle">days stored (n, log scale)</text>
+<path d="M550,494L650,494L750,494L850,494" fill="none" stroke="#9a9286" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  stroke-dasharray="5 4"/>
+<path d="M550,349.4L650,301L750,254L850,207.8" fill="none" stroke="#3d6c9e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M550,438.6L650,432.6L750,428L850,424.5" fill="none" stroke="#d4849a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M550,423.1L650,399.7L750,376.1L850,352.6" fill="none" stroke="#7b4b94" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M550,366.8L650,319.7L750,272.5L850,225.4" fill="none" stroke="#b8860b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M550,428.1L650,421L750,416.8L850,413.8" fill="none" stroke="#c4572e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M550,445L650,439.4L750,435.2L850,431.7" fill="none" stroke="#0e6b66" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="547.2" y="491.2" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): n = 1k: 1 touched</title></rect><rect x="647.2" y="491.2" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): n = 10k: 1 touched</title></rect><rect x="747.2" y="491.2" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): n = 100k: 1 touched</title></rect><rect x="847.2" y="491.2" width="5.6" height="5.6" fill="#fffdf9" stroke="#9a9286" stroke-width="2"><title>naive (reference): n = 1M: 1 touched</title></rect>
+<g><title>sparse table: n = 1k: 1169 touched</title><path d="M546.2,345.6L553.8,353.2M546.2,353.2L553.8,345.6" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M546.2,345.6L553.8,353.2M546.2,353.2L553.8,345.6" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g><g><title>sparse table: n = 10k: 12399 touched</title><path d="M646.2,297.2L653.8,304.8M646.2,304.8L653.8,297.2" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M646.2,297.2L653.8,304.8M646.2,304.8L653.8,297.2" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g><g><title>sparse table: n = 100k: 123455 touched</title><path d="M746.2,250.2L753.8,257.8M746.2,257.8L753.8,250.2" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M746.2,250.2L753.8,257.8M746.2,257.8L753.8,250.2" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g><g><title>sparse table: n = 1M: 1179868 touched</title><path d="M846.2,204L853.8,211.6M846.2,211.6L853.8,204" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/><path d="M846.2,204L853.8,211.6M846.2,211.6L853.8,204" stroke="#3d6c9e" stroke-width="2.5" stroke-linecap="round"/></g>
+<path d="M550,443.4L554.3,435.3L545.7,435.3Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 1k: 15 touched</title></path><path d="M650,437.4L654.3,429.3L645.7,429.3Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 10k: 20 touched</title></path><path d="M750,432.8L754.3,424.7L745.7,424.7Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 100k: 25.1 touched</title></path><path d="M850,429.3L854.3,421.2L845.7,421.2Z" fill="#d4849a" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (plain): n = 1M: 29.9 touched</title></path>
+<path d="M550,418.3L554.8,423.1L550,427.9L545.2,423.1Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 1k: 31.8 touched</title></path><path d="M650,394.9L654.8,399.7L650,404.5L645.2,399.7Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 10k: 100 touched</title></path><path d="M750,371.3L754.8,376.1L750,380.9L745.2,376.1Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 100k: 317 touched</title></path><path d="M850,347.8L854.8,352.6L850,357.4L845.2,352.6Z" fill="#7b4b94" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>sqrt decomposition: n = 1M: 1000 touched</title></path>
+<path d="M550,362L554.3,370.1L545.7,370.1Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 1k: 500 touched</title></path><path d="M650,314.9L654.3,323L645.7,323Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 10k: 4986 touched</title></path><path d="M750,267.7L754.3,275.8L745.7,275.8Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 100k: 49852 touched</title></path><path d="M850,220.6L854.3,228.7L845.7,228.7Z" fill="#b8860b" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>prefix sums: n = 1M: 498503 touched</title></path>
+<rect x="546.7" y="424.8" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 1k: 25.1 touched</title></rect><rect x="646.7" y="417.7" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 10k: 35.3 touched</title></rect><rect x="746.7" y="413.5" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 100k: 43.3 touched</title></rect><rect x="846.7" y="410.5" width="6.6" height="6.6" rx="1" fill="#c4572e" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>Fenwick (two-BIT): n = 1M: 50.3 touched</title></rect>
+<circle cx="550" cy="445" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: n = 1k: 11 touched</title></circle><circle cx="650" cy="439.4" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: n = 10k: 14.4 touched</title></circle><circle cx="750" cy="435.2" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: n = 100k: 17.7 touched</title></circle><circle cx="850" cy="431.7" r="3.8" fill="#0e6b66" stroke="#fffdf9" stroke-width="2" paint-order="stroke"><title>segment tree: n = 1M: 20.9 touched</title></circle>
+<text x="858" y="211.8" font-size="11" font-weight="600" fill="#3d6c9e" >sparse table</text>
+<text x="858" y="229.4" font-size="11" font-weight="600" fill="#b8860b" >prefix sums</text>
+<text x="858" y="356.6" font-size="11" font-weight="600" fill="#7b4b94" >sqrt decomposition</text>
+<text x="858" y="417.8" font-size="11" font-weight="600" fill="#c4572e" >Fenwick (two-BIT)</text>
+<text x="858" y="430.8" font-size="11" font-weight="600" fill="#d4849a" >Fenwick (plain)</text>
+<text x="858" y="443.8" font-size="11" font-weight="600" fill="#0e6b66" >segment tree</text>
+<text x="858" y="498" font-size="11" font-weight="600" fill="#9a9286" >naive (reference)</text>
 </svg>
