@@ -400,7 +400,7 @@ if (x3) {
   const meta = JSON.parse(readFileSync('results/x3.meta.json', 'utf8'));
   const fig = new Figure(1180, 540, {
     kicker: 'X3 · Total time for 100,000 operations',
-    title: 'Fenwick wins almost every cell; naive wins short ranges with many updates',
+    title: 'Fenwick wins most cells, 11 of 15; naive wins 4, with many updates',
     subtitle: `n = ${meta.params.n.toLocaleString('en-US')} days; queries = range sums, updates = point corrections; median of ${meta.params.reps} runs` +
       (() => {
         const ex = x3.filter((r) => r.extrapolated === 1);
