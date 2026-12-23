@@ -1,7 +1,6 @@
 /**
- * Clocks. Node: process.hrtime.bigint() (nanoseconds, review fix #4).
- * Browser: performance.now() in ms (rounded to ~0.1 ms by browsers, so the
- * GUI times BATCHES of operations and labels them as batch means).
+ * Clocks: process.hrtime.bigint() in Node, performance.now() in the browser
+ * (rounded to ~0.1 ms, so the GUI times batches instead of single ops).
  */
 const hasHr = typeof process !== 'undefined' && process.hrtime && typeof process.hrtime.bigint === 'function';
 

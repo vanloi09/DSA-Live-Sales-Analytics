@@ -1,5 +1,5 @@
 /**
- * X4 — Does Auto beat fixed engines? (Extension 1)
+ * X4: does Auto beat the fixed engines?
  *
  * For each workload (4 phases x `per` ops, n days) this script measures, in
  * Node with process.hrtime.bigint():
@@ -8,7 +8,7 @@
  *     the same short-range scan as Auto for min/max with k <= cutoff, so the
  *     oracle always has at least Auto's options,
  *   - the O(n) rebuild cost between every pair of engines at each phase start,
- *   - the offline ORACLE: best engine per phase by dynamic programming,
+ *   - the offline oracle: best engine per phase by dynamic programming,
  *     including the rebuilds (src/selector/Oracle.js),
  *   - Auto (routing on) and Auto with routing off (ablation) on the whole
  *     stream, rebuilds included because they happen inside its operations,
@@ -17,7 +17,7 @@
  * p95 = one extra pass timing every operation on its own.
  * Auto's answers are checked against the naive reference, outside timing.
  *
- * Output: a table per workload with REGRET (Auto - oracle), plus
+ * Output: a table per workload with regret (Auto - oracle), plus
  *   results/x4.csv         one row per (workload, strategy)
  *   results/x4-phases.csv  one row per (workload, phase, engine)
  *   results/x4-switches.csv every Auto switch with predicted vs measured numbers
@@ -47,10 +47,10 @@ const flag = (name, dflt) => {
 const n = Number(pos[0] ?? 100_000);
 const per = Number(pos[1] ?? 25_000);
 const seed = Number(pos[2] ?? 42);
-const reps = Number(flag('reps', 5)); // median of 5, as in the proposal
+const reps = Number(flag('reps', 5)); // median of 5 runs
 const which = flag('workload', 'all');
 const useDefaults = process.argv.includes('--defaults');
-const outName = flag('out', 'x4'); // file prefix in results/ (run-x4-sweep.mjs uses x4-p<per>)
+const outName = flag('out', 'x4'); // file prefix in results/
 const START = 'segtree'; // Auto's initial engine; the oracle starts there too
 const ENGINE_IDS = Object.keys(CORE_ENGINES);
 

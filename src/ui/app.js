@@ -1,15 +1,9 @@
 /**
- * GUI wiring: state, controls, chart, table, evidence cards, the guided
- * demo buttons (steps 1-3 on the worked example), the tree view and text
- * update trace (COUNTER.trace on the one real call), and demo step 4
- * (workload runner, live cost chart, selector log).
+ * GUI entry point: state, controls, chart, evidence cards, demo steps
+ * and the adaptive-selector run.
  *
- *   engine     the engine under test (any registry id, including "auto")
- *   reference  a separate NaiveEngine holding the same data; it is only
- *              used for the ✓ check, outside every timed region
- *
- * Rules: chart, table and total card always read the engine; nothing is hard-coded; the reference check shows ✓, ✗ or
- * "skipped", never a false ✓.
+ * `reference` is a separate NaiveEngine with the same data. It is only used
+ * for the correctness check, outside every timed region.
  */
 import { ENGINES, createEngine } from '../engines/registry.js';
 import { NaiveEngine } from '../engines/NaiveEngine.js';
@@ -40,7 +34,7 @@ const ENGINE_NAMES = {
   segtree: 'Segment tree (lazy, min/max)',
   sparse: 'Sparse table',
   sqrt: 'Square-root blocks (√n)',
-  auto: 'Auto: adaptive selector (Ext. 1)',
+  auto: 'Auto: adaptive selector',
 };
 
 /** Above this size a long-range naive check would freeze the page. */
@@ -89,7 +83,6 @@ function load(kind = $('dataset').value) {
     const values = kind === 'catalog' ? CATALOG_EXAMPLE : generateSales(n, readInt('seed', 'Seed'));
     setCounting(true);
     const id = $('engine').value;
-    // Auto reports its switches into the update log (full table: selector view)
     const options = id === 'auto' ? { onSwitch: (e) => logSwitch(e) } : undefined;
     state.engine = createEngine(id, options).build(values);
     state.engine.pause?.();
@@ -147,11 +140,9 @@ function runQuery({ sumOnly = false } = {}) {
     const trace = stopTrace();
     const touched = COUNTER.touched;
 
-    // 2. latency: repeat the same (read-only) query on the engine that
-    //    answered, counter off, until the batch lasts >= 2 ms.
-    //    For Auto we time its active engine so the batch does not flood
+    // 2. latency: repeat the query (counter off) until the batch lasts >= 2 ms.
+    //    For Auto, time the active engine so the repeats do not enter
     //    the selector's workload window.
-    //    If Auto answered with a short-range scan, time the scan.
     const timed = engine.active ?? engine;
     const routed = !!engine.lastRouted;
     setCounting(false);
@@ -256,7 +247,7 @@ function pointSet(i, v) {
   if (v < 0) { showMessage('Daily revenue cannot be negative', 'error'); runQuery(); return false; }
   const ok = update(`Set day ${i + 1} = ${fmt.format(v)}`, (e) => e.pointSet(i, v));
   if (ok) runQuery();
-  else runQuery(); // re-render the table so a rejected cell shows the old value
+  else runQuery(); // re-render so a rejected cell shows the old value
   return ok;
 }
 
@@ -423,7 +414,7 @@ async function runStep4(kind = $('wl').value) {
     refreshChart();
     writeRange(STEP4_N - 30, STEP4_N - 1);
     const switches = auto.log.length;
-    runQuery({ sumOnly: true }); // a min/max request here would force a switch nobody asked for
+    runQuery({ sumOnly: true }); // min/max here would force an extra switch
     showMessage(`Step 4 ${state.stop ? 'stopped' : 'done'}: Auto made ${switches} switch${switches === 1 ? '' : 'es'} (see the selector log); the GUI now continues on this Auto engine. ` +
       `Tick "Also min/max" and query to see the capability rule.`);
   } catch (err) {
@@ -486,4 +477,4 @@ for (const id of ['from', 'to']) {
 
 initViews();
 load();
-renderExperimentsPanel($('experiments')); // static X2–X6 figures, independent of the live engine
+renderExperimentsPanel($('experiments'));

@@ -1,5 +1,5 @@
 /**
- * FenwickEngine — two Binary Indexed Trees: range add AND range sum in O(log n).
+ * FenwickEngine: two Binary Indexed Trees, range add and range sum in O(log n).
  *
  * Idea (1-based positions p = i + 1, a[p] = 0 for p > len):
  *   difference array  d[p] = a[p] - a[p-1]
@@ -123,7 +123,7 @@ export class FenwickEngine extends RangeEngine {
   /** 1-based inclusive [L, R]. Four O(log n) walks; R + 1 > capacity is skipped by add(). */
   _addRange(L, R, delta) {
     const n = this.capacity;
-    const tr = COUNTER.on ? COUNTER.trace : null; // GUI update trace only
+    const tr = COUNTER.on ? COUNTER.trace : null;
     if (tr) tr.push(`B1@${L}`);
     add(this.B1, n, L, delta);
     if (tr) tr.push(`B1@${R + 1}`);

@@ -1,5 +1,5 @@
 /**
- * X5 — Is lazy propagation worth it? (Extension 2)
+ * X5: is lazy propagation worth it?
  *
  * n = 100,000 days. For range-add widths k from 1 to n (steps of about
  * x3.16, i.e. half-decades), replay the same number of random

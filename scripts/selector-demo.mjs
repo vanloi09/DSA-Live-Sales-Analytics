@@ -1,5 +1,5 @@
 /**
- * Dec 5 checkpoint: AutoEngine on a 4-phase workload in Node.
+ * AutoEngine on a 4-phase workload in Node (console demo).
  *
  *   phase 1  read-heavy      99.9% long range-sum queries
  *   phase 2  update-heavy    90% point corrections, 10% queries
@@ -42,8 +42,7 @@ if (calibrate) {
 const auto = new AutoEngine({ model }).build(values, n);
 const ref = new NaiveEngine().build(values, n);
 
-// 1. Auto alone, so its measured ns/op contain only its own work.
-//    Answers go into typed arrays (no 80k live objects -> fewer GC pauses).
+// 1. Auto alone, so its measured ns/op contain only its own work
 const aSum = new Float64Array(ops.length);
 const aCount = new Float64Array(ops.length);
 const aMin = new Float64Array(ops.length);

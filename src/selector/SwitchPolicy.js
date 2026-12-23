@@ -1,34 +1,18 @@
 /**
- * SwitchPolicy — when is changing engine worth it?
+ * SwitchPolicy: decides whether changing engine is worth it.
  *
- * Checked at window boundaries (every `checkEvery` operations; JavaScript is
- * single-threaded, so nothing runs "in the background"). With the current
- * engine C, the cheapest candidate B, predicted ns/op cost(.) on the window,
- * and the O(n) rebuild cost R(C -> B):
- *
+ * Checked every `checkEvery` ops. With current engine C, cheapest candidate B,
+ * predicted ns/op cost(.) and rebuild cost R(C -> B):
  *   1. capability  C cannot answer a kind in the window -> switch now
- *                  (dwell does not apply: the answer would be wrong)
  *   2. dwell       fewer than `dwell` ops since the last switch -> stay
  *   3. hysteresis  cost(B) > (1 - minGain) x cost(C) -> stay
- *                  (B must be clearly cheaper, not 3% cheaper)
- *   4. pay-back    saving = (cost(C) - cost(B)) x horizon
- *                  switch only if saving > R x (1 + margin)
+ *   4. pay-back    switch only if (cost(C) - cost(B)) x horizon > R x (1 + margin)
  *
- * horizon = how many more operations we expect in the current regime.
- * Rule ("regime age"): if C has been clearly beaten (some candidate at
- * least minGain cheaper) at every check for the last T operations, expect
- * about T more, and never less than one window:  horizon = max(W, T).
- * (AutoEngine tracks T; the age is of "C is beaten", not of one winner,
- * so two near-equal alternatives taking turns do not reset it.)  A one-window horizon alone is too
- * pessimistic: at n = 100,000 a rebuild costs about 3 ms, which a gain of
- * 0.4 µs/op (segtree -> prefix on long sums) needs ~7,500 ops to repay.
- * With the age rule a regime that keeps going is eventually worth the
- * rebuild, and a short burst never is.
- *
- * Why it cannot thrash: after a switch, (2) blocks any new switch for
- * `dwell` ops; after that a switch back needs a >= minGain advantage AND
- * a saving that repays a full O(n) rebuild, so two engines with similar
- * costs never alternate. Each check is O(number of engines) = O(1).
+ * horizon = max(W, T), where T is how long C has been clearly beaten
+ * ("regime age"). A one-window horizon is too short: at n = 100,000 a rebuild
+ * costs ~3 ms, which a gain of 0.4 µs/op needs ~7,500 ops to repay.
+ * Dwell + hysteresis + pay-back together prevent thrashing between two
+ * engines with similar costs.
  */
 export const DEFAULT_POLICY = Object.freeze({
   minGain: 0.25, // hysteresis: best must be at least 25% cheaper per op

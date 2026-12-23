@@ -13,10 +13,7 @@
  *   noise  log-normal (sigma), plus rare outliers (x outlierFactor)
  *
  * Same (n, seed, options) -> identical array in the browser and in Node.
- * Time O(n), memory n x 8 bytes.
- *
- * Note: 100,000 daily slots span about 274 years, so dates are notional
- * ("synthetic dates", allowed by the catalog). Use slotToDate() for labels.
+ * Time O(n). 100,000 daily slots span ~274 years, so dates are synthetic.
  */
 import { mulberry32, randNormal } from '../core/rng.js';
 import { MAX_ABS_VALUE } from '../core/validate.js';
@@ -117,5 +114,5 @@ export function generateSales(n, seed, options = {}) {
   return out;
 }
 
-/** The catalog's worked example: sales [5, 2, 7, 3, 4]. */
+/** Worked example from the topic description: sales [5, 2, 7, 3, 4]. */
 export const CATALOG_EXAMPLE = Object.freeze([5, 2, 7, 3, 4]);

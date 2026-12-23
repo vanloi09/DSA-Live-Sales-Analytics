@@ -1,21 +1,8 @@
 /**
- * Report figures from the experiment CSVs. No dependencies: reads
- * results/*.csv and writes plain SVG to results/figures/, plus an
- * a manifest.json that the GUI's "Experiment results"
- * panel reads. Every number drawn comes from a CSV in results/.
- *
- * Conventions (same in every figure, so a reader learns them once):
- *   - one fixed colour AND marker shape per engine, never by rank;
- *     naive (the reference) is grey and dashed
- *   - log axes wherever the values span decades, with decade gridlines
- *   - a legend on every multi-series figure plus labels at line ends,
- *     so identity never depends on colour alone
- *   - hovering a marker in a browser shows its exact value (<title>)
- *   - each figure leads with its finding as the headline (taken from the
- *     caption) and the measured quantity as a small kicker above it
- *   - series the finding is about keep full colour; the others are drawn
- *     lighter (panel option `focus`), so the eye lands on the evidence first
- *   - palette and type match the GUI (css/style.css)
+ * Draws the report figures (plain SVG, no dependencies) from results/*.csv
+ * into results/figures/, plus manifest.json for the GUI results view.
+ * Each engine has a fixed colour and marker; log axes are used where values
+ * span decades; hovering a marker shows its exact value.
  *
  * Usage: node scripts/make-figures.mjs   (after the run-x*.mjs scripts)
  */
@@ -58,26 +45,26 @@ function readCSV(path) {
 }
 
 // ---------------------------------------------------------------- style
-const INK = '#1f2a2e';
-const INK2 = '#6b7476';
-const GRID = '#ebe5d8';
-const AXIS = '#cfc6b4';
-const SURFACE = '#fffdf9';
-const ACCENT = '#c4572e';
-const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
-const SERIF = "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif";
+const INK = '#1d2733';
+const INK2 = '#5b6875';
+const GRID = '#e4e8ed';
+const AXIS = '#b9c2cc';
+const SURFACE = '#ffffff';
+const ACCENT = '#1f3a5f';
+const FONT = "'Times New Roman', Times, serif"; // same font as the GUI (css/style.css --font)
+const SERIF = FONT;
 
-// One fixed colour and shape per engine, in the GUI's palette (earthy, not neon).
+// One fixed colour and shape per engine, used in every figure.
 const STYLE = {
-  segtree: { color: '#0e6b66', shape: 'circle', label: 'segment tree' },
-  fenwick: { color: '#c4572e', shape: 'square', label: 'Fenwick (two-BIT)' },
+  segtree: { color: '#2e5bba', shape: 'circle', label: 'segment tree' },
+  fenwick: { color: '#e07b39', shape: 'square', label: 'Fenwick (two-BIT)' },
   prefix: { color: '#b8860b', shape: 'triangle', label: 'prefix sums' },
   sqrt: { color: '#7b4b94', shape: 'diamond', label: 'sqrt decomposition' },
   fenwickPlain: { color: '#d4849a', shape: 'triangleDown', label: 'Fenwick (plain)' },
-  sparse: { color: '#3d6c9e', shape: 'cross', label: 'sparse table' },
-  auto: { color: '#1f2a2e', shape: 'ring', label: 'Auto (Ext. 1)' },
-  naive: { color: '#9a9286', shape: 'squareOpen', label: 'naive (reference)', dash: '5 4' },
-  autoNoRouting: { color: '#1f2a2e', shape: 'circle', label: 'Auto, routing off', dash: '2 3' },
+  sparse: { color: '#159a8c', shape: 'cross', label: 'sparse table' },
+  auto: { color: '#1d2733', shape: 'ring', label: 'Auto' },
+  naive: { color: '#8a96a3', shape: 'squareOpen', label: 'naive (reference)', dash: '5 4' },
+  autoNoRouting: { color: '#1d2733', shape: 'circle', label: 'Auto, routing off', dash: '2 3' },
 };
 const ORDER = ['segtree', 'fenwick', 'prefix', 'sqrt', 'fenwickPlain', 'sparse', 'auto', 'autoNoRouting', 'naive'];
 
@@ -224,9 +211,8 @@ class Figure {
   toString() {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.w} ${this.h}" width="${this.w}" height="${this.h}" font-family="${FONT}">
 <rect width="100%" height="100%" fill="${SURFACE}"/>
-<rect x="24" y="18" width="3" height="12" fill="${ACCENT}"/>
-<text x="33" y="28" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="${INK2}">${esc(this.kicker.toUpperCase())}</text>
-<text x="24" y="54" font-size="20" font-weight="600" font-family="${SERIF}" fill="${INK}">${esc(this.title)}</text>
+<text x="24" y="28" font-size="12" fill="${INK2}">${esc(this.kicker)}</text>
+<text x="24" y="54" font-size="19" font-weight="600" fill="${ACCENT}">${esc(this.title)}</text>
 ${this.subtitle ? `<text x="24" y="74" font-size="12" fill="${INK2}">${esc(this.subtitle)}</text>` : ''}
 ${this.parts.join('\n')}
 </svg>\n`;
@@ -414,7 +400,7 @@ if (x3) {
   const meta = JSON.parse(readFileSync('results/x3.meta.json', 'utf8'));
   const fig = new Figure(1180, 540, {
     kicker: 'X3 · Total time for 100,000 operations',
-    title: 'Prefix sums win only when updates are rare; Fenwick is close to the best everywhere',
+    title: 'Fenwick wins almost every cell; naive wins short ranges with many updates',
     subtitle: `n = ${meta.params.n.toLocaleString('en-US')} days; queries = range sums, updates = point corrections; median of ${meta.params.reps} runs` +
       (() => {
         const ex = x3.filter((r) => r.extrapolated === 1);
@@ -439,7 +425,7 @@ if (x3) {
       endLabels: i === ranges.length - 1,
     });
   });
-  save('x3-crossover', fig, 'X3: total time per 100,000 operations across update share and range length. Prefix sums win only when updates are rare; naive wins only for short ranges or near-pure updates; the Fenwick trees are within a few ms of the best everywhere. Auto ends on a sensible engine in every cell but carries its start-up cost (it begins on the segment tree).');
+  save('x3-crossover', fig, 'X3: total time per 100,000 operations across update share and range length. Prefix sums never win at n = 100,000: even 1 % corrections cost more than their O(1) queries save. Naive wins only short ranges with at least 50 % updates; the one-tree Fenwick wins every other cell, and the Fenwick trees are within a few ms of the best everywhere. Auto ends on a sensible engine in every cell but carries its start-up cost (it begins on the segment tree).');
 }
 
 // ================================================================ X4

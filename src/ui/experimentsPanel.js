@@ -1,16 +1,8 @@
 /**
- * "Experiment results" panel: the X2–X6 report figures inside the
- * main GUI, so the demo needs only one page.
- *
- * These figures are NOT live. They were measured beforehand in Node with
- * process.hrtime.bigint() (scripts/run-x*.mjs, `npm run experiments`) and
- * drawn by scripts/make-figures.mjs. The panel says so, and shows for each
- * figure the CSV it was drawn from and when / where that CSV was measured
- * (results/<name>.meta.json), so nobody mistakes them for the live numbers
- * in the evidence cards above.
- *
- * Reads results/figures/manifest.json; if it is missing (experiments not
- * run yet) the panel tells you which command to run instead of failing.
+ * "Experiment results" view: shows the X2–X6 figures.
+ * The figures are not live: they are measured offline in Node
+ * (scripts/run-x*.mjs) and drawn by scripts/make-figures.mjs.
+ * Each figure lists its source CSV and the machine it was measured on.
  */
 const BASE = 'results/';
 
@@ -23,17 +15,13 @@ async function getJSON(path) {
   }
 }
 
-/**
- * Figures grouped by experiment, each with the question it answers
- * (as in the project proposal). A figure missing from the manifest is simply skipped;
- * a figure in the manifest but not listed here goes to "Other".
- */
+// Figures grouped by experiment with the question each one answers.
 const GROUPS = [
-  { id: 'X2', q: 'How does each engine scale?', ext: '', figs: { 'x2-latency': 'Latency per operation', 'x2-touched': 'Elements touched', 'x2-memory': 'Memory per day' } },
-  { id: 'X3', q: 'Where do the engines cross over?', ext: '', figs: { 'x3-crossover': 'Update share × range length' } },
-  { id: 'X4', q: 'Does Auto beat a fixed engine?', ext: 'Ext. 1', figs: { 'x4-strategies': 'Auto vs fixed vs oracle', 'x4-sweep': 'Effect of phase length' } },
-  { id: 'X5', q: 'Is lazy propagation worth it?', ext: 'Ext. 2', figs: { 'x5-rangeadd': 'Cost of one range add' } },
-  { id: 'X6', q: 'Which min/max structure fits which update rate?', ext: 'Ext. 3', figs: { 'x6-minmax': 'Time and memory' } },
+  { id: 'X2', q: 'How does each engine scale?', figs: { 'x2-latency': 'Latency per operation', 'x2-touched': 'Elements touched', 'x2-memory': 'Memory per day' } },
+  { id: 'X3', q: 'Where do the engines cross over?', figs: { 'x3-crossover': 'Update share × range length' } },
+  { id: 'X4', q: 'Does Auto beat a fixed engine?', figs: { 'x4-strategies': 'Auto vs fixed vs oracle', 'x4-sweep': 'Effect of phase length' } },
+  { id: 'X5', q: 'Is lazy propagation worth it?', figs: { 'x5-rangeadd': 'Cost of one range add' } },
+  { id: 'X6', q: 'Which min/max structure fits which update rate?', figs: { 'x6-minmax': 'Time and memory' } },
 ];
 
 function fmtDate(iso) {
@@ -51,7 +39,6 @@ export async function renderExperimentsPanel(root) {
     return;
   }
 
-  // metadata of every source CSV, fetched once
   const names = [...new Set(manifest.figures.flatMap((f) => f.sources))];
   const metas = Object.fromEntries(await Promise.all(names.map(async (n) => [n, await getJSON(`${BASE}${n}.meta.json`)])));
 
@@ -70,7 +57,7 @@ export async function renderExperimentsPanel(root) {
   const groups = GROUPS.map((g) => ({ ...g, items: Object.entries(g.figs).filter(([n]) => byName.has(n)) })).filter((g) => g.items.length);
   const listed = new Set(GROUPS.flatMap((g) => Object.keys(g.figs)));
   const other = manifest.figures.filter((f) => !listed.has(f.name)).map((f) => [f.name, f.name]);
-  if (other.length) groups.push({ id: 'Other', q: '', ext: '', items: other });
+  if (other.length) groups.push({ id: 'Other', q: '', items: other });
 
   const cache = new Map();
   let shown = null;
@@ -84,8 +71,7 @@ export async function renderExperimentsPanel(root) {
         return `<a href="${BASE}${s}.csv" target="_blank" rel="noopener">results/${s}.csv</a>${where}`;
       })
       .join('<br>');
-    // The SVG is inlined (our own generated file), so it scales to the panel
-    // and keeps its hover tooltips with exact values.
+    // inline the SVG so it scales and keeps its tooltips
     if (!cache.has(fig.name)) {
       try {
         const res = await fetch(`${BASE}figures/${fig.name}.svg`, { cache: 'no-store' });
@@ -97,8 +83,8 @@ export async function renderExperimentsPanel(root) {
     if (shown !== fig.name) return; // another figure was clicked while loading
     const svg = cache.get(fig.name);
     view.innerHTML = `
-      <h3 class="xq">${group.id}${group.q ? ` · ${group.q}` : ''} <span class="muted">— ${label}</span></h3>
-      <div class="xfig">${svg ?? `<p class="note">results/figures/${fig.name}.svg not found — run <code>npm run figures</code>.</p>`}</div>
+      <h3 class="xq">${group.id}${group.q ? ` · ${group.q}` : ''} <span class="muted">(${label})</span></h3>
+      <div class="xfig">${svg ?? `<p class="note">results/figures/${fig.name}.svg not found. Run <code>npm run figures</code>.</p>`}</div>
       <p class="xcap">${fig.caption.replace(/^X\d[^:]*:\s*/, '').replace(/^./, (c) => c.toUpperCase())}</p>
       <p class="xsrc">Source: ${src} · <a href="${BASE}figures/${fig.name}.svg" target="_blank" rel="noopener">open figure</a></p>
       <details class="repro"><summary>How to reproduce</summary>
@@ -115,7 +101,7 @@ export async function renderExperimentsPanel(root) {
   for (const g of groups) {
     const box = document.createElement('div');
     box.className = 'xgroup';
-    box.innerHTML = `<h4>${g.id}${g.ext ? ` <i class="ext">${g.ext}</i>` : ''}</h4>${g.q ? `<p>${g.q}</p>` : ''}`;
+    box.innerHTML = `<h4>${g.id}</h4>${g.q ? `<p>${g.q}</p>` : ''}`;
     for (const [name, label] of g.items) {
       const fig = byName.get(name);
       const b = document.createElement('button');

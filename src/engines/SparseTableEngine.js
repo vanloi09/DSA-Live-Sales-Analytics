@@ -1,5 +1,5 @@
 /**
- * SparseTableEngine — O(1) min/max, built for STATIC data (Extension 3 baseline).
+ * SparseTableEngine: O(1) min/max, built for static data (min/max baseline).
  *
  * Idea: for every level k and start j, store the index of the minimum and
  * of the maximum of the block [j, j + 2^k - 1]:
@@ -8,7 +8,7 @@
  *
  * A query [l, r] with k = floor(log2(r - l + 1)) covers the range with two
  * overlapping blocks, [l, l + 2^k - 1] and [r - 2^k + 1, r]. Overlap is
- * harmless because min and max are idempotent (max(x, x) = x). Sum is NOT
+ * harmless because min and max are idempotent (max(x, x) = x). Sum is not
  * idempotent, so sums come from a prefix array P instead (O(1) as well).
  *
  * Tie rule: on equal maxima the left block wins. The left block starts at l,
@@ -20,7 +20,7 @@
  * 2^k entries. Recomputing just those, level by level, costs
  * sum_k 2^k ~ 2n, so a point update is O(n) rather than the O(n log n) of a
  * full rebuild. The prefix array also shifts, O(n - p).
- * An append only adds ONE new block per level: O(log n).
+ * An append only adds one new block per level: O(log n).
  *
  * Complexity (k = r - l + 1, L = floor(log2 n) + 1 levels):
  *   build      O(n log n)
@@ -42,7 +42,7 @@ const log2floor = (x) => 31 - Math.clz32(x);
 
 export class SparseTableEngine extends RangeEngine {
   static id = 'sparse';
-  // rangeAdd is supported but costs O(n + k log n); the cost model prices it.
+  // rangeAdd works but costs O(n + k log n)
   static caps = { sum: true, minmax: true, rangeAdd: true };
 
   build(values, capacity = Math.max(values.length, 1)) {

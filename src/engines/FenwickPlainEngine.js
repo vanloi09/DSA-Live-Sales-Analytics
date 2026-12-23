@@ -1,5 +1,5 @@
 /**
- * FenwickPlainEngine — the classic Binary Indexed Tree (one tree).
+ * FenwickPlainEngine: the classic Binary Indexed Tree (one tree).
  *
  * Idea (1-based tree index j = i + 1):
  *   T[j] = a[j - lowbit(j) + 1 .. j],   lowbit(j) = j & (-j)
@@ -7,9 +7,8 @@
  *   add(j, d) walks j -> j + lowbit(j)   (at most log2(n) + 1 cells)
  *   sum(l, r) = prefix(r + 1) - prefix(l)
  *
- * It stores ONLY the n + 1 tree cells (no copy of the values), which is the
- * whole point of a Fenwick tree: the smallest dynamic range-sum index.
- * Used as the X2/X3 point-update baseline next to the two-BIT FenwickEngine.
+ * Only the n + 1 tree cells are stored (no copy of the values).
+ * Used as the point-update baseline next to the two-BIT FenwickEngine.
  *
  * rangeAdd has no O(log n) form with a single tree, so it picks the cheaper
  * of two fallbacks:

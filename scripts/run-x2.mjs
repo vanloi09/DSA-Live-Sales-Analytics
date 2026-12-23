@@ -1,5 +1,5 @@
 /**
- * X2 — How does each engine scale?
+ * X2: how does each engine scale?
  *
  * For n in {1k, 10k, 100k, 1M} and every engine, replay the same seeded
  * stream (90% sum queries with mixed range lengths, 10% point corrections)

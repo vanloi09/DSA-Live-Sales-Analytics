@@ -1,5 +1,5 @@
 /**
- * SqrtEngine — square-root decomposition (Extension 3 baseline, also does E2).
+ * SqrtEngine: square-root decomposition (min/max baseline, supports range add).
  *
  * Idea: cut the slots into blocks of B = ceil(sqrt(capacity)) slots. Each
  * block keeps a summary {sum, min, max, argmax} and a lazy add LZ[b].
@@ -12,7 +12,7 @@
  *                   full blocks: LZ[b] += delta and shift the summary in O(1)
  *   pointSet        change a[i], recompute its block, O(B)
  *                   (min/max are not invertible, so the block must be rescanned)
- *   append          the new slot is the LAST of its block, so the summary is
+ *   append          the new slot is the last of its block, so the summary is
  *                   updated in O(1) (a later index never wins a max tie)
  *
  * A "full" block is one whose whole physical span lies inside [l, r];

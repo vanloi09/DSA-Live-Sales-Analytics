@@ -1,7 +1,5 @@
 /**
  * Generate and save the standard workload streams to results/workloads/.
- * The GUI "run workload" button and the experiment scripts replay these files,
- * so both always use exactly the same operations.
  *
  * Usage: node scripts/make-workloads.mjs [seed=42]
  */
@@ -33,7 +31,7 @@ for (const share of [0.01, 0.1, 0.5, 0.9, 0.99]) {
   }
 }
 
-// X4: four phases of 25,000 operations (Extension 1)
+// X4: four phases of 25,000 operations
 {
   const phases = [
     { name: 'night-browsing', count: 25_000, mix: { query: 0.99, pointSet: 0.01 }, rangeDist: 'mixed', locality: 'recent' },

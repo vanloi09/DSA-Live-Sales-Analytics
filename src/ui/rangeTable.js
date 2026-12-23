@@ -1,12 +1,6 @@
 /**
- * Range table: the actual values of a small selected range (catalog:
- * "show the actual values of a small range"), with editable cells.
- *
- * Every value is read from the engine with pointGet(i), so the table shows
- * what the engine holds, not a GUI copy. Ranges longer than MAX_ROWS days
- * are not listed (the chart and the cards still cover them).
- * Editing a cell calls onEdit(i, v) with a 0-based index; the caller runs
- * pointSet on the engine and the reference, then re-renders everything.
+ * Editable table of the values in a small range. Values are read from the
+ * engine with pointGet(), so the table shows what the engine really holds.
  */
 export const MAX_ROWS = 50;
 
@@ -27,7 +21,7 @@ export function renderRangeTable(tbody, { l, r, get, label, onEdit, argmax = -1 
   const k = r - l + 1;
   if (k > MAX_ROWS) {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td colspan="3" class="muted">${fmt.format(k)} days selected — the table lists at most ${MAX_ROWS}. Select a shorter range on the chart to edit values here.</td>`;
+    tr.innerHTML = `<td colspan="3" class="muted">${fmt.format(k)} days selected; the table lists at most ${MAX_ROWS}. Select a shorter range on the chart to edit values here.</td>`;
     tbody.append(tr);
     return;
   }

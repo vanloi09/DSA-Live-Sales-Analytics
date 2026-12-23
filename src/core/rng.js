@@ -1,10 +1,4 @@
-/**
- * Seeded pseudo-random number generator (mulberry32).
- * Same seed -> same sequence in every browser and in Node, so every
- * dataset and workload in the project can be regenerated exactly.
- *
- * Time: O(1) per call. Space: O(1).
- */
+/** Seeded PRNG (mulberry32): the same seed gives the same data in Node and the browser. */
 export function mulberry32(seed) {
   let a = seed >>> 0;
   return function next() {

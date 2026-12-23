@@ -1,13 +1,12 @@
 /**
- * PrefixSumEngine — O(1) range sums, expensive edits.
+ * PrefixSumEngine: O(1) range sums, expensive edits.
  *
  * Idea: P[0] = 0 and P[i] = a[0] + ... + a[i-1], so
  *       sum(l, r) = P[r + 1] - P[l].
  * A correction at slot i shifts every later prefix, so it costs O(n - i).
  *
- * The engine also keeps the value array a[] (n numbers): pointGet and
- * toArray need it, and it lets short ranges be scanned directly
- * (short-range routing in Extension 1).
+ * The value array a[] is also kept: pointGet and toArray need it, and
+ * short ranges can be scanned directly (short-range routing).
  *
  * Complexity (k = r - l + 1):
  *   build      O(n)
@@ -16,7 +15,7 @@
  *   append     O(1) amortised (only P[len + 1] is new)
  *   rangeAdd   O(n - l)  (a[l..r] += delta, then every prefix after l shifts)
  *   query      O(1)      -> sum and count only (min/max not supported)
- *   scan       O(k)      -> full Agg from a[] (short-range routing, E1)
+ *   scan       O(k)      -> full Agg from a[]
  *   toArray    O(n)
  * Memory: (capacity + capacity + 1) x 8 bytes.
  */
@@ -26,8 +25,7 @@ import { COUNTER } from '../core/counter.js';
 
 export class PrefixSumEngine extends RangeEngine {
   static id = 'prefix';
-  // rangeAdd is supported but costs O(n); the cost model prices it.
-  // liveArray: a[] is always current, so short ranges can be scanned (E1 routing).
+  // rangeAdd works but costs O(n)
   static caps = { sum: true, minmax: false, rangeAdd: true, liveArray: true };
 
   build(values, capacity = Math.max(values.length, 1)) {
@@ -92,11 +90,7 @@ export class PrefixSumEngine extends RangeEngine {
     return makeAgg(this.P[r + 1] - this.P[l], r - l + 1);
   }
 
-  /**
-   * Short-range routing (Extension 1): scan a[l..r] directly, O(k).
-   * Gives min/max/argmax as well, so AutoEngine can answer a SHORT min/max
-   * query on prefix without an O(n) switch to an engine that supports it.
-   */
+  /** Scan a[l..r], O(k). Lets Auto answer a short min/max query without switching. */
   scan(l, r) {
     this._checkRange(l, r);
     return scanAgg(this.a, l, r);

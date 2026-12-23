@@ -1,9 +1,6 @@
 /**
- * Input checks shared by all engines, and the 1-based <-> 0-based bridge.
- *
- * Engines use 0-based inclusive ranges [l, r].
- * The GUI shows 1-based days (to match the catalog example); only the GUI
- * and this file convert between the two.
+ * Input checks shared by all engines.
+ * Engines use 0-based inclusive ranges [l, r]; the GUI shows 1-based days.
  */
 
 /** Largest allowed |value| of one slot. 1e6 slots x 1e9 = 1e15 < 2^53 (~9.007e15). */

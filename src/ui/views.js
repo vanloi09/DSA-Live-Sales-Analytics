@@ -1,10 +1,4 @@
-/**
- * View switching: Explore, Adaptive selector, Experiment
- * results. The current view lives in the URL hash (#explore, #selector,
- * #results), so a reload or a shared link opens the same view and the
- * browser Back button works. Hidden views keep their state; the canvases
- * redraw through their ResizeObservers when they become visible again.
- */
+/** Switches between the three views; the current view is kept in the URL hash. */
 import { showMessage } from './controls.js';
 const VIEWS = ['explore', 'selector', 'results'];
 
