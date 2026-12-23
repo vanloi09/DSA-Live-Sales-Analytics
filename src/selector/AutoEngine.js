@@ -5,7 +5,7 @@
  * It wraps one active engine (naive, prefix, fenwick or segtree) and
  * forwards every call. Each operation is recorded in a WorkloadMonitor;
  * every checkEvery = W/10 operations SwitchPolicy.decide() is asked whether
- * another engine is cheaper on the last W operations. A switch is an O(n)
+ * another engine is cheaper on the last W operations. A switch is a Θ(n)
  * rebuild: next.build(active.toArray()).
  *
  * Capability rule: a min/max query on a sum-only engine (prefix, fenwick)
@@ -18,7 +18,7 @@
  *
  * Each switch is logged (reason, window statistics, predicted costs,
  * measured rebuild time, measured ns/op before and after).
- * Per operation: active engine cost + O(1); a switch costs O(n).
+ * Per operation: active engine cost + O(1); a switch costs Θ(n).
  */
 import { RangeEngine } from '../engines/RangeEngine.js';
 import { checkIndex } from '../core/validate.js';

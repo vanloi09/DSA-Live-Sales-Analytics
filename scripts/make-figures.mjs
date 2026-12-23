@@ -472,7 +472,7 @@ if (x4) {
     if (cannot.length) parts.push(`<text x="${x0}" y="${top + plotH + 34}" font-size="11" fill="${INK2}">Cannot answer every phase: ${esc(cannot.map((c) => STYLE[c]?.label ?? c).join(', '))}</text>`);
     fig.add(parts.join('\n'));
   });
-  save('x4-strategies', fig, 'X4: total time of each strategy on the two phased workloads (25,000 ops per phase). Regret = Auto − oracle. A wrong fixed choice (naive) costs 65–120× the oracle and two of the four core engines cannot run the stream at all. At this phase length one O(n) rebuild (3–7 ms into prefix sums or Fenwick, 5–18 ms into the segment tree) is a large share of a phase, so Auto vs fixed segtree is close and can flip between runs (dashboard especially); the phase-length sweep (x4-sweep) shows Auto pulling ahead as phases get longer.');
+  save('x4-strategies', fig, 'X4: total time of each strategy on the two phased workloads (25,000 ops per phase). Regret = Auto − oracle. A wrong fixed choice (naive) costs 65–120× the oracle and two of the four core engines cannot run the stream at all. At this phase length one Θ(n) rebuild (3–7 ms into prefix sums or Fenwick, 5–18 ms into the segment tree) is a large share of a phase, so Auto vs fixed segtree is close and can flip between runs (dashboard especially); the phase-length sweep (x4-sweep) shows Auto pulling ahead as phases get longer.');
 }
 
 // ================================================================ X4 sweep

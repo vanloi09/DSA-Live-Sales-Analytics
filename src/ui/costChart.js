@@ -2,7 +2,7 @@
  * Live cost chart for the workload replay: mean ns/op per batch (log scale)
  * for Auto and the fixed engine, phase bands and switch markers.
  * Browser timers are rounded to ~0.1 ms, so points are batch means, not
- * single operations. A switch shows up as a spike (the O(n) rebuild).
+ * single operations. A switch shows up as a spike (the Θ(n) rebuild).
  */
 import { appFont } from './font.js';
 const PAD = { left: 60, right: 96, top: 44, bottom: 34 };

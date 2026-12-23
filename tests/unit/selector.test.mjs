@@ -77,7 +77,7 @@ test('policy: hysteresis keeps an engine that is only slightly worse', () => {
   assert.match(d.reason, /hysteresis/);
 });
 
-test('policy: pay-back — a young regime does not repay the O(n) rebuild, an old one does', () => {
+test('policy: pay-back — a young regime does not repay the Θ(n) rebuild, an old one does', () => {
   // segtree -> prefix on long sums: ~0.4 us/op gain vs ~3 ms rebuild at n = 100k
   const args = {
     current: 'segtree', candidates: ALL, n: 100_000, model, window: 2000, opsSinceSwitch: 1e6,

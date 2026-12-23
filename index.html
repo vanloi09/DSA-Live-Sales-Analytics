@@ -201,7 +201,7 @@
 
       <div class="phead"><h3>Cost per operation</h3><span class="muted">mean per batch, log scale; shaded area = time Auto saved (green) or lost (red) against the fixed engine</span></div>
       <canvas id="costChart"></canvas>
-      <p id="wlSummary" class="note">Each point is the mean time per operation of one batch (the browser timer is too coarse for a single operation). A spike on the Auto line is the O(n) rebuild after a switch.</p>
+      <p id="wlSummary" class="note">Each point is the mean time per operation of one batch (the browser timer is too coarse for a single operation). A spike on the Auto line is the Θ(n) rebuild after a switch.</p>
 
       <div class="phead"><h3>Selector log</h3><span class="muted">one row per switch: window, reason, predicted and measured saving</span></div>
       <div id="selectorLog"></div>

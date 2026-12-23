@@ -7,7 +7,7 @@
  *     the phase start (Infinity when it cannot answer the phase). Prefix gets
  *     the same short-range scan as Auto for min/max with k <= cutoff, so the
  *     oracle always has at least Auto's options,
- *   - the O(n) rebuild cost between every pair of engines at each phase start,
+ *   - the Θ(n) rebuild cost between every pair of engines at each phase start,
  *   - the offline oracle: best engine per phase by dynamic programming,
  *     including the rebuilds (src/selector/Oracle.js),
  *   - Auto (routing on) and Auto with routing off (ablation) on the whole

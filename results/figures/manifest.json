@@ -31,7 +31,7 @@
     },
     {
       "name": "x4-strategies",
-      "caption": "X4: total time of each strategy on the two phased workloads (25,000 ops per phase). Regret = Auto − oracle. A wrong fixed choice (naive) costs 65–120× the oracle and two of the four core engines cannot run the stream at all. At this phase length one O(n) rebuild (3–7 ms into prefix sums or Fenwick, 5–18 ms into the segment tree) is a large share of a phase, so Auto vs fixed segtree is close and can flip between runs (dashboard especially); the phase-length sweep (x4-sweep) shows Auto pulling ahead as phases get longer.",
+      "caption": "X4: total time of each strategy on the two phased workloads (25,000 ops per phase). Regret = Auto − oracle. A wrong fixed choice (naive) costs 65–120× the oracle and two of the four core engines cannot run the stream at all. At this phase length one Θ(n) rebuild (3–7 ms into prefix sums or Fenwick, 5–18 ms into the segment tree) is a large share of a phase, so Auto vs fixed segtree is close and can flip between runs (dashboard especially); the phase-length sweep (x4-sweep) shows Auto pulling ahead as phases get longer.",
       "sources": [
         "x4"
       ]
