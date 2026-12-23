@@ -1,11 +1,11 @@
 /**
- * X3 — Where do engines cross over?
+ * X3: where do the engines cross over?
  *
  * n = 100,000 days, 100,000 operations per workload. Workloads are the grid
  *   update share {1, 10, 50, 90, 99}%  x  range length {short, medium, long}
  * (updates = point corrections, queries = range sums, uniform positions).
- * Every sum engine runs every workload; Auto runs too, to show it lands on
- * (or near) the winner of each cell without being told the workload.
+ * Every sum engine runs every workload; Auto runs too, without being told
+ * the workload.
  *
  * Metric: total wall-clock time for the 100,000 ops (no per-op timer
  * inside), median of `reps` runs. A run that hits the time budget is
@@ -35,7 +35,7 @@ const reps = Number(flags.reps ?? 3);
 const budgetMs = Number(flags.budget ?? 8000);
 const shares = numList(flags.shares ?? '1,10,50,90,99');
 const ranges = String(flags.ranges ?? 'short,medium,long').split(',');
-// sparse table is the min/max baseline (O(n) per correction): it belongs to X6, not here
+// sparse table (O(n) per correction) is evaluated in X6
 const fixed = flags.engines ? String(flags.engines).split(',') : ['naive', 'prefix', 'fenwickPlain', 'fenwick', 'segtree', 'sqrt'];
 const engineIds = flags['no-auto'] ? fixed : [...fixed, 'auto'];
 
@@ -68,8 +68,8 @@ for (const range of ranges) {
     const best = cell.filter((r) => r.engine !== 'auto').reduce((a, b) => (b.total_ms < a.total_ms ? b : a));
     best.winner = 1;
     const auto = cell.find((r) => r.engine === 'auto');
-    // Auto may only pick its candidates (naive, prefix, fenwick, segtree; review fix #11):
-    // compare it with the best of those too, not only with the overall winner.
+    // Auto can only pick naive/prefix/fenwick/segtree, so also compare it
+    // with the best of those.
     const core = cell.filter((r) => CORE_ENGINES[r.engine]).reduce((a, b) => (b.total_ms < a.total_ms ? b : a));
     core.best_candidate = 1;
     if (auto) {

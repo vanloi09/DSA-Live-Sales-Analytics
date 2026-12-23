@@ -1,7 +1,4 @@
-/**
- * Form controls: read inputs, convert GUI days (1-based) to engine indexes
- * (0-based), and keep the inputs inside [1, len]. No engine calls here.
- */
+/** Form helpers: read inputs and convert 1-based GUI days to 0-based indexes. */
 import { toIndex, toDay } from '../core/validate.js';
 
 export const $ = (id) => document.getElementById(id);

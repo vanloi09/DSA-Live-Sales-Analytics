@@ -1,7 +1,4 @@
-/**
- * Small statistics helpers for the experiments (X2-X6) and the GUI.
- * percentile() uses the nearest-rank method on a sorted copy: O(m log m).
- */
+/** Statistics helpers. percentile() uses the nearest-rank method. */
 export function mean(xs) {
   if (!xs.length) return NaN;
   let s = 0;

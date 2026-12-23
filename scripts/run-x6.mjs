@@ -1,5 +1,5 @@
 /**
- * X6 — Which min/max structure fits which update rate? (Extension 3)
+ * X6: which min/max structure fits which update rate?
  *
  * n = 100,000 days, 50,000 operations per workload: min/max queries
  * (mixed range lengths) plus point corrections at an update share of

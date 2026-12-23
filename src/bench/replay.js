@@ -1,14 +1,10 @@
-/**
- * Apply one operation to an engine. Returns the Agg for queries, else null.
- * Shared by the X1 harness, the experiment scripts and the GUI "run workload".
- */
+/** Apply one operation to an engine. Returns the Agg for queries, otherwise null. */
 export function applyOp(engine, o) {
   switch (o.op) {
     case 'query':
       return engine.query(o.l, o.r);
     case 'minmax':
-      // The third argument tells AutoEngine that min/max is needed; every
-      // other engine ignores it and answers what its caps allow.
+      // third argument: tells Auto that min/max is needed
       return engine.query(o.l, o.r, true);
     case 'pointSet':
       engine.pointSet(o.i, o.v);

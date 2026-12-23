@@ -1,6 +1,7 @@
 /**
- * SegmentTreeEngine — lazy propagation + multi-aggregate nodes.
- * The only engine that is O(log n) for EVERY operation (Extensions 2 and 3).
+ * SegmentTreeEngine: lazy propagation + multi-aggregate nodes.
+ * The only engine that is O(log n) for every operation, including range add
+ * and min/max.
  *
  * Layout: recursive tree over slots [0, capacity - 1], node 1 is the root,
  * children of node x are 2x and 2x + 1. Each node stores, in parallel typed
@@ -20,7 +21,7 @@
  * contains active slots, because [l, r] is always inside [0, len - 1].
  *
  * Merge (left segment first): sum adds, min/max compare, and on equal
- * maxima the LEFT argmax wins -> earliest day, same rule as core/agg.js.
+ * maxima the left argmax wins -> earliest day, same rule as core/agg.js.
  *
  * Complexity (k = r - l + 1):
  *   build      O(n)
@@ -30,9 +31,6 @@
  *   rangeAdd   O(log n)   (at most 4 nodes per level)
  *   query      O(log n)   -> sum, count, min, max, argmax together
  *   toArray    O(n)
- * Trace (GUI only): with COUNTER.trace set, every visited node id is pushed
- * (pushes of a lazy tag add the two children), for the tree view.
- *
  * Memory: 2 x nextPow2(capacity) nodes x (8 + 8 + 8 + 4 + 8) = 36 bytes per node
  *         (about 9.4 MB at capacity 100,000).
  */
@@ -154,7 +152,7 @@ export class SegmentTreeEngine extends RangeEngine {
     this.S[x] = this.S[a] + this.S[b];
     this.MN[x] = this.MN[a] < this.MN[b] ? this.MN[a] : this.MN[b];
     if (this.MX[a] >= this.MX[b]) {
-      // ">=": left wins ties -> earliest index
+      // >= : left wins ties (earliest index)
       this.MX[x] = this.MX[a];
       this.AM[x] = this.AM[a];
     } else {
@@ -246,7 +244,7 @@ export class SegmentTreeEngine extends RangeEngine {
       this._qS += this.S[x];
       if (this.MN[x] < this._qMN) this._qMN = this.MN[x];
       if (this.MX[x] > this._qMX) {
-        // strict ">": an earlier (left) node keeps the tie
+        // strict > : the earlier node keeps the tie
         this._qMX = this.MX[x];
         this._qAM = this.AM[x];
       }

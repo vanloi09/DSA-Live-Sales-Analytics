@@ -1,14 +1,6 @@
 /**
- * Evidence cards: every number comes from the running engine.
- *
- *   Total revenue   Agg.sum, formatted in VND (values are thousand VND)
- *   Days covered    Agg.count
- *   Average / Min / Max (day)   Extension 3; "not supported" for sum-only engines
- *   Reference check naive answer computed OUTSIDE the timed region:
- *                   ✓ / ✗ / "skipped" (never a false ✓)
- *   Query latency   mean of a batch of repeated queries (browser timers are
- *                   coarse, about 0.1 ms)
- *   Elements touched, engine memory (typed-array byteLength), active engine
+ * Query result cards. Every number comes from the engine; the reference
+ * check is computed outside the timed region and shows ✓, ✗ or "skipped".
  */
 import { avg } from '../core/agg.js';
 

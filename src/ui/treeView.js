@@ -1,25 +1,11 @@
 /**
- * Tree view and the text update trace (any n).
- *
- * Tree view — only when capacity <= 16, so every node fits on screen:
- *   segtree  the recursive tree over slots [0, capacity - 1]. Each box shows
- *            the days it covers, its stored sum, and a "+d lazy" badge when a
- *            tag is waiting to be pushed down. Nodes visited by the LAST
- *            operation are highlighted (from COUNTER.trace), so the demo can
- *            show "query visits O(log n) nodes" and "range add stops at fully
- *            covered nodes and leaves a lazy tag".
- *            Children under a pending tag still show their OLD stored sums:
- *            that staleness is exactly what lazy propagation means.
- *   fenwick  the two BITs B1, B2 (two-BIT range-add Fenwick). Cell p is drawn
- *            as a bar over the days it covers, [p - lowbit(p) + 1, p], where
- *            lowbit(p) = p & (-p); bars of the same length share a row. Cells
- *            walked by the last operation are highlighted per tree.
- *   others   a short note (no tree to draw).
- *
- * Text trace — for every n (catalog "update trace"): the visited segment-tree
- * node ids, or the Fenwick walks "B1@3: 3 4 8 16".
- *
- * The view only READS engine arrays (S, LZ, B1, B2); it never changes them.
+ * Tree view of the last operation (drawn only when capacity <= 16) and a
+ * one-line text trace for any n.
+ *   segtree  node boxes with their sums; visited nodes are highlighted and a
+ *            pending lazy tag is shown as "+d". Children under a tag still
+ *            hold their old sums until the tag is pushed down.
+ *   fenwick  cells of B1 and B2 drawn as bars over [p - lowbit(p) + 1, p].
+ * The view only reads the engine arrays.
  */
 const SVG = 'http://www.w3.org/2000/svg';
 const fmt = new Intl.NumberFormat('en-US');
@@ -193,7 +179,7 @@ export function traceText(engineId, trace, maxItems = 24) {
     }
     const cells = parts.reduce((s, p) => s + p.cells.length, 0);
     const text = parts.map((p) => `${p.name}: ${p.cells.join(' ')}`).join(' · ');
-    return `${cells} cells — ${text.length > 160 ? `${text.slice(0, 160)} …` : text}`;
+    return `${cells} cells: ${text.length > 160 ? `${text.slice(0, 160)} …` : text}`;
   }
   return '';
 }

@@ -1,9 +1,8 @@
 /**
- * X4 phase-length sweep (Dec 9). One rebuild at n = 100k costs 3–7 ms, and
- * a 25,000-op phase costs only 2–20 ms, so whether switching pays depends
- * on how long a phase lasts (challenges log, Dec 6). This runs
- * scripts/run-x4.mjs for several phase lengths, each in its own Node
- * process (fresh JIT and heap), and merges the summaries.
+ * X4 phase-length sweep. One rebuild at n = 100k costs 3–7 ms while a
+ * 25,000-op phase costs only 2–20 ms, so whether switching pays depends on
+ * the phase length. Runs run-x4.mjs for several lengths, each in its own
+ * Node process, and merges the summaries.
  *
  * Output: results/x4-p<per>.csv (+ -phases, -switches) for each length and
  *         results/x4-sweep.csv = all summaries with an ops_per_phase column.

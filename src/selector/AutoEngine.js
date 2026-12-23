@@ -1,41 +1,24 @@
 /**
- * AutoEngine — Extension 1: an adaptive engine selector that is itself a
- * RangeEngine, so the GUI, X1 and the experiments use it like any engine.
+ * AutoEngine: adaptive engine selector. It is itself a RangeEngine, so the
+ * GUI, the tests and the experiments use it like any other engine.
  *
- * It wraps one ACTIVE core engine (naive, prefix, fenwick or segtree) and
- * forwards every call to it. After each operation it records
- * (kind, k, tail) in a WorkloadMonitor (O(1)). Every `checkEvery` = W/10
- * operations it asks SwitchPolicy.decide() whether another engine would be
- * cheaper on the last W operations; a switch is a synchronous O(n) rebuild:
- *     values = active.toArray();  next.build(values, active.capacity)
+ * It wraps one active engine (naive, prefix, fenwick or segtree) and
+ * forwards every call. Each operation is recorded in a WorkloadMonitor;
+ * every checkEvery = W/10 operations SwitchPolicy.decide() is asked whether
+ * another engine is cheaper on the last W operations. A switch is a Θ(n)
+ * rebuild: next.build(active.toArray()).
  *
- * Capability rule: a min/max query reaching an engine that keeps sums only
- * (prefix, fenwick) forces an immediate switch to the cheapest engine that
- * can answer it, BEFORE the query runs, so Auto never returns a wrong or
- * missing min/max.
+ * Capability rule: a min/max query on a sum-only engine (prefix, fenwick)
+ * forces a switch before the query runs, so Auto never returns a missing
+ * min/max.
  *
- * Short-range routing (Dec 6): a min/max query with k <= cutoff(n) is
- * recorded as "minmaxShort". If the active engine keeps a live value array
- * (prefix), Auto answers it with active.scan(l, r) in O(k) instead of
- * switching. Long min/max queries still trigger the capability rule. The
- * cutoff is recomputed at every check from the cost model (it grows with
- * log n). Sum queries are routed the same way whenever a scan is predicted
- * cheaper than the active engine's own query (never for prefix, whose
- * query is O(1)). Routing can be turned off ({ routing: false }) for the
- * X4 ablation.
+ * Short-range routing: a min/max query with k <= cutoff(n) is answered on
+ * prefix by scanning its value array, O(k), instead of switching. Can be
+ * turned off with { routing: false }.
  *
- * Capability filter: at every check, candidates that cannot answer some
- * kind in the window are removed (priced +Infinity); the log lists them
- * with the missing kinds.
- *
- * Every switch is logged with: operation index, from -> to, reason, the
- * window statistics, predicted ns/op of every candidate, predicted saving,
- * rebuild time measured, and the measured mean ns/op before the switch and
- * (once 5W more operations have run, or at flushLog()) after it.
- *
- * Complexity per operation: the active engine's cost + O(1) monitor work;
- * every W/10 operations an O(1) decision; a switch costs O(n).
- * Memory: the active engine + the monitor (about 34 KB at W = 2,000).
+ * Each switch is logged (reason, window statistics, predicted costs,
+ * measured rebuild time, measured ns/op before and after).
+ * Per operation: active engine cost + O(1); a switch costs Θ(n).
  */
 import { RangeEngine } from '../engines/RangeEngine.js';
 import { checkIndex } from '../core/validate.js';
@@ -57,9 +40,7 @@ export class AutoEngine extends RangeEngine {
    * @param {number} [o.checkEvery]    default W / 10
    * @param {CostModel} [o.model]      default: CostModel.defaults() (deterministic)
    * @param {object} [o.policy]        overrides for SwitchPolicy.DEFAULT_POLICY
-   * @param {number} [o.measureOps]    ops used for measured ns/op before/after a switch
-   *                                   (default 5W: one 2,000-op window lasts ~0.2 ms, so a
-   *                                   single GC pause or JIT warm-up would dominate it)
+   * @param {number} [o.measureOps]    ops used for measured ns/op before/after a switch (default 5W)
    * @param {(entry) => void} [o.onSwitch]
    * @param {boolean} [o.routing=true] short-range routing on / off
    */
@@ -92,8 +73,7 @@ export class AutoEngine extends RangeEngine {
     this.log = [];
   }
 
-  // len / capacity / grows live in the active engine. The base constructor
-  // assigns them once; the setters ignore that.
+  // len / capacity / grows come from the active engine
   get len() {
     return this.active ? this.active.len : 0;
   }
@@ -118,7 +98,7 @@ export class AutoEngine extends RangeEngine {
     this.periodStart = now();
     this.beatenSince = null; // op index since which the active engine has been clearly beaten
     this.routed = 0; // queries answered by a short-range scan
-    this.lastRouted = false; // was the latest query routed? (GUI evidence)
+    this.lastRouted = false; // was the latest query routed?
     this.pausedAt = null;
     this._updateCutoffs();
     return this;
@@ -126,7 +106,7 @@ export class AutoEngine extends RangeEngine {
 
   // ---------- RangeEngine contract ----------
   pointGet(i) {
-    return this.active.pointGet(i); // a read of one slot, not a workload operation
+    return this.active.pointGet(i); // not recorded as a workload operation
   }
 
   pointSet(i, v) {
@@ -199,10 +179,7 @@ export class AutoEngine extends RangeEngine {
     if (++this.sinceCheck >= this.checkEvery) this._check();
   }
 
-  /**
-   * Stop counting wall time as operation time (the GUI calls this while it
-   * waits for the user or redraws between chunks of a workload).
-   */
+  /** Stop counting wall time as operation time (GUI idle / redraw). */
   pause() {
     if (this.pausedAt === null) this.pausedAt = now();
   }
@@ -228,11 +205,9 @@ export class AutoEngine extends RangeEngine {
     const snapshot = this.monitor.snapshot();
     const ctx = { current: this.active.id, candidates: this.candidates, snapshot, n: this.len, model: this.model };
 
-    // Regime age: for how many ops has the ACTIVE engine been clearly beaten
-    // (by at least minGain) by some candidate? Measuring the age of one
-    // particular winner instead is fragile: when two alternatives are close
-    // (prefix 54 vs Fenwick 58 ns/op on long sums) the winner flips from
-    // check to check and the age never grows (found by X4, Dec 6).
+    // Regime age: how long the active engine has been clearly beaten by some
+    // candidate. Tracking one particular winner does not work when two
+    // alternatives are close (the winner flips and the age never grows).
     const { costs, best } = rank(ctx);
     const minGain = this.policy.minGain ?? DEFAULT_POLICY.minGain;
     const beaten = best !== this.active.id && costs[best] <= (1 - minGain) * costs[this.active.id];
@@ -249,10 +224,10 @@ export class AutoEngine extends RangeEngine {
     this.lastDecision = d;
     if (d.action === 'switch') this._switchTo(d.to, d);
     this._updateCutoffs();
-    this.periodStart = now(); // the rebuild is timed separately, not as op time
+    this.periodStart = now(); // rebuild time is not counted as op time
   }
 
-  /** Switch BEFORE an operation the active engine cannot do. */
+  /** Switch before an operation the active engine cannot do. */
   _ensure(kind, l, r) {
     if (WORK[this.active.id][kind] !== null) return;
     const snap = this.monitor.snapshot();
@@ -300,7 +275,7 @@ export class AutoEngine extends RangeEngine {
       window: describeSnapshot(snap),
       share: snap.share,
       predictedNs: d.costs, // ns/op of every candidate on the window
-      filtered: d.filtered ?? [], // capability filter: [{ id, missing: [kinds] }]
+      filtered: d.filtered ?? [], // [{ id, missing: [kinds] }]
       cutoff: this.cutoff,
       routedSoFar: this.routed,
       predictedGainNsPerOp: d.gainPerOp,

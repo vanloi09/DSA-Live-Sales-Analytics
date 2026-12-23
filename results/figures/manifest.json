@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T12:45:11.146Z",
+  "generated": "2026-12-23T05:01:56.690Z",
   "figures": [
     {
       "name": "x2-latency",
@@ -24,28 +24,28 @@
     },
     {
       "name": "x3-crossover",
-      "caption": "X3: total time per 100,000 operations across update share and range length. Prefix sums win only when updates are rare; naive wins only for short ranges or near-pure updates; the Fenwick trees are within a few ms of the best everywhere. Auto ends on a sensible engine in every cell but carries its start-up cost (it begins on the segment tree).",
+      "caption": "X3: total time per 100,000 operations across update share and range length. Prefix sums never win at n = 100,000: even 1 % corrections cost more than their O(1) queries save. Naive wins short ranges with at least 50 % updates and medium ranges at 99 %; the one-tree Fenwick wins the other 11 of 15 cells, and the Fenwick trees are within a few ms of the best everywhere. Auto ends on a sensible engine in every cell but carries its start-up cost (it begins on the segment tree).",
       "sources": [
         "x3"
       ]
     },
     {
       "name": "x4-strategies",
-      "caption": "X4: total time of each strategy on the two phased workloads (25,000 ops per phase). Regret = Auto − oracle. A wrong fixed choice (naive) costs 60–120× the oracle and two of the four core engines cannot run the stream at all. At this phase length one O(n) rebuild (3–7 ms) is a large share of a phase, so Auto vs fixed segtree is close and can flip between runs (dashboard especially); the phase-length sweep (x4-sweep) shows Auto pulling ahead as phases get longer.",
+      "caption": "X4: total time of each strategy on the two phased workloads (25,000 ops per phase). Regret = Auto − oracle. A wrong fixed choice (naive) costs 65–120× the oracle and two of the four core engines cannot run the stream at all. At this phase length one Θ(n) rebuild (3–7 ms into prefix sums or Fenwick, 5–18 ms into the segment tree) is a large share of a phase, so Auto vs fixed segtree is close and can flip between runs (dashboard especially); the phase-length sweep (x4-sweep) shows Auto pulling ahead as phases get longer.",
       "sources": [
         "x4"
       ]
     },
     {
       "name": "x4-sweep",
-      "caption": "X4 phase-length sweep: each strategy's total time divided by the offline oracle's. A rebuild costs a fixed 3–7 ms, so with short phases switching barely pays; as phases grow, the rebuilds are amortised and Auto approaches the oracle while fixed segtree does not.",
+      "caption": "X4 phase-length sweep: each strategy's total time divided by the offline oracle's. A rebuild costs 3–18 ms whatever the phase length, so with short phases switching barely pays; as phases grow, the rebuilds are amortised and Auto approaches the oracle while fixed segtree does not.",
       "sources": [
         "x4-sweep"
       ]
     },
     {
       "name": "x5-rangeadd",
-      "caption": "X5: one range add of width k. The lazy segment tree and the two-BIT Fenwick stay flat (O(log n)) for every k; the naive loop grows with k and crosses them around k ≈ 10³; prefix sums and the sparse table pay O(n) even for k = 1. At k = n the segment tree only tags the root.",
+      "caption": "X5: one range add of width k. The lazy segment tree and the two-BIT Fenwick stay flat (O(log n)) for every k; the naive loop grows with k and passes the two-BIT Fenwick near k ≈ 300 and the segment tree between k = 1,000 and 3,162; prefix sums and the sparse table pay O(n) even for k = 1. At k = n the segment tree only tags the root.",
       "sources": [
         "x5"
       ]

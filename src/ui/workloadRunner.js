@@ -1,20 +1,8 @@
 /**
- * Workload runner for demo step 4: replay an operation stream
- * on Auto and on one fixed engine side by side, in batches, without
- * freezing the page.
- *
- * Per batch of B operations:
- *   1. auto.resume(); time the batch on Auto; auto.pause()
- *      (pause/resume keep the redraw time between batches out of Auto's own
- *      measured ns/op in the selector log)
- *   2. time the same batch on the fixed engine
- *   3. outside timing: replay the batch on the naive reference and compare
- *      every query whose range is at most CHECK_K days long (longer ones are
- *      counted as "skipped", never as a pass)
- * After every chunk of batches the runner yields to the browser
- * (setTimeout 0) and calls onProgress so the cost chart grows live.
- *
- * Counting is switched off during the run (timing mode).
+ * Replays an operation stream on Auto and one fixed engine in batches,
+ * yielding to the browser between chunks so the page stays responsive.
+ * Each batch is checked against the naive reference outside timing;
+ * queries longer than CHECK_K days are counted as skipped, not as passed.
  */
 import { applyOp, compareAgg } from '../bench/replay.js';
 import { setCounting, COUNTER } from '../core/counter.js';
@@ -61,7 +49,7 @@ export function runWorkload({ auto, fixed, reference, ops, batch = 500, frameMs 
             fMs = performance.now() - t0;
           }
 
-          // reference check, untimed
+          // reference check (not timed)
           for (let j = k; j < end; j++) {
             const o = ops[j];
             if (o.op === 'query' || o.op === 'minmax') {

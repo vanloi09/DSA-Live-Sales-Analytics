@@ -1,6 +1,4 @@
-/**
- * Dec 7: update trace for the GUI (COUNTER.trace) and its text form.
- */
+/** Update trace (COUNTER.trace) and its text form. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { COUNTER, startTrace, stopTrace, setCounting } from '../../src/core/counter.js';

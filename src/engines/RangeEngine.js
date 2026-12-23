@@ -1,26 +1,20 @@
 /**
- * RangeEngine — the contract every engine implements.
+ * RangeEngine: the interface every engine implements.
  *
- * Design rule (proposal review, fix #1): each engine OWNS its data.
- * There is no shared raw array, because keeping one current on
- * rangeAdd(l, r, delta) would cost O(k) and cancel lazy propagation.
- * When the adaptive selector switches engines it calls toArray() on the
- * old engine (O(n)) and build() on the new one (O(n)).
+ * Each engine owns its data; there is no shared raw array, because keeping
+ * one up to date on rangeAdd would cost O(k) and cancel lazy propagation.
+ * Switching engines = toArray() on the old one + build() on the new one, O(n).
  *
- * All indexes are 0-based, ranges are inclusive [l, r].
- *
- * Capacity is pre-allocated. append() on a full engine doubles capacity
- * and rebuilds in O(n), so appends are amortised O(1) extra.
+ * Indexes are 0-based and ranges inclusive [l, r]. When append() finds the
+ * engine full, capacity doubles and the engine is rebuilt (amortised O(1)).
  */
 import { checkIndex, checkRange, checkValue } from '../core/validate.js';
 
 export class RangeEngine {
   /**
-   * What the engine can answer. Subclasses override.
-   * liveArray: the engine keeps every current value in a plain array, so
-   * scan(l, r) is a valid O(k) answer (short-range routing, Extension 1).
-   * The segment tree is NOT live (pending lazy tags), nor are the Fenwick
-   * trees (they store block sums) — proposal review fix #3.
+   * What the engine supports. liveArray = all current values are kept in a
+   * plain array, so scan(l, r) is valid. Not true for the segment tree
+   * (pending lazy tags) or the Fenwick trees (they store partial sums).
    */
   static caps = { sum: true, minmax: false, rangeAdd: false, liveArray: false };
 
@@ -65,7 +59,7 @@ export class RangeEngine {
     throw new Error(`${this.id}.append() not implemented`);
   }
 
-  /** Add delta to every slot in [l, r] (Extension 2). */
+  /** Add delta to every slot in [l, r]. */
   rangeAdd(l, r, delta) {
     throw new Error(`${this.id} does not support rangeAdd`);
   }

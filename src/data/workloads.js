@@ -1,16 +1,12 @@
 /**
- * Seeded operation streams (the data the experiments really depend on).
- *
- * An operation is a plain object, 0-based, inclusive ranges:
- *   { op: 'query',    l, r }          sum (+ count) query
- *   { op: 'minmax',   l, r }          min/max query (Extension 3)
+ * Seeded operation streams. Operations are plain objects (0-based, inclusive):
+ *   { op: 'query',    l, r }          sum (+ count)
+ *   { op: 'minmax',   l, r }          min/max query
  *   { op: 'pointSet', i, v }
  *   { op: 'append',   v }
- *   { op: 'rangeAdd', l, r, delta }   (Extension 2)
- *
- * The generator tracks the active length, so appends make later ranges
- * longer exactly as they would in the GUI. Every stream can be saved as
- * JSON ({ meta, ops }) and replayed in the browser or in Node.
+ *   { op: 'rangeAdd', l, r, delta }
+ * The generator tracks the current length, so appends make later ranges
+ * longer. Streams can be saved as JSON and replayed in Node or the browser.
  */
 import { mulberry32, randInt } from '../core/rng.js';
 
@@ -154,13 +150,10 @@ export function toWorkloadJSON(meta, ops) {
 }
 
 /**
- * X4 workloads (Extension 1): 4 phases each, every phase `count` ops.
- *
- * phases4    the proposal's X4: read-heavy -> update-heavy -> range-add
- *            burst -> min/max browsing (also the Dec 5 selector demo)
- * dashboard  Dec 6 routing workload: long revenue sums with a few SHORT
- *            min/max widgets ("best day this week"), a correction burst,
- *            the dashboard again, then deep min/max analysis on long ranges
+ * X4 workloads, 4 phases of `count` ops each.
+ * phases4    read-heavy -> update-heavy -> range-add burst -> min/max browsing
+ * dashboard  long sums with a few short min/max look-ups, a correction burst,
+ *            the dashboard again, then min/max analysis on long ranges
  */
 export const X4_WORKLOADS = {
   phases4: (count) => [
@@ -178,8 +171,7 @@ export const X4_WORKLOADS = {
 };
 
 /**
- * GUI demo step 4 (catalog): one read-heavy then one update-heavy phase.
- * The GUI uses 2 x 50,000 ops: with 20,000-op phases a switch barely repays
- * its O(n) rebuild (see X4), so the cost difference would not be visible.
+ * GUI demo step 4: read-heavy then update-heavy. Phases of 50,000 ops are
+ * used because shorter phases barely repay a rebuild (see X4).
  */
 export const DEMO_STEP4 = (count) => X4_WORKLOADS.phases4(count).slice(0, 2);

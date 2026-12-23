@@ -1,20 +1,13 @@
 /**
- * WorkloadMonitor — sliding window over the last W operations.
+ * WorkloadMonitor: sliding window over the last W operations.
  *
- * Idea: a circular buffer stores, for each of the last W operations,
- *   kind  (query, minmax, minmaxShort, pointSet, append, rangeAdd)
- *         minmaxShort = a min/max query with k <= the routing cutoff
- *         (Dec 6). It is a property of the WORKLOAD, not of the engine, so
- *         every candidate is priced on the same window.
- *   k     range length (1 for point operations)
- *   tail  slots after the edit position (len - i or len - l): what a
- *         prefix-sum update has to shift
- * Running totals per kind (count, sum of k, sum of tail) are updated on
- * every record: add the new entry, subtract the evicted one. So the
- * window statistics are always ready in O(1); nothing is rescanned.
+ * A circular buffer stores kind, range length k and tail (slots after the
+ * edit position) of each operation. Running totals per kind are updated on
+ * every record (add the new entry, subtract the evicted one), so the window
+ * statistics are available in O(1) without rescanning.
+ * minmaxShort = a min/max query with k <= the routing cutoff.
  *
- * Complexity: record O(1), snapshot O(number of kinds) = O(1).
- * Memory: W x (1 + 8 + 8) bytes, about 34 KB for W = 2,000.
+ * record O(1), snapshot O(1). Memory: W x 17 bytes (~34 KB for W = 2,000).
  */
 export const KINDS = ['query', 'minmax', 'minmaxShort', 'pointSet', 'append', 'rangeAdd'];
 const KIND_ID = Object.fromEntries(KINDS.map((k, i) => [k, i]));

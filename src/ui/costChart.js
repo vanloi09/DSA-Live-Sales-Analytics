@@ -1,35 +1,22 @@
 /**
- * CostChart: live cost of the replayed workload.
- *
- * x = operation index, y = mean ns per operation of each BATCH (log scale).
- * Browsers round performance.now() to about 0.1 ms, so single operations
- * cannot be timed: every point is one batch of B operations, and the
- * summary reports the "p95 of batch means", not a per-op p95.
- *
- * Drawn:
- *   - one tinted band per workload phase, named at the top
- *   - the gap between the fixed engine and Auto, filled green where Auto is
- *     cheaper and red where it is dearer (same batch on both engines, so the
- *     two points of one x are directly comparable)
- *   - the fixed engine as a thin grey line, Auto as a thick teal line, both
- *     labelled at their right end instead of in a separate legend
- *   - every Auto switch as a dashed marker with a "from → to" tag. A batch
- *     that contains a switch includes its O(n) rebuild, so the switch shows
- *     up as a spike on the Auto line: the cost the switch rule has to repay.
+ * Live cost chart for the workload replay: mean ns/op per batch (log scale)
+ * for Auto and the fixed engine, phase bands and switch markers.
+ * Browser timers are rounded to ~0.1 ms, so points are batch means, not
+ * single operations. A switch shows up as a spike (the Θ(n) rebuild).
  */
+import { appFont } from './font.js';
 const PAD = { left: 60, right: 96, top: 44, bottom: 34 };
-const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 const COLORS = {
-  auto: '#0e6b66',
-  fixed: '#9a9286',
-  grid: '#ebe5d8',
-  axis: '#858d8f',
-  ink: '#1f2a2e',
-  switch: '#c4572e',
-  saved: 'rgba(47, 125, 79, 0.16)',
-  lost: 'rgba(179, 38, 30, 0.16)',
-  band: ['rgba(14, 107, 102, 0.055)', 'rgba(184, 134, 11, 0.06)'],
-  paper: '#fffdf9',
+  auto: '#2e5bba',
+  fixed: '#8a96a3',
+  grid: '#e4e8ed',
+  axis: '#7b8794',
+  ink: '#1d2733',
+  switch: '#e07b39',
+  saved: 'rgba(35, 133, 74, 0.16)',
+  lost: 'rgba(192, 57, 43, 0.16)',
+  band: ['rgba(46, 91, 186, 0.05)', 'rgba(31, 58, 95, 0.03)'],
+  paper: '#ffffff',
 };
 
 export class CostChart {
@@ -88,8 +75,8 @@ export class CostChart {
     if (hi <= lo) hi = lo * 10;
     const y = (ns) => PAD.top + H - ((Math.log10(Math.max(ns, lo)) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo))) * H;
 
-    // phase bands, named in small caps along the top
-    ctx.font = `600 10.5px ${FONT}`;
+    // phase bands, named along the top
+    ctx.font = `600 10.5px ${appFont()}`;
     ctx.textBaseline = 'alphabetic';
     this.phases.forEach((p, i) => {
       const x1 = x(p.start);
@@ -98,11 +85,11 @@ export class CostChart {
       ctx.fillRect(x1, PAD.top, x2 - x1, H);
       ctx.fillStyle = COLORS.axis;
       ctx.textAlign = 'left';
-      ctx.fillText(`${String(i + 1).padStart(2, '0')}  ${p.name.toUpperCase()}`, x1 + 6, PAD.top - 8);
+      ctx.fillText(`Phase ${i + 1}: ${p.name}`, x1 + 6, PAD.top - 8);
     });
 
-    // decade grid + labels; unit written once, horizontally, above the axis
-    ctx.font = `11px ${FONT}`;
+    // decade grid + labels
+    ctx.font = `11px ${appFont()}`;
     ctx.textAlign = 'right';
     for (let v = lo; v <= hi * 1.001; v *= 10) {
       const yy = Math.round(y(v)) + 0.5;
@@ -125,11 +112,11 @@ export class CostChart {
     ctx.textAlign = 'right';
     ctx.fillText(new Intl.NumberFormat('en-US').format(this.totalOps), PAD.left + W, cssH - 18);
 
-    // empty state: say what to do instead of showing a blank axis
+    // empty state
     if (!this.series.auto.length && !this.series.fixed.length) {
       ctx.fillStyle = COLORS.axis;
       ctx.textAlign = 'center';
-      ctx.font = `13px ${FONT}`;
+      ctx.font = `13px ${appFont()}`;
       ctx.fillText('No run yet. Choose a workload and press "Run on 100,000 days".', PAD.left + W / 2, PAD.top + H / 2);
       return;
     }
@@ -167,7 +154,7 @@ export class CostChart {
     }
 
     // labels at the right end of each line, nudged apart
-    ctx.font = `600 11.5px ${FONT}`;
+    ctx.font = `600 11.5px ${appFont()}`;
     ctx.textAlign = 'left';
     ends.sort((a, b) => a.y - b.y);
     if (ends.length === 2 && ends[1].y - ends[0].y < 16) {
@@ -184,7 +171,7 @@ export class CostChart {
     }
 
     // switch markers: dashed rule, dot on the spike, and a tag
-    ctx.font = `600 10.5px ${FONT}`;
+    ctx.font = `600 10.5px ${appFont()}`;
     this.switches.forEach((sw, i) => {
       const xx = Math.round(x(sw.op)) + 0.5;
       ctx.strokeStyle = COLORS.switch;

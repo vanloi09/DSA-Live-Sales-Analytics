@@ -1,22 +1,10 @@
 /**
- * Shared measurement helpers for the experiment scripts X2, X3, X5, X6
- * (Dec 8). No DOM and no node:fs here, so the module also loads in the
- * browser; the scripts in scripts/ do the file writing.
- *
- * Three kinds of pass, always on a FRESH engine built from the same values:
- *   timePerOp()   one hrtime read before and after every op -> per-op ns,
- *                 used for mean / median / p95 by op kind. Includes the
- *                 timer's own cost (see timerOverheadNs()).
- *   timeWall()    one clock read around the whole stream (checked every
- *                 256 ops for the budget) -> total ms with no per-op timer
- *                 inside. Used for "total time per 100k ops" (X3, X6).
- *   countTouched() COUNTER on, no clock -> elements touched per op kind
- *                 (hardware-independent, review fix #15).
- *
- * Budget: a pass stops early when it has spent `budgetMs`, so one slow
- * engine (naive on 1M days, sparse table under updates) cannot stall the
- * whole experiment. The number of ops actually run is returned and written
- * to the CSV; totals are then extrapolated and flagged.
+ * Measurement helpers for the experiment scripts.
+ *   timePerOp()     per-op ns (mean / median / p95 by op kind)
+ *   timeWall()      total time of a stream, no per-op timer inside
+ *   countTouched()  elements touched per op kind (counter on, no clock)
+ * Every pass uses a new engine built from the same values. A pass stops
+ * when it exceeds budgetMs; the number of ops actually run is returned.
  */
 import { applyOp } from './replay.js';
 import { nowNs } from './timer.js';

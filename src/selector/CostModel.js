@@ -1,9 +1,8 @@
 /**
- * CostModel — predicted nanoseconds per operation for each engine.
+ * CostModel: predicted ns per operation for each engine.
  *
- * Each (engine, kind) pair has a WORK formula taken from the engine's
- * complexity (n = active length, k = range length, t = tail = slots after
- * the edit position):
+ * Work per (engine, kind), from the engine's complexity
+ * (n = length, k = range length, t = slots after the edit position):
  *
  *              query   minmax   minmaxShort  pointSet   append   rangeAdd
  *   naive      k       k        k            1          1        k
@@ -11,34 +10,22 @@
  *   fenwick    log n   —        —            log n      log n    log n
  *   segtree    log n   log n    log n        log n      log n    log n
  *
- * and a calibrated line   ns = fixed + perUnit x work.
- * "—" means the engine cannot answer that kind (capability filter):
- * its predicted cost is +Infinity whenever that kind is in the window,
- * so the engine is filtered out of the candidate set for that window.
+ * Predicted cost: ns = fixed + perUnit x work. "—" = not supported, cost
+ * +Infinity, so the engine is filtered out while that kind is in the window.
  *
- * Short-range routing (Dec 6): a min/max query with k <= cutoff(n) is the
- * kind "minmaxShort". Engines with a live value array (naive, prefix)
- * answer it by an O(k) scan, so prefix is NOT filtered out by a few short
- * min/max look-ups. The segment tree still uses its tree (pending lazy
- * tags make its leaves stale) and Fenwick keeps no values at all (review
- * fix #3). cutoff(n) is calibrated, not fixed: the largest k for which a
- * scan is no slower than the cheapest indexed min/max query at size n:
- *     cutoff(n) = max k such that scanFixed + scanPerUnit x k <= cost_segtree_minmax(n)
+ * minmaxShort: a min/max query with k <= cutoff(n). prefix answers it by
+ * scanning a[], so a few short min/max look-ups do not force a switch.
+ * cutoff(n) = largest k with scanFixed + scanPerUnit x k <= segtree minmax cost
  * (about 340 at n = 100,000 with the default constants).
  *
- * Because every formula is linear in k and t, the mean cost over the window
- * equals the cost at the window's mean k and mean t, so the monitor only
- * has to keep sums (see WorkloadMonitor).
+ * All formulas are linear in k and t, so the mean cost over the window equals
+ * the cost at the mean k and t; the monitor only needs running sums.
  *
- * Switching cost: old.toArray() + new.build(), both O(n):
- *   rebuild ns = (toArrayPerElem[old] + buildPerElem[new]) x n
+ * Rebuild (switch) cost = (toArrayPerElem[old] + buildPerElem[new]) x n.
  *
- * calibrate() measures the constants on the current machine with a short
- * micro-benchmark (about 0.35 s in Node with the defaults).
- * Cache matters: a small repeated batch on n = 32,768 stays in the CPU cache
- * and under-predicts large-n costs by 2-5x. For experiments, calibrate at
- * the target size with a larger distinct batch: calibrate({ n, batch: 2048 }). DEFAULT_COEFFS are rounded values from one
- * Node 22 run, used by tests so that decisions are deterministic.
+ * calibrate() measures the constants on the current machine. DEFAULT_COEFFS
+ * are rounded values from one Node 22 run, used by the tests so that
+ * decisions are deterministic.
  */
 import { NaiveEngine } from '../engines/NaiveEngine.js';
 import { PrefixSumEngine } from '../engines/PrefixSumEngine.js';
@@ -48,7 +35,7 @@ import { mulberry32, randInt } from '../core/rng.js';
 import { COUNTER } from '../core/counter.js';
 import { KINDS } from './WorkloadMonitor.js';
 
-/** The four core engines the selector chooses between (Dec 5). */
+/** The four engines the selector chooses between. */
 export const CORE_ENGINES = {
   naive: NaiveEngine,
   prefix: PrefixSumEngine,
@@ -69,9 +56,7 @@ export const WORK = {
 };
 
 /**
- * Default constants (ns), rounded from calibrate() on Node 22, n = 32,768
- * (three runs agreed within about 10%). pointSet entries re-measured on
- * Dec 6 after the repeated-batch fix (prefix was 0.07 ns/slot, Fenwick 1.05).
+ * Default constants (ns) from calibrate() on Node 22, n = 32,768.
  * [fixed, perUnit] per kind; rebuild constants are ns per element.
  */
 export const DEFAULT_COEFFS = Object.freeze({
@@ -103,17 +88,16 @@ export class CostModel {
   }
 
   /**
-   * Routing cutoff for min/max queries at size n (see header):
-   * the largest k for which a scan on a live-array engine that is not naive
-   * (prefix) costs no more than the cheapest indexed min/max query. Clamped
-   * to [1, maxCutoff]; 0 when no such candidate exists (nothing to route).
+   * Routing cutoff for min/max queries at size n: largest k for which a scan
+   * on prefix costs no more than the cheapest indexed min/max query.
+   * Clamped to [1, maxCutoff]; 0 if there is nothing to route.
    */
   shortCutoff(n, candidates = Object.keys(CORE_ENGINES), maxCutoff = 4096) {
     let indexed = Infinity;
     let scanFixed = Infinity;
     let scanPer = Infinity;
     for (const id of candidates) {
-      if (id === 'naive') continue; // its min/max query already IS the scan; nothing to route
+      if (id === 'naive') continue; // its query is already a scan
       if (CORE_ENGINES[id].caps.liveArray) {
         const c = this.coeffs[id].minmaxShort;
         if (c && c[1] < scanPer) [scanFixed, scanPer] = c;
@@ -122,7 +106,7 @@ export class CostModel {
       }
     }
     if (!Number.isFinite(scanPer)) return 0;
-    if (!Number.isFinite(indexed)) return maxCutoff; // nothing indexed can do min/max: scanning is the only way
+    if (!Number.isFinite(indexed)) return maxCutoff; // no indexed min/max available
     if (scanPer <= 0) return maxCutoff;
     return Math.max(1, Math.min(maxCutoff, Math.floor((indexed - scanFixed) / scanPer)));
   }
@@ -140,7 +124,7 @@ export class CostModel {
     return Math.max(0, Math.floor((own - fixed) / per));
   }
 
-  /** Predicted ns for ONE operation of `kind`. */
+  /** Predicted ns for one operation of `kind`. */
   opCost(engine, kind, n, k, t) {
     const f = WORK[engine][kind];
     if (f === null) return Infinity;
@@ -171,11 +155,8 @@ export class CostModel {
    * Micro-benchmark the four core engines and fit the constants.
    * Linear kinds (naive scans, prefix shifts) get a two-point fit
    * (small vs large work); constant / log kinds get perUnit = time / work.
-   * Each measurement is the best of `rounds` batches after a warm-up batch.
-   *
-   * @param {object} [o]
-   * A whole warm-up pass runs first and is thrown away, so the JIT has
-   * compiled every engine method before anything is timed.
+   * Each measurement is the best of `rounds` batches. A full warm-up pass
+   * runs first and is discarded so the JIT has compiled every method.
    *
    * @param {object} [o]
    * @param {number} [o.n=32768] structure size used for the benchmark
@@ -208,9 +189,8 @@ function calibratePass({ n, batch, rounds, minMs, now }) {
           const l = randInt(rng, 0, n - k);
           return { op: 'query', l, r: l + k - 1 };
         });
-        // Pairs (i, v) then (i, v + 1): repeating the batch must CHANGE values,
-        // otherwise every pointSet after the first pass has delta = 0 and
-        // prefix / Fenwick take their O(1) early exit (bug found by X4, Dec 6).
+        // pairs (i, v), (i, v + 1): a repeated batch must still change values,
+        // otherwise prefix / Fenwick hit their delta = 0 early exit
         const sets = (lo, hi) => {
           const ops = [];
           while (ops.length < batch) {
@@ -230,7 +210,7 @@ function calibratePass({ n, batch, rounds, minMs, now }) {
         // ---- query / minmax ----
         if (id === 'naive') {
           const k1 = 8;
-          const k2 = Math.min(n >> 2, 8192); // enough for the slope, keeps calibration fast
+          const k2 = Math.min(n >> 2, 8192);
           c.query = fit(k1, ns(queries(k1)), k2, ns(queries(k2)));
           c.minmax = c.query;
         } else {
@@ -323,11 +303,8 @@ function runOps(e, ops) {
 }
 
 /**
- * Best-of-rounds mean ns per op. Each round repeats the batch until it lasts
- * at least minMs. Repeating is safe only if a repeat does the same WORK:
- * queries are read-only; point sets come in pairs (v, v + 1) so every
- * repeat changes the value (a repeated identical set would be a no-op);
- * range-add batches alternate +1 / -1 (even length).
+ * Best-of-rounds mean ns per op; each round repeats the batch until it lasts
+ * at least minMs (batches are built so that a repeat does the same work).
  */
 function bestNs(e, ops, rounds, now, minMs) {
   runOps(e, ops); // warm-up batch

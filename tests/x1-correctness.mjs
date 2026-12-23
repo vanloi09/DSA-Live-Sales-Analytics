@@ -1,5 +1,5 @@
 /**
- * X1 — Are all engines exact?
+ * X1: are all engines exact?
  *
  * 1. Hand-written edge cases (tests/edgeCases.js) on every engine.
  * 2. A seeded random stream of mixed operations replayed on every engine and
@@ -81,8 +81,7 @@ for (let k = 0; k < ops.length; k++) {
   const want = applyOp(ref, o);
   for (const x of engines) {
     if (!supports(x.e, o)) {
-      // Keep data identical: an unsupported update would desync the engine.
-      // (Every registered engine supports every update kind; this guards new ones.)
+      // skip unsupported updates so the data stays identical
       if (o.op === 'rangeAdd') throw new Error(`${x.id} cannot replay rangeAdd`);
       continue;
     }

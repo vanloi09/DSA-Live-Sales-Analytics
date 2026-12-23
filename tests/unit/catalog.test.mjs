@@ -1,5 +1,5 @@
 /**
- * Catalog and demo examples, run on every registered engine.
+ * Worked examples from the topic description, run on every engine.
  * Run: npm test   (or: node --test tests/unit/)
  */
 import { test } from 'node:test';
@@ -28,7 +28,7 @@ for (const [id, Engine] of Object.entries(ENGINES)) {
     assert.equal(e.query(1, 3).sum, 18);
     e.pointSet(2, 10);
     assert.equal(e.query(1, 3).sum, 22);
-    assert.equal(e.query(0, 3).sum, 24); // root of the catalog's segment-tree view
+    assert.equal(e.query(0, 3).sum, 24); // root of the example segment tree
   });
 
   if (Engine.caps.rangeAdd) {

@@ -1,15 +1,6 @@
 /**
- * Selector log: every Auto switch with
- *   when (operation, phase), from → to, the reason in words,
- *   the window statistics that drove it,
- *   which candidates the capability filter removed,
- *   predicted ns/op of every candidate,
- *   predicted vs MEASURED gain per op (measured = mean ns/op over up to 5W
- *   ops before the switch minus the same after it), and the saving over the
- *   horizon, predicted vs measured,
- *   predicted vs measured rebuild time.
- * All numbers are read from AutoEngine.log; nothing is computed here except
- * the measured saving = measured gain x horizon.
+ * Table of Auto's switches: reason, window statistics, predicted cost of each
+ * candidate, and predicted vs measured gain / saving / rebuild time.
  */
 const fmt0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 const fmt2 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });

@@ -1,23 +1,14 @@
 /**
- * Offline oracle for X4 (Extension 1 evaluation).
+ * Offline oracle used to measure Auto's regret in X4.
  *
- * The oracle sees the WHOLE workload in advance and the measured cost of
- * every engine on every phase. It picks one engine per phase so that
- *     total = sum of phase costs + measured rebuild costs at every change
- * is minimal. Regret = Auto's total - oracle's total (Auto is online: it
- * only sees the past window, and must notice a phase change before it acts).
- *
- * Picking the cheapest engine in each phase independently (greedy) is NOT
- * optimal: if a phase is short, staying on the previous engine can beat
- * paying an O(n) rebuild. So the oracle is a small dynamic programme over
- * phases (a shortest path in a layered graph, one layer per phase):
- *
- *   best[0][e] = rebuild(start -> e, phase 0) + cost[0][e]
- *   best[p][e] = cost[p][e] + min over e' of ( best[p-1][e'] + rebuild(e' -> e, phase p) )
- *   oracle     = min over e of best[P-1][e]       (rebuild(e -> e) = 0)
- *
- * Engines that cannot answer a phase have cost +Infinity there.
- * Complexity: O(P x E^2) time, O(P x E) space (P phases, E engines).
+ * Knows the whole workload and the measured cost of every engine on every
+ * phase, and picks one engine per phase minimising
+ *     sum of phase costs + rebuild cost at every change.
+ * Greedy (cheapest per phase) is not optimal when a short phase does not
+ * repay a rebuild, so this is a DP over phases:
+ *   best[0][e] = rebuild(start -> e) + cost[0][e]
+ *   best[p][e] = cost[p][e] + min over e' ( best[p-1][e'] + rebuild(e' -> e) )
+ * O(P x E^2) time, O(P x E) space.
  */
 
 /**

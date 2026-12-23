@@ -1,11 +1,7 @@
 /**
- * Small-n fuzz test: every engine vs the naive reference after EVERY operation.
- *
- * Big random streams (X1) rarely hit the awkward cases, so this test runs
- * thousands of short streams on tiny arrays: n = 0..40, capacity exactly n
- * (so appends double it) or a little larger, values in 0..5 (many ties for
- * argmax), and negative range-add deltas. After each update it also compares
- * the full toArray() and a random pointGet.
+ * Small-n fuzz test: every engine vs the naive reference after every operation.
+ * Many short streams on tiny arrays (n = 0..40, values 0..5 for many ties,
+ * negative deltas, capacity = n so appends trigger doubling).
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

@@ -3,52 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Sales Analytics · Dynamic Range Queries</title>
+  <title>Live Sales Analytics</title>
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e6b66'/%3E%3Cpath d='M7 22l6-7 5 4 7-10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231f3a5f'/%3E%3Crect x='3' y='8' width='2' height='5' fill='%236ea8fe'/%3E%3Crect x='7' y='5' width='2' height='8' fill='%23fff'/%3E%3Crect x='11' y='3' width='2' height='10' fill='%236ea8fe'/%3E%3C/svg%3E" />
 </head>
 <body>
   <div class="sticky">
   <header class="topbar">
     <div class="brand">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="8" />
-        <path d="M6 23 L12.5 15.5 L18 19.5 L26 9" />
-        <circle cx="26" cy="9" r="2.4" />
-      </svg>
-      <div>
-        <h1>Live Sales Analytics</h1>
-        <p class="sub">Range queries over daily revenue, answered by interchangeable data structures</p>
-      </div>
+      <h1>Live Sales Analytics</h1>
     </div>
     <nav class="views" role="tablist" aria-label="Sections">
-      <a href="#explore" role="tab" data-view="explore"><i>01</i>Explore</a>
-      <a href="#selector" role="tab" data-view="selector"><i>02</i>Adaptive selector</a>
-      <a href="#results" role="tab" data-view="results"><i>03</i>Experiment results</a>
+      <a href="#explore" role="tab" data-view="explore">Explore</a>
+      <a href="#selector" role="tab" data-view="selector">Adaptive selector</a>
+      <a href="#results" role="tab" data-view="results">Experiment results</a>
     </nav>
   </header>
 
-  <!-- one status line for every view (load, query, update, workload messages) -->
   <div class="statusbar"><p id="message" class="msg" role="status" aria-live="polite"></p></div>
   </div>
 
   <!-- ===================== 1. EXPLORE (live) ===================== -->
   <section class="view" id="view-explore" data-view="explore">
     <div class="viewhead">
-      <div>
-        <p class="eyebrow">Live in this browser <span class="pill live">Live</span></p>
-        <h2>Explore daily sales</h2>
-        <p class="lead">Pick a range of days, correct a value, and see what the engine returns, how long it took and how much of its structure it read.</p>
-      </div>
+      <h2>Explore daily sales</h2>
+      <p class="lead">Query a range of days, change a value or add to a range.</p>
     </div>
 
     <div class="demo">
-      <p class="demo-label">Guided demo</p>
-      <ol class="stepper" aria-label="Guided demo">
-        <li><button id="demo1" type="button"><b>1</b><span><strong>Load &amp; query</strong>Example [5, 2, 7, 3, 4], sum of days 2–4</span></button></li>
-        <li><button id="demo2" type="button"><b>2</b><span><strong>Point correction</strong>Set day 3 to 10, query again</span></button></li>
-        <li><button id="demo3" type="button"><b>3</b><span><strong>Range add <i class="ext">Ext. 2</i></strong>+2 on days 2–4</span></button></li>
-        <li><button id="demo4" type="button"><b>4</b><span><strong>Adaptive selector <i class="ext">Ext. 1</i></strong>100,000 days, read-heavy → update-heavy</span></button></li>
+      <p class="demo-label">Demo steps:</p>
+      <ol class="stepper" aria-label="Demo steps">
+        <li><button id="demo1" type="button"><b>1</b><span><strong>1. Load and query</strong>[5, 2, 7, 3, 4], days 2–4</span></button></li>
+        <li><button id="demo2" type="button"><b>2</b><span><strong>2. Set a value</strong>day 3 = 10</span></button></li>
+        <li><button id="demo3" type="button"><b>3</b><span><strong>3. Range add</strong>+2 on days 2–4</span></button></li>
+        <li><button id="demo4" type="button"><b>4</b><span><strong>4. Adaptive selector</strong>100,000 days</span></button></li>
       </ol>
     </div>
 
@@ -76,9 +64,9 @@
           <label class="field">From day <input id="from" type="number" value="2" min="1" step="1" /></label>
           <label class="field">To day <input id="to" type="number" value="4" min="1" step="1" /></label>
         </div>
-        <label class="check"><input id="wantMinMax" type="checkbox" checked /> Also min / max / peak day <i class="ext">Ext. 3</i></label>
+        <label class="check"><input id="wantMinMax" type="checkbox" checked /> Also min / max / peak day</label>
         <button id="query" class="primary block" type="button">Query range</button>
-        <p class="note">You can also drag across the timeline to select days.</p>
+        <p class="note">Tip: drag on the chart to select days.</p>
 
         <h3>Updates</h3>
         <p class="subhead">Point correction</p>
@@ -94,7 +82,7 @@
           <button id="append" type="button">Append</button>
         </div>
 
-        <p class="subhead">Range add <i class="ext">Ext. 2</i></p>
+        <p class="subhead">Range add</p>
         <div class="row three">
           <label class="field">From <input id="addFrom" type="number" value="2" min="1" step="1" /></label>
           <label class="field">To <input id="addTo" type="number" value="4" min="1" step="1" /></label>
@@ -127,8 +115,8 @@
             <dl class="facts">
               <div><dt>Days covered</dt><dd id="days">–</dd><small>to − from + 1</small></div>
               <div><dt>Average per day</dt><dd id="avg">–</dd><small>sum ÷ days</small></div>
-              <div><dt>Minimum <i class="ext">Ext. 3</i></dt><dd id="min">–</dd><small>lowest day in range</small></div>
-              <div><dt>Maximum <i class="ext">Ext. 3</i></dt><dd id="max">–</dd><small id="maxDay"></small></div>
+              <div><dt>Minimum</dt><dd id="min">–</dd><small>lowest day in range</small></div>
+              <div><dt>Maximum</dt><dd id="max">–</dd><small id="maxDay"></small></div>
             </dl>
           </div>
           <p class="group">Verification and cost</p>
@@ -178,12 +166,8 @@
   <!-- ===================== 2. ADAPTIVE SELECTOR (live) ===================== -->
   <section class="view" id="view-selector" data-view="selector" hidden>
     <div class="viewhead">
-      <div>
-        <p class="eyebrow">Extension 1 · measured in this browser <span class="pill live">Live</span></p>
-        <h2>Adaptive selector</h2>
-        <p class="lead">Auto watches the recent mix of operations and rebuilds into the engine its cost model predicts is cheapest.
-          This view replays a phased workload on 100,000 days, on Auto and on one fixed engine side by side.</p>
-      </div>
+      <h2>Adaptive selector</h2>
+      <p class="lead">Auto against one fixed engine on 100,000 days.</p>
     </div>
 
     <section class="panel" id="step4">
@@ -191,8 +175,8 @@
         <label class="field">Workload
           <select id="wl">
             <option value="demo4">Read-heavy → update-heavy (2 × 50,000 ops)</option>
-            <option value="phases4">Four phases, as in X4 (4 × 25,000 ops)</option>
-            <option value="dashboard">Dashboard with short min/max, as in X4 (4 × 25,000 ops)</option>
+            <option value="phases4">Four phases (4 × 25,000 ops)</option>
+            <option value="dashboard">Dashboard with short min/max (4 × 25,000 ops)</option>
           </select>
         </label>
         <label class="field">Compare with
@@ -215,11 +199,11 @@
         </div>
       </div>
 
-      <div class="phead"><h3>Cost per operation</h3><span class="muted">mean of each batch · log scale · shaded gap = time Auto saved or lost against the fixed engine</span></div>
+      <div class="phead"><h3>Cost per operation</h3><span class="muted">mean per batch, log scale; shaded area = time Auto saved (green) or lost (red) against the fixed engine</span></div>
       <canvas id="costChart"></canvas>
-      <p id="wlSummary" class="note">Each point is the mean time per operation of one batch, because browser timers are too coarse to time a single operation. A spike on the Auto line is the O(n) rebuild that a switch has to pay back.</p>
+      <p id="wlSummary" class="note">Each point is the mean time per operation of one batch (the browser timer is too coarse for a single operation). A spike on the Auto line is the Θ(n) rebuild after a switch.</p>
 
-      <div class="phead"><h3>Selector log</h3><span class="muted">each switch with its window statistics, reason, and predicted vs measured saving</span></div>
+      <div class="phead"><h3>Selector log</h3><span class="muted">one row per switch: window, reason, predicted and measured saving</span></div>
       <div id="selectorLog"></div>
     </section>
   </section>
@@ -227,21 +211,13 @@
   <!-- ===================== 3. EXPERIMENT RESULTS (offline) ===================== -->
   <section class="view" id="view-results" data-view="results" hidden>
     <div class="viewhead">
-      <div>
-        <p class="eyebrow">Measured beforehand in Node <span class="pill offline">Offline</span></p>
-        <h2>Experiment results X2–X6</h2>
-        <p class="lead">The benchmarks behind the report, timed with Node's nanosecond clock rather than in this browser.
-          Each figure is drawn from a CSV in <code>results/</code>; hover a point for its exact value. <span class="muted xgen"></span></p>
-      </div>
+      <h2>Experiment results</h2>
+      <p class="lead">X2–X6, measured in Node.js. <span class="muted xgen"></span></p>
     </div>
     <section class="panel" id="experiments">
       <div class="xbody"><p class="note">Loading figures…</p></div>
     </section>
   </section>
-
-  <footer class="foot">
-    Live Sales Analytics · plain JavaScript, no external libraries · every engine is checked against the naive reference with <code>npm run x1</code>
-  </footer>
 
   <script type="module" src="src/ui/app.js"></script>
 </body>

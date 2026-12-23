@@ -1,4 +1,4 @@
-// Experiment helpers (Dec 8): budgets, op counts, touched counts, per-kind stats.
+// Experiment helpers: budgets, op counts, touched counts, per-kind stats.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {

@@ -1,21 +1,8 @@
 /**
- * Report figures from the experiment CSVs. No dependencies: reads
- * results/*.csv and writes plain SVG to results/figures/, plus an
- * a manifest.json that the GUI's "Experiment results"
- * panel reads. Every number drawn comes from a CSV in results/.
- *
- * Conventions (same in every figure, so a reader learns them once):
- *   - one fixed colour AND marker shape per engine, never by rank;
- *     naive (the reference) is grey and dashed
- *   - log axes wherever the values span decades, with decade gridlines
- *   - a legend on every multi-series figure plus labels at line ends,
- *     so identity never depends on colour alone
- *   - hovering a marker in a browser shows its exact value (<title>)
- *   - each figure leads with its finding as the headline (taken from the
- *     caption) and the measured quantity as a small kicker above it
- *   - series the finding is about keep full colour; the others are drawn
- *     lighter (panel option `focus`), so the eye lands on the evidence first
- *   - palette and type match the GUI (css/style.css)
+ * Draws the report figures (plain SVG, no dependencies) from results/*.csv
+ * into results/figures/, plus manifest.json for the GUI results view.
+ * Each engine has a fixed colour and marker; log axes are used where values
+ * span decades; hovering a marker shows its exact value.
  *
  * Usage: node scripts/make-figures.mjs   (after the run-x*.mjs scripts)
  */
@@ -58,26 +45,26 @@ function readCSV(path) {
 }
 
 // ---------------------------------------------------------------- style
-const INK = '#1f2a2e';
-const INK2 = '#6b7476';
-const GRID = '#ebe5d8';
-const AXIS = '#cfc6b4';
-const SURFACE = '#fffdf9';
-const ACCENT = '#c4572e';
-const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
-const SERIF = "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif";
+const INK = '#1d2733';
+const INK2 = '#5b6875';
+const GRID = '#e4e8ed';
+const AXIS = '#b9c2cc';
+const SURFACE = '#ffffff';
+const ACCENT = '#1f3a5f';
+const FONT = "'Times New Roman', Times, serif"; // same font as the GUI (css/style.css --font)
+const SERIF = FONT;
 
-// One fixed colour and shape per engine, in the GUI's palette (earthy, not neon).
+// One fixed colour and shape per engine, used in every figure.
 const STYLE = {
-  segtree: { color: '#0e6b66', shape: 'circle', label: 'segment tree' },
-  fenwick: { color: '#c4572e', shape: 'square', label: 'Fenwick (two-BIT)' },
+  segtree: { color: '#2e5bba', shape: 'circle', label: 'segment tree' },
+  fenwick: { color: '#e07b39', shape: 'square', label: 'Fenwick (two-BIT)' },
   prefix: { color: '#b8860b', shape: 'triangle', label: 'prefix sums' },
   sqrt: { color: '#7b4b94', shape: 'diamond', label: 'sqrt decomposition' },
   fenwickPlain: { color: '#d4849a', shape: 'triangleDown', label: 'Fenwick (plain)' },
-  sparse: { color: '#3d6c9e', shape: 'cross', label: 'sparse table' },
-  auto: { color: '#1f2a2e', shape: 'ring', label: 'Auto (Ext. 1)' },
-  naive: { color: '#9a9286', shape: 'squareOpen', label: 'naive (reference)', dash: '5 4' },
-  autoNoRouting: { color: '#1f2a2e', shape: 'circle', label: 'Auto, routing off', dash: '2 3' },
+  sparse: { color: '#159a8c', shape: 'cross', label: 'sparse table' },
+  auto: { color: '#1d2733', shape: 'ring', label: 'Auto' },
+  naive: { color: '#8a96a3', shape: 'squareOpen', label: 'naive (reference)', dash: '5 4' },
+  autoNoRouting: { color: '#1d2733', shape: 'circle', label: 'Auto, routing off', dash: '2 3' },
 };
 const ORDER = ['segtree', 'fenwick', 'prefix', 'sqrt', 'fenwickPlain', 'sparse', 'auto', 'autoNoRouting', 'naive'];
 
@@ -224,9 +211,8 @@ class Figure {
   toString() {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.w} ${this.h}" width="${this.w}" height="${this.h}" font-family="${FONT}">
 <rect width="100%" height="100%" fill="${SURFACE}"/>
-<rect x="24" y="18" width="3" height="12" fill="${ACCENT}"/>
-<text x="33" y="28" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="${INK2}">${esc(this.kicker.toUpperCase())}</text>
-<text x="24" y="54" font-size="20" font-weight="600" font-family="${SERIF}" fill="${INK}">${esc(this.title)}</text>
+<text x="24" y="28" font-size="12" fill="${INK2}">${esc(this.kicker)}</text>
+<text x="24" y="54" font-size="19" font-weight="600" fill="${ACCENT}">${esc(this.title)}</text>
 ${this.subtitle ? `<text x="24" y="74" font-size="12" fill="${INK2}">${esc(this.subtitle)}</text>` : ''}
 ${this.parts.join('\n')}
 </svg>\n`;
@@ -414,7 +400,7 @@ if (x3) {
   const meta = JSON.parse(readFileSync('results/x3.meta.json', 'utf8'));
   const fig = new Figure(1180, 540, {
     kicker: 'X3 · Total time for 100,000 operations',
-    title: 'Prefix sums win only when updates are rare; Fenwick is close to the best everywhere',
+    title: 'Fenwick wins most cells, 11 of 15; naive wins 4, with many updates',
     subtitle: `n = ${meta.params.n.toLocaleString('en-US')} days; queries = range sums, updates = point corrections; median of ${meta.params.reps} runs` +
       (() => {
         const ex = x3.filter((r) => r.extrapolated === 1);
@@ -439,7 +425,7 @@ if (x3) {
       endLabels: i === ranges.length - 1,
     });
   });
-  save('x3-crossover', fig, 'X3: total time per 100,000 operations across update share and range length. Prefix sums win only when updates are rare; naive wins only for short ranges or near-pure updates; the Fenwick trees are within a few ms of the best everywhere. Auto ends on a sensible engine in every cell but carries its start-up cost (it begins on the segment tree).');
+  save('x3-crossover', fig, 'X3: total time per 100,000 operations across update share and range length. Prefix sums never win at n = 100,000: even 1 % corrections cost more than their O(1) queries save. Naive wins short ranges with at least 50 % updates and medium ranges at 99 %; the one-tree Fenwick wins the other 11 of 15 cells, and the Fenwick trees are within a few ms of the best everywhere. Auto ends on a sensible engine in every cell but carries its start-up cost (it begins on the segment tree).');
 }
 
 // ================================================================ X4
@@ -449,7 +435,7 @@ if (x4) {
   const wTitle = { phases4: 'phases4: read-heavy → update-heavy → range-add burst → min/max', dashboard: 'dashboard: sums + short min/max → corrections → sums → long min/max' };
   const fig = new Figure(900, 110 + workloads.length * 250, {
     kicker: 'X4 · Auto vs fixed engines vs the offline oracle (4 phases × 25,000 ops)',
-    title: 'A wrong fixed engine costs 60–120× the oracle, and two cannot run the stream at all',
+    title: 'A wrong fixed engine costs 65–120× the oracle, and two cannot run the stream at all',
     subtitle: 'Total time, median of 5 runs, rebuilds included; log scale. Prefix and Fenwick alone cannot answer min/max phases.',
   });
   workloads.forEach((w, wi) => {
@@ -486,7 +472,7 @@ if (x4) {
     if (cannot.length) parts.push(`<text x="${x0}" y="${top + plotH + 34}" font-size="11" fill="${INK2}">Cannot answer every phase: ${esc(cannot.map((c) => STYLE[c]?.label ?? c).join(', '))}</text>`);
     fig.add(parts.join('\n'));
   });
-  save('x4-strategies', fig, 'X4: total time of each strategy on the two phased workloads (25,000 ops per phase). Regret = Auto − oracle. A wrong fixed choice (naive) costs 60–120× the oracle and two of the four core engines cannot run the stream at all. At this phase length one O(n) rebuild (3–7 ms) is a large share of a phase, so Auto vs fixed segtree is close and can flip between runs (dashboard especially); the phase-length sweep (x4-sweep) shows Auto pulling ahead as phases get longer.');
+  save('x4-strategies', fig, 'X4: total time of each strategy on the two phased workloads (25,000 ops per phase). Regret = Auto − oracle. A wrong fixed choice (naive) costs 65–120× the oracle and two of the four core engines cannot run the stream at all. At this phase length one Θ(n) rebuild (3–7 ms into prefix sums or Fenwick, 5–18 ms into the segment tree) is a large share of a phase, so Auto vs fixed segtree is close and can flip between runs (dashboard especially); the phase-length sweep (x4-sweep) shows Auto pulling ahead as phases get longer.');
 }
 
 // ================================================================ X4 sweep
@@ -531,7 +517,7 @@ if (x4s) {
       endLabels: true,
     });
   });
-  save('x4-sweep', fig, 'X4 phase-length sweep: each strategy\'s total time divided by the offline oracle\'s. A rebuild costs a fixed 3–7 ms, so with short phases switching barely pays; as phases grow, the rebuilds are amortised and Auto approaches the oracle while fixed segtree does not.');
+  save('x4-sweep', fig, 'X4 phase-length sweep: each strategy\'s total time divided by the offline oracle\'s. A rebuild costs 3–18 ms whatever the phase length, so with short phases switching barely pays; as phases grow, the rebuilds are amortised and Auto approaches the oracle while fixed segtree does not.');
 }
 
 // ================================================================ X5
@@ -567,7 +553,7 @@ if (x5) {
       endLabels: true,
     });
   }
-  save('x5-rangeadd', fig, 'X5: one range add of width k. The lazy segment tree and the two-BIT Fenwick stay flat (O(log n)) for every k; the naive loop grows with k and crosses them around k ≈ 10³; prefix sums and the sparse table pay O(n) even for k = 1. At k = n the segment tree only tags the root.');
+  save('x5-rangeadd', fig, 'X5: one range add of width k. The lazy segment tree and the two-BIT Fenwick stay flat (O(log n)) for every k; the naive loop grows with k and passes the two-BIT Fenwick near k ≈ 300 and the segment tree between k = 1,000 and 3,162; prefix sums and the sparse table pay O(n) even for k = 1. At k = n the segment tree only tags the root.');
 }
 
 // ================================================================ X6

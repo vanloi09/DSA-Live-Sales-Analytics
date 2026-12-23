@@ -1,8 +1,6 @@
 /**
- * Extension 1 (adaptive selector) unit tests:
- *   WorkloadMonitor circular-buffer statistics,
- *   SwitchPolicy rules (capability, dwell, hysteresis, pay-back),
- *   AutoEngine exactness while it switches, determinism, no thrashing.
+ * Adaptive selector tests: WorkloadMonitor statistics, SwitchPolicy rules,
+ * AutoEngine exactness while switching, determinism, no thrashing, oracle.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -79,7 +77,7 @@ test('policy: hysteresis keeps an engine that is only slightly worse', () => {
   assert.match(d.reason, /hysteresis/);
 });
 
-test('policy: pay-back — a young regime does not repay the O(n) rebuild, an old one does', () => {
+test('policy: pay-back — a young regime does not repay the Θ(n) rebuild, an old one does', () => {
   // segtree -> prefix on long sums: ~0.4 us/op gain vs ~3 ms rebuild at n = 100k
   const args = {
     current: 'segtree', candidates: ALL, n: 100_000, model, window: 2000, opsSinceSwitch: 1e6,
@@ -175,7 +173,7 @@ test('auto: bad input is rejected before any switch', () => {
   assert.equal(e.active.id, 'prefix');
 });
 
-// ---------- Dec 6: short-range routing + capability filter ----------
+// ---------- short-range routing + capability filter ----------
 test('routing: cutoff is calibrated from the cost model and grows with n', () => {
   const m = CostModel.defaults();
   // segtree min/max = 26 x log2(n) ns, prefix scan = 24 + 1.2 k ns
@@ -234,7 +232,7 @@ test('capability filter: lists removed candidates and the missing kinds', () => 
   assert.deepEqual(m.missing('fenwick', snap({ query: 0.9, minmaxShort: 0.1 })), ['minmaxShort']);
   assert.deepEqual(m.missing('prefix', snap({ query: 0.9, minmaxShort: 0.1 })), []);
   assert.deepEqual(m.missing('prefix', snap({ query: 0.5, minmax: 0.5 })), ['minmax']);
-  // range-add removes nobody: naive and prefix can do it, the cost model prices it (review fix #10)
+  // range add filters nobody out: naive and prefix support it (at O(n) cost)
   for (const id of ALL) assert.deepEqual(m.missing(id, snap({ rangeAdd: 1 })), [], id);
   assert.ok(m.predict('prefix', snap({ rangeAdd: 1 }, { rangeAdd: 300 }, { rangeAdd: 50_000 }), 100_000) > m.predict('fenwick', snap({ rangeAdd: 1 }, { rangeAdd: 300 }), 100_000));
 });
@@ -263,7 +261,7 @@ test('routing: a read-heavy dashboard with short min/max widgets keeps prefix su
   assert.notEqual(off.active.id, 'prefix', 'without routing the min/max widgets keep Auto off prefix');
 });
 
-// ---------- Dec 6: offline oracle ----------
+// ---------- offline oracle ----------
 import { offlineOracle, greedyPlan, regret } from '../../src/selector/Oracle.js';
 
 test('oracle: DP keeps an engine through a short phase when a rebuild would not pay', () => {

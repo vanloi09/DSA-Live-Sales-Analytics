@@ -33,7 +33,7 @@ export function numList(s) {
 
 /**
  * Write results/<name>.csv and results/<name>.meta.json (parameters,
- * machine, Node version, date) so every report number can be traced.
+ * machine, Node version, date).
  */
 export function writeResult(name, rows, params) {
   mkdirSync('results', { recursive: true });
@@ -70,7 +70,7 @@ export function fmtMs(ms) {
   return ms.toFixed(0);
 }
 
-/** Decimal units (1 MB = 10^6 bytes), the same as the README and proposal. */
+/** Decimal units (1 MB = 10^6 bytes). */
 export function fmtBytes(b) {
   if (b < 1e3) return `${b} B`;
   if (b < 1e6) return `${(b / 1e3).toFixed(1)} kB`;

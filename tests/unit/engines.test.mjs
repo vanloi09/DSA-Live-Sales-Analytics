@@ -1,6 +1,6 @@
 /**
- * Structure-specific checks for the Dec 2-3 engines: the invariants and the
- * cost claims (elements touched) that the report's complexity table relies on.
+ * Structure-specific checks: invariants and elements-touched bounds
+ * behind the complexity table.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

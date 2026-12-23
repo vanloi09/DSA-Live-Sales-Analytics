@@ -1,8 +1,8 @@
 /**
- * NaiveEngine — the exact reference.
+ * NaiveEngine: the exact reference.
  *
  * Idea: store the values in a plain array and loop over l..r on every query.
- * It is obviously correct, so every other engine is checked against it (X1).
+ * Every other engine is checked against it (X1).
  *
  * Complexity (k = r - l + 1):
  *   build      O(n)
@@ -66,7 +66,7 @@ export class NaiveEngine extends RangeEngine {
     return scanAgg(this.a, l, r);
   }
 
-  /** Short-range routing (Extension 1): the naive query already is a scan. */
+  /** The naive query is already a scan. */
   scan(l, r) {
     return this.query(l, r);
   }
