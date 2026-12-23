@@ -14,7 +14,7 @@ Main problems met during implementation and how they were solved.
 | Argmax ties must give the same day in every engine. | Left-first merges with `>=` (segment tree, sparse table), strict `>` in left-to-right scans (sqrt, naive). The fuzz test uses values 0..5 to force many ties. |
 | Segment tree memory: the textbook 4n nodes is about 160 MB at 1M days. | 2 × nextPow2(capacity) nodes in typed arrays: 9.44 MB at 100k, 75.5 MB at 1M. |
 | Sparse table: a full O(n log n) rebuild after every edit is too slow. | Repair only the blocks containing the changed slot, level by level (Σ 2^k ≈ 2n): O(n) per point set, O(log n) per append. |
-| Browsers round `performance.now()` to about 0.1 ms. | The latency card repeats the same read-only query until the batch lasts ≥ 2 ms and shows the mean; single updates are shown as "below browser timer resolution". |
+| Browsers round `performance.now()` to about 0.1 ms. | The latency card repeats the same read-only query until the batch lasts ≥ 2 ms (at most 4,096 repeats) and shows the mean; single updates are shown as "below browser timer resolution". |
 | A 1M-day chart cannot draw one point per day, and averaging would hide the event spikes. | Per-pixel min/max downsampling: O(n) once, O(width) per redraw. |
 | `query(l, r)` cannot tell Auto whether min/max is needed. | Optional third argument `query(l, r, needMinMax)`; a min/max request on prefix/Fenwick makes Auto switch before answering. |
 | A horizon of one window (2,000 ops) never repays a ≈ 3 ms rebuild, so Auto made no switches. | "Regime age" horizon: if the active engine has been clearly beaten for T ops, expect about T more (horizon = max(W, T)). |

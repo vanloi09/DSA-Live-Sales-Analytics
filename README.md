@@ -6,7 +6,8 @@ A shop keeps one revenue number per day, up to **1,000,000 days**. Users ask for
 
 Plain JavaScript ES modules, no external DSA libraries, no build step, no dependencies.
 
-- **Slides:** <https://canva.link/y6xaxbdw95oupuc>
+- **Report:** [`report/Live Sales Analytics - Technical Report.docx`](report/Live%20Sales%20Analytics%20-%20Technical%20Report.docx)
+- **Slides:** [`report/Live Sales Analytics - Presentation.pptx`](report/Live%20Sales%20Analytics%20-%20Presentation.pptx)
 - **Code:** <https://github.com/vanloi09/DSA-Live-Sales-Analytics>
 
 ## Source code structure
@@ -24,11 +25,15 @@ flowchart TD
     CORE["src/core<br/>agg, counter, rng, validate"]
     RES["results/<br/>CSV + figures"]
     UI --> ENG
+    UI --> SEL
     UI --> DATA
     UI --> BENCH
+    UI --> CORE
     TESTS --> ENG
+    TESTS --> SEL
     TESTS --> DATA
     TESTS --> BENCH
+    TESTS --> CORE
     ENG <-->|"registry creates Auto,<br/>Auto runs the engines"| SEL
     ENG --> CORE
     SEL --> CORE
@@ -63,12 +68,12 @@ DSA-Live-Sales-Analytics/
 ├── scripts/                   run-x2 … run-x6, run-x4-sweep, make-figures, make-workloads,
 │                              selector-demo, lib
 ├── results/                   x2 … x6 CSV + .meta.json; figures/ (SVG, manifest.json, captions.md)
-└── report/                   technical report (.docx) and challenges.md
+└── report/                    technical report (.docx), slides (.pptx) and challenges.md
 ```
 
 The browser loads `index.html`, which imports `src/ui/app.js`; Node runs `tests/` and `scripts/`. Both use the same modules in `src/`.
 
-One query from click to answer: `controls.js` reads the form and `validate.js` checks the range → `app.js` calls `engine.query(l, r)` on the engine chosen in `registry.js` → the engine returns `{sum, min, max, argmax}` (built with `agg.js`, elements counted by `counter.js`) → `app.js` runs the same query on a separate `NaiveEngine` → `evidenceCards.js`, `timelineChart.js`, `rangeTable.js` and `treeView.js` show the result.
+One query from click to answer: `controls.js` reads the form and `validate.js` checks the range → `app.js` calls `engine.query(l, r)` on the engine chosen in `registry.js` → the engine returns `{sum, count, min, max, argmax}` (built with `agg.js`, elements counted by `counter.js`) → `app.js` runs the same query on a separate `NaiveEngine` → `evidenceCards.js`, `timelineChart.js`, `rangeTable.js` and `treeView.js` show the result.
 
 ## Contents
 
@@ -102,12 +107,12 @@ Every number comes from a CSV in `results/` (each with a `.meta.json`: parameter
 
 | Experiment | Result | Source |
 | --- | --- | --- |
-| X1 correctness | **0 mismatches**: all 8 engines vs naive, 13 edge cases + 100,000 random operations | `tests/x1-correctness.mjs` |
-| X2 scaling | a prefix-sum correction grows **≈ 700×** (765 ns → 546 µs) from 1k to 1M days; Fenwick stays ≈ 290 ns | `results/x2.csv` |
-| X4 adaptive | at 100,000 ops per phase Auto is **2.15×** faster than a fixed segment tree (182 vs 391 ms, phases4) and 1.41× (261 vs 368 ms, dashboard); with 10,000 ops per phase it loses | `results/x4-sweep.csv` |
+| X1 correctness | **0 mismatches**: the six other engines and Auto vs the naive reference, 13 edge cases + 100,000 random operations | `tests/x1-correctness.mjs` |
+| X2 scaling | a prefix-sum correction grows **≈ 700×** (765 ns → 546 µs) from 1k to 1M days; the one-tree Fenwick stays ≈ 290 ns and the two-tree Fenwick goes from 288 to 460 ns | `results/x2.csv` |
+| X4 adaptive | at 100,000 ops per phase Auto is **2.15×** faster than a fixed segment tree (182 vs 391 ms, phases4) and 1.41× (261 vs 368 ms, dashboard); with 10,000 ops per phase it loses, and at 25,000 the result varies between runs | `results/x4-sweep.csv` |
 | X5 lazy range add | adding to all 100,000 days takes **81 ns** (only the root is tagged); a plain loop needs 82 µs | `results/x5.csv` |
 | X6 min/max | the sparse table goes **5.3 → 9,072 ms** from 0% to 50% updates, 278× slower than the segment tree at 50% | `results/x6.csv` |
-| GUI, 1M days | one query over all days: well under 0.1 µs (24–73 ns between runs), 1 node touched, 75.5 MB engine memory | GUI evidence cards |
+| GUI, 1M days | one query over all days: well under 0.1 µs (24–73 ns between runs, i.e. 1–3 ticks of the 0.1 ms browser timer over 4,096 repeats), 1 node touched, 75.5 MB engine memory | GUI evidence cards |
 
 ## Engines
 
@@ -130,7 +135,7 @@ Appends are O(log n) or better on every engine (sparse table: one new block per 
 
 - **Adaptive selector** (`src/selector/`): a `WorkloadMonitor` keeps the last W = 2,000 operations in a ring buffer with O(1) statistics; a `CostModel` predicts ns per operation for each engine (`fixed + perUnit × work`, calibrated on the machine); a `SwitchPolicy` checks every 200 ops (capability first, then dwell ≥ W, ≥ 25% cheaper, and saving > rebuild × 1.2); an offline `Oracle` (dynamic programming over phases, O(P·E²)) gives the best possible plan to measure regret.
 - **Lazy range add:** `rangeAdd(l, r, delta)` in O(log n) on `fenwick` and `segtree`.
-- **Min / max / peak day:** `query` returns `{sum, min, max, argmax}`; the peak day is the earliest maximum.
+- **Min / max / peak day:** `query` returns `{sum, count, min, max, argmax}`; the peak day is the earliest maximum.
 
 ## GUI
 
@@ -153,9 +158,9 @@ Run in Node with `process.hrtime.bigint()`.
 
 | Command | Question | Writes | Time |
 | --- | --- | --- | --- |
-| `npm run x1` | X1: are all engines exact? `node tests/x1-correctness.mjs [n] [ops] [seed]` | console | seconds |
+| `npm run x1` | X1: are all engines exact? `node tests/x1-correctness.mjs [n] [ops] [seed]` | console | ≈ 30 s |
 | `npm run x2` | X2: how does each engine scale? n = 1k … 1M, 20,000 ops (90% sums, 10% corrections): mean / median / p95 per op kind, elements touched, build time, exact bytes | `x2.csv`, `x2-build.csv` | ≈ 1 min |
-| `npm run x3` | X3: where do engines cross over? n = 100k, 100,000 ops, update share 1–99% × short / medium / long ranges, total time (median of 3), Auto included | `x3.csv` | ≈ 1.5 min |
+| `npm run x3` | X3: where do engines cross over? n = 100k, 100,000 ops, update share 1–99% × short / medium / long ranges, total time (median of 3; one run for the slowest cells), Auto included | `x3.csv` | ≈ 1.5 min |
 | `npm run x4` | X4: Auto vs fixed engines vs offline oracle (4 phases × 25,000 ops) | `x4*.csv` | ≈ 1.5 min |
 | `npm run x4-sweep` | X4 phase-length sweep: 10k, 25k, 50k, 100k ops per phase | `x4-p*.csv`, `x4-sweep.csv` | ≈ 10 min |
 | `npm run x5` | X5: is lazy propagation worth it? range-add width k = 1 … n on 7 engines, time + touched, final state checked against naive | `x5.csv` | ≈ 1 min |
@@ -179,11 +184,11 @@ Every script takes `--name=value` flags (see the header comment of each file), e
 | `src/selector` | `WorkloadMonitor`, `CostModel` (+ `calibrate()`), `SwitchPolicy`, `AutoEngine`, `Oracle` |
 | `src/data` | synthetic sales generator, workload generator |
 | `src/bench` | replay helpers, timer, stats, `experiment.js` (per-op / wall / touched passes with time budgets) |
-| `src/ui` | browser GUI: `app.js` wiring, `views.js`, `controls.js`, `timelineChart.js`, `rangeTable.js`, `evidenceCards.js`, `treeView.js`, `costChart.js`, `selectorLog.js`, `workloadRunner.js`, `experimentsPanel.js` |
+| `src/ui` | browser GUI: `app.js` wiring, `views.js`, `controls.js`, `font.js`, `timelineChart.js`, `rangeTable.js`, `evidenceCards.js`, `treeView.js`, `costChart.js`, `selectorLog.js`, `workloadRunner.js`, `experimentsPanel.js` |
 | `tests` | `unit/*.test.mjs` (98 tests), `x1-correctness.mjs`, `edgeCases.js` |
-| `scripts` | workload and experiment scripts (`run-x2` … `run-x6`, `run-x4-sweep`, `make-figures`, `selector-demo`) |
+| `scripts` | workload and experiment scripts (`run-x2` … `run-x6`, `run-x4-sweep`, `make-figures`, `make-workloads`, `selector-demo`, shared `lib`) |
 | `results` | experiment CSVs + `.meta.json`; `figures/` (SVG, `manifest.json`, `captions.md`) |
-| `report` | technical report and `challenges.md` (main implementation problems and solutions) |
+| `report` | technical report, slides and `challenges.md` (main implementation problems and solutions) |
 
 ## Testing
 

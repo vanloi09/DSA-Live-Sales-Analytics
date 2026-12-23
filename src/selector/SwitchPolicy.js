@@ -18,7 +18,7 @@ export const DEFAULT_POLICY = Object.freeze({
   minGain: 0.25, // hysteresis: best must be at least 25% cheaper per op
   margin: 0.2, // predicted saving must exceed the rebuild cost by 20%
   dwell: null, // ops; null -> window size
-  horizon: null, // ops; null -> max(window size, regime age of the best engine)
+  horizon: null, // ops; null -> max(window size, regime age: how long the current engine has been beaten)
 });
 
 /** Predicted ns/op of every candidate and the cheapest one (ties: current wins). */
