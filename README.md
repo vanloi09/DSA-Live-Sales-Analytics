@@ -1,49 +1,23 @@
-# Live Sales Analytics with Dynamic Range Queries
-
-DSA course project, topic **B16** (IU, VNU-HCM) · **Bùi Văn Lợi** (ITDSIU25021)
+# Student Name: Bùi Văn Lợi - ID: ITDSIU25021
+# Topic: Live Sales Analytics with Dynamic Range Queries
 
 A shop keeps one revenue number per day, up to **1,000,000 days**. Users ask for the **total, minimum, maximum and peak day** of any period while past days are **corrected**, whole ranges are **adjusted**, and new days are **appended**. The project implements seven range-query structures behind one interface, checks every answer against a naive reference, measures them from 1k to 1M days, and adds an **adaptive selector** that switches engine while the workload runs. A browser GUI shows every operation live.
 
 Plain JavaScript ES modules, no external DSA libraries, no build step, no dependencies.
 
-- **Report:** [`report/Live Sales Analytics - Technical Report.docx`](report/Live%20Sales%20Analytics%20-%20Technical%20Report.docx)
-- **Slides:** [`report/Live Sales Analytics - Presentation.pptx`](report/Live%20Sales%20Analytics%20-%20Presentation.pptx)
-- **Code:** <https://github.com/vanloi09/DSA-Live-Sales-Analytics>
+## Contents
+
+- [Source code structure](#source-code-structure)
+- [Quick start](#quick-start)
+- [Key results](#key-results)
+- [Engines](#engines)
+- [Additional features](#additional-features)
+- [GUI](#gui)
+- [Experiments X1–X6](#experiments-x1x6)
+- [Folder summary](#folder-summary)
+- [Testing](#testing)
 
 ## Source code structure
-
-How the modules depend on each other (an arrow means "imports"; GitHub draws this diagram):
-
-```mermaid
-flowchart TD
-    UI["src/ui<br/>browser GUI"]
-    TESTS["tests/ + scripts/<br/>Node.js"]
-    ENG["src/engines<br/>7 engines + registry"]
-    SEL["src/selector<br/>AutoEngine"]
-    DATA["src/data<br/>sales + workload generators"]
-    BENCH["src/bench<br/>replay, timer, stats"]
-    CORE["src/core<br/>agg, counter, rng, validate"]
-    RES["results/<br/>CSV + figures"]
-    UI --> ENG
-    UI --> SEL
-    UI --> DATA
-    UI --> BENCH
-    UI --> CORE
-    TESTS --> ENG
-    TESTS --> SEL
-    TESTS --> DATA
-    TESTS --> BENCH
-    TESTS --> CORE
-    ENG <-->|"registry creates Auto,<br/>Auto runs the engines"| SEL
-    ENG --> CORE
-    SEL --> CORE
-    DATA --> CORE
-    BENCH --> CORE
-    TESTS -.writes.-> RES
-    UI -.reads figures.-> RES
-```
-
-Folder tree:
 
 ```
 DSA-Live-Sales-Analytics/
@@ -75,17 +49,6 @@ The browser loads `index.html`, which imports `src/ui/app.js`; Node runs `tests/
 
 One query from click to answer: `controls.js` reads the form and `validate.js` checks the range → `app.js` calls `engine.query(l, r)` on the engine chosen in `registry.js` → the engine returns `{sum, count, min, max, argmax}` (built with `agg.js`, elements counted by `counter.js`) → `app.js` runs the same query on a separate `NaiveEngine` → `evidenceCards.js`, `timelineChart.js`, `rangeTable.js` and `treeView.js` show the result.
 
-## Contents
-
-- [Source code structure](#source-code-structure)
-- [Quick start](#quick-start)
-- [Key results](#key-results)
-- [Engines](#engines)
-- [Additional features](#additional-features)
-- [GUI](#gui)
-- [Experiments X1–X6](#experiments-x1x6)
-- [Folder summary](#folder-summary)
-- [Testing](#testing)
 
 ## Quick start
 
